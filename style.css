@@ -1,0 +1,2597 @@
+/* ========================================
+   BriqueOS Lite - Estilos
+   Sistema de Temas Unificado - 7 Famílias × 2 Modos = 14 Temas
+   ======================================== */
+
+/* ========================================
+   Tokens de Design Base (Default = Solarized Dark)
+   ======================================== */
+:root {
+  /* Solarized Dark - Base padrão */
+  --color-background: #002B36;
+  --color-surface: #073642;
+  --color-surface-elevated: #0A3D4A;
+  --color-border: #586E75;
+  --color-border-light: #657B83;
+  --color-text: #839496;
+  --color-text-primary: #FDF6E3;
+  --color-text-secondary: #93A1A1;
+  --color-text-muted: #586E75;
+  --color-primary: #268BD2;
+  --color-primary-hover: #3A9BDC;
+  --color-primary-dim: rgba(38, 139, 210, 0.15);
+  --color-secondary: #2AA198;
+  --color-secondary-hover: #3CB8AF;
+  --color-accent: #6C71C4;
+  --color-success: #859900;
+  --color-warning: #B58900;
+  --color-danger: #DC322F;
+  --color-danger-hover: #E84444;
+  --color-danger-dim: rgba(220, 50, 47, 0.15);
+  --color-info: #268BD2;
+  --color-gold: #B58900;
+  --color-gold-dim: rgba(181, 137, 0, 0.15);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(38, 139, 210, 0.3);
+  --radius: 8px;
+  --radius-sm: 4px;
+  --radius-lg: 12px;
+  --transition: 0.15s ease;
+  --transition-slow: 0.25s ease;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Monospace';
+  --font-heading: inherit;
+}
+
+/* ========================================
+   SEMANTIC TOKEN ALIASES (usados pelos componentes)
+   ======================================== */
+:root {
+  --bg-primary: var(--color-background);
+  --bg-secondary: var(--color-surface);
+  --bg-tertiary: var(--color-surface-elevated);
+  --bg-card: var(--color-surface);
+  --bg-hover: var(--color-surface-elevated);
+  --border-color: var(--color-border);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --accent: var(--color-primary);
+  --accent-hover: var(--color-primary-hover);
+  --accent-dim: var(--color-primary-dim);
+  --danger: var(--color-danger);
+  --danger-hover: var(--color-danger-hover);
+  --danger-dim: var(--color-danger-dim);
+  --warning: var(--color-warning);
+  --warning-dim: rgba(181, 137, 0, 0.15);
+  --success: var(--color-success);
+  --shadow: var(--shadow);
+  --shadow-lg: var(--shadow-lg);
+}
+
+/* ========================================
+   7 FAMÍLIAS DE TEMAS × 2 MODOS = 14 TEMAS
+   Estrutura: [data-theme="família"][data-mode="dark|light"]
+   ======================================== */
+
+/* ========================================
+   1. SOLARIZED - Ethan Schoonover
+   Equilíbrio cromático, tons azul-esverdeados, baixa fadiga visual
+   ======================================== */
+
+/* Solarized Dark (Base - já definido em :root) */
+[data-theme="solarized"][data-mode="dark"] {
+  --color-background: #002B36;
+  --color-surface: #073642;
+  --color-surface-elevated: #0A3D4A;
+  --color-border: #586E75;
+  --color-border-light: #657B83;
+  --color-text: #839496;
+  --color-text-primary: #FDF6E3;
+  --color-text-secondary: #93A1A1;
+  --color-text-muted: #586E75;
+  --color-primary: #268BD2;
+  --color-primary-hover: #3A9BDC;
+  --color-primary-dim: rgba(38, 139, 210, 0.15);
+  --color-secondary: #2AA198;
+  --color-secondary-hover: #3CB8AF;
+  --color-accent: #6C71C4;
+  --color-success: #859900;
+  --color-warning: #B58900;
+  --color-danger: #DC322F;
+  --color-danger-hover: #E84444;
+  --color-danger-dim: rgba(220, 50, 47, 0.15);
+  --color-info: #268BD2;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(38, 139, 210, 0.3);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: inherit;
+}
+
+/* Solarized Light - Creme, papel, amarelo solar, azul-petróleo, verde azulado */
+[data-theme="solarized"][data-mode="light"] {
+  --color-background: #FDF6E3;
+  --color-surface: #F5ECD5;
+  --color-surface-elevated: #EDE4C8;
+  --color-border: #C9C2A8;
+  --color-border-light: #D4CDC0;
+  --color-text: #586E75;
+  --color-text-primary: #002B36;
+  --color-text-secondary: #3A4D52;
+  --color-text-muted: #839496;
+  --color-primary: #268BD2;
+  --color-primary-hover: #1F7AB8;
+  --color-primary-dim: rgba(38, 139, 210, 0.12);
+  --color-secondary: #2AA198;
+  --color-secondary-hover: #249088;
+  --color-accent: #B58900;
+  --color-success: #859900;
+  --color-warning: #B58900;
+  --color-danger: #DC322F;
+  --color-danger-hover: #C02B28;
+  --color-danger-dim: rgba(220, 50, 47, 0.1);
+  --color-info: #268BD2;
+  --shadow-sm: 0 1px 3px rgba(0, 43, 54, 0.06);
+  --shadow: 0 2px 8px rgba(0, 43, 54, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 43, 54, 0.1);
+  --shadow-glow: 0 0 20px rgba(181, 137, 0, 0.2);
+}
+
+/* ========================================
+   2. OLD MONEY - Elegância clássica
+   Tons naturais, dourado discreto, aparência premium, fonte serifada
+   ======================================== */
+
+/* Old Money Dark */
+[data-theme="oldmoney"][data-mode="dark"] {
+  --color-background: #171C18;
+  --color-surface: #222B23;
+  --color-surface-elevated: #2A332C;
+  --color-border: #344236;
+  --color-border-light: #435245;
+  --color-text: #D4CCB8;
+  --color-text-primary: #E8E0CE;
+  --color-text-secondary: #C9C4B8;
+  --color-text-muted: #8B8880;
+  --color-primary: #C5A56A;
+  --color-primary-hover: #D4B87A;
+  --color-primary-dim: rgba(197, 165, 106, 0.15);
+  --color-secondary: #8C9B78;
+  --color-secondary-hover: #9CAB88;
+  --color-accent: #79634A;
+  --color-success: #6B8E5E;
+  --color-warning: #C5A56A;
+  --color-danger: #A65D48;
+  --color-danger-hover: #B86D56;
+  --color-danger-dim: rgba(166, 93, 72, 0.15);
+  --color-info: #8C9B78;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(197, 165, 106, 0.25);
+  --font-sans: 'Georgia', 'Times New Roman', 'Palatino Linotype', serif;
+  --font-heading: 'Georgia', 'Times New Roman', serif;
+}
+
+/* Old Money Light - Marfim, champagne, bege, oliva, dourado envelhecido */
+[data-theme="oldmoney"][data-mode="light"] {
+  --color-background: #FAF6ED;
+  --color-surface: #F2EAD6;
+  --color-surface-elevated: #E8DFC4;
+  --color-border: #D4C8A8;
+  --color-border-light: #E0D4B8;
+  --color-text: #4A4438;
+  --color-text-primary: #2D2820;
+  --color-text-secondary: #5A5242;
+  --color-text-muted: #9A9280;
+  --color-primary: #B8964A;
+  --color-primary-hover: #A88640;
+  --color-primary-dim: rgba(184, 150, 74, 0.14);
+  --color-secondary: #8A9668;
+  --color-secondary-hover: #7A8658;
+  --color-accent: #C8A858;
+  --color-success: #6E8C5E;
+  --color-warning: #C8A858;
+  --color-danger: #B86E5A;
+  --color-danger-hover: #A85E4A;
+  --color-danger-dim: rgba(184, 110, 90, 0.12);
+  --color-info: #8A9668;
+  --shadow-sm: 0 1px 3px rgba(45, 40, 32, 0.05);
+  --shadow: 0 2px 8px rgba(45, 40, 32, 0.07);
+  --shadow-lg: 0 4px 16px rgba(45, 40, 32, 0.09);
+  --shadow-glow: 0 0 20px rgba(184, 150, 74, 0.18);
+  --font-sans: 'Georgia', 'Times New Roman', 'Palatino Linotype', serif;
+  --font-heading: 'Georgia', 'Times New Roman', serif;
+}
+
+/* ========================================
+   3. MONOKAI - Vibrante, expressivo
+   Visual inspirado em IDEs, cores saturadas sobre fundo escuro
+   ======================================== */
+
+/* Monokai Dark */
+[data-theme="monokai"][data-mode="dark"] {
+  --color-background: #272822;
+  --color-surface: #3E3D32;
+  --color-surface-elevated: #4A493C;
+  --color-border: #75715E;
+  --color-border-light: #8F8C6E;
+  --color-text: #F8F8F2;
+  --color-text-primary: #F8F8F2;
+  --color-text-secondary: #CFD0C8;
+  --color-text-muted: #9A9888;
+  --color-primary: #F92672;
+  --color-primary-hover: #FF408A;
+  --color-primary-dim: rgba(249, 38, 114, 0.18);
+  --color-secondary: #66D9EF;
+  --color-secondary-hover: #80E0F0;
+  --color-accent: #AE81FF;
+  --color-success: #A6E22E;
+  --color-warning: #E6DB74;
+  --color-danger: #F92672;
+  --color-danger-hover: #FF408A;
+  --color-danger-dim: rgba(249, 38, 114, 0.18);
+  --color-info: #66D9EF;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 24px rgba(249, 38, 114, 0.4);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: inherit;
+}
+
+/* Monokai Light - Amarelo pálido, rosa vibrante, verde ácido, roxo */
+[data-theme="monokai"][data-mode="light"] {
+  --color-background: #FEFEF8;
+  --color-surface: #F5F2E8;
+  --color-surface-elevated: #ECE8D8;
+  --color-border: #E0DCC8;
+  --color-border-light: #E8E4D0;
+  --color-text: #2D2A22;
+  --color-text-primary: #1A1814;
+  --color-text-secondary: #4A4638;
+  --color-text-muted: #9A9680;
+  --color-primary: #E82B7A;
+  --color-primary-hover: #D02568;
+  --color-primary-dim: rgba(232, 43, 122, 0.14);
+  --color-secondary: #00A8C8;
+  --color-secondary-hover: #0090AC;
+  --color-accent: #A860FF;
+  --color-success: #B8E02E;
+  --color-warning: #E8D038;
+  --color-danger: #E82B7A;
+  --color-danger-hover: #D02568;
+  --color-danger-dim: rgba(232, 43, 122, 0.12);
+  --color-info: #00A8C8;
+  --shadow-sm: 0 1px 3px rgba(26, 24, 20, 0.06);
+  --shadow: 0 2px 8px rgba(26, 24, 20, 0.08);
+  --shadow-lg: 0 4px 16px rgba(26, 24, 20, 0.1);
+  --shadow-glow: 0 0 24px rgba(232, 43, 122, 0.25);
+}
+
+/* ========================================
+   4. NORD - Minimalismo ártico
+   Tons frios, limpos, baixa saturação, foco em legibilidade
+   ======================================== */
+
+/* Nord Dark */
+[data-theme="nord"][data-mode="dark"] {
+  --color-background: #2E3440;
+  --color-surface: #3B4252;
+  --color-surface-elevated: #434C5E;
+  --color-border: #434C5E;
+  --color-border-light: #4C566A;
+  --color-text: #D8DEE9;
+  --color-text-primary: #ECEFF4;
+  --color-text-secondary: #D8DEE9;
+  --color-text-muted: #616E88;
+  --color-primary: #88C0D0;
+  --color-primary-hover: #9ACEDE;
+  --color-primary-dim: rgba(136, 192, 208, 0.12);
+  --color-secondary: #81A1C1;
+  --color-secondary-hover: #94B1CE;
+  --color-accent: #B48EAD;
+  --color-success: #A3BE8C;
+  --color-warning: #EBCB8B;
+  --color-danger: #BF616A;
+  --color-danger-hover: #D0787F;
+  --color-danger-dim: rgba(191, 97, 106, 0.12);
+  --color-info: #88C0D0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 20px rgba(136, 192, 208, 0.25);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: inherit;
+}
+
+/* Nord Light - Gelo, cinza azulado, azul glacial, tons frios escandinavos */
+[data-theme="nord"][data-mode="light"] {
+  --color-background: #F0F4F8;
+  --color-surface: #E8EEF4;
+  --color-surface-elevated: #DCE4EE;
+  --color-border: #CFDCE8;
+  --color-border-light: #D8E0EA;
+  --color-text: #2E3440;
+  --color-text-primary: #1E2430;
+  --color-text-secondary: #3B4252;
+  --color-text-muted: #6A7588;
+  --color-primary: #4C78A8;
+  --color-primary-hover: #3E6898;
+  --color-primary-dim: rgba(76, 120, 168, 0.12);
+  --color-secondary: #5A8A7A;
+  --color-secondary-hover: #4A7A6A;
+  --color-accent: #8A7AA8;
+  --color-success: #7AB87A;
+  --color-warning: #D8A858;
+  --color-danger: #B85A5A;
+  --color-danger-hover: #A84A4A;
+  --color-danger-dim: rgba(184, 90, 90, 0.1);
+  --color-info: #4C78A8;
+  --shadow-sm: 0 1px 3px rgba(30, 36, 48, 0.05);
+  --shadow: 0 2px 8px rgba(30, 36, 48, 0.07);
+  --shadow-lg: 0 4px 16px rgba(30, 36, 48, 0.09);
+  --shadow-glow: 0 0 20px rgba(76, 120, 168, 0.15);
+}
+
+/* ========================================
+   5. NIGHT TOKYO - Cyberpunk noturno
+   Atmosfera noturna, tons azulados/violetas, glow suave
+   ======================================== */
+
+/* Night Tokyo Dark */
+[data-theme="tokyonight"][data-mode="dark"] {
+  --color-background: #1A1B26;
+  --color-surface: #24283B;
+  --color-surface-elevated: #292E42;
+  --color-border: #414868;
+  --color-border-light: #505878;
+  --color-text: #C0CAF5;
+  --color-text-primary: #C0CAF5;
+  --color-text-secondary: #A9B1D6;
+  --color-text-muted: #565F89;
+  --color-primary: #7AA2F7;
+  --color-primary-hover: #8AB3F7;
+  --color-primary-dim: rgba(122, 162, 247, 0.18);
+  --color-secondary: #BB9AF7;
+  --color-secondary-hover: #C9A8F7;
+  --color-accent: #7DCFFF;
+  --color-success: #9ECE6A;
+  --color-warning: #E0AF68;
+  --color-danger: #F7768E;
+  --color-danger-hover: #FF8A9E;
+  --color-danger-dim: rgba(247, 118, 142, 0.18);
+  --color-info: #7DCFFF;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 24px rgba(122, 162, 247, 0.35);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: inherit;
+}
+
+/* Night Tokyo Light - Lavanda, rosa pastel, azul céu, violeta urbano */
+[data-theme="tokyonight"][data-mode="light"] {
+  --color-background: #F0EDF8;
+  --color-surface: #E8E4F0;
+  --color-surface-elevated: #DDD8E8;
+  --color-border: #D0C8E0;
+  --color-border-light: #D8D0E8;
+  --color-text: #3A3558;
+  --color-text-primary: #242040;
+  --color-text-secondary: #4A4468;
+  --color-text-muted: #8A84A8;
+  --color-primary: #6A58D8;
+  --color-primary-hover: #5848C8;
+  --color-primary-dim: rgba(106, 88, 216, 0.14);
+  --color-secondary: #C868D8;
+  --color-secondary-hover: #B858C8;
+  --color-accent: #48A8D8;
+  --color-success: #78B858;
+  --color-warning: #D8A848;
+  --color-danger: #D85878;
+  --color-danger-hover: #C84868;
+  --color-danger-dim: rgba(216, 88, 120, 0.12);
+  --color-info: #48A8D8;
+  --shadow-sm: 0 1px 3px rgba(36, 32, 64, 0.06);
+  --shadow: 0 2px 8px rgba(36, 32, 64, 0.08);
+  --shadow-lg: 0 4px 16px rgba(36, 32, 64, 0.1);
+  --shadow-glow: 0 0 24px rgba(106, 88, 216, 0.2);
+}
+
+/* ========================================
+   6. DRACULA - Gótico moderno
+   Roxo, rosa e ciano, visual marcante e popular
+   ======================================== */
+
+/* Dracula Dark */
+[data-theme="dracula"][data-mode="dark"] {
+  --color-background: #282A36;
+  --color-surface: #343746;
+  --color-surface-elevated: #3C3F50;
+  --color-border: #44475A;
+  --color-border-light: #4F526A;
+  --color-text: #F8F8F2;
+  --color-text-primary: #F8F8F2;
+  --color-text-secondary: #C9C7D5;
+  --color-text-muted: #8A889A;
+  --color-primary: #BD93F9;
+  --color-primary-hover: #CA9FFA;
+  --color-primary-dim: rgba(189, 147, 249, 0.18);
+  --color-secondary: #FF79C6;
+  --color-secondary-hover: #FF8FD0;
+  --color-accent: #8BE9FD;
+  --color-success: #50FA7B;
+  --color-warning: #F1FA8C;
+  --color-danger: #FF5555;
+  --color-danger-hover: #FF6E6E;
+  --color-danger-dim: rgba(255, 85, 85, 0.18);
+  --color-info: #8BE9FD;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 24px rgba(189, 147, 249, 0.35);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: inherit;
+}
+
+/* Dracula Light / Alucard - Creme quente, rosa, pêssego, lilás gótico */
+[data-theme="dracula"][data-mode="light"] {
+  --color-background: #FFF8F0;
+  --color-surface: #F8E8DC;
+  --color-surface-elevated: #F0DCC8;
+  --color-border: #E8D0B8;
+  --color-border-light: #F0D8C0;
+  --color-text: #3A2A36;
+  --color-text-primary: #241A22;
+  --color-text-secondary: #4A3A46;
+  --color-text-muted: #9A889A;
+  --color-primary: #A858D8;
+  --color-primary-hover: #9848C8;
+  --color-primary-dim: rgba(168, 88, 216, 0.14);
+  --color-secondary: #E85898;
+  --color-secondary-hover: #D84888;
+  --color-accent: #C888E8;
+  --color-success: #68C878;
+  --color-warning: #E8B848;
+  --color-danger: #E84858;
+  --color-danger-hover: #D83848;
+  --color-danger-dim: rgba(232, 72, 88, 0.12);
+  --color-info: #88A8E8;
+  --shadow-sm: 0 1px 3px rgba(36, 26, 34, 0.06);
+  --shadow: 0 2px 8px rgba(36, 26, 34, 0.08);
+  --shadow-lg: 0 4px 16px rgba(36, 26, 34, 0.1);
+  --shadow-glow: 0 0 24px rgba(168, 88, 216, 0.2);
+}
+
+/* ========================================
+   7. NEON - Cyberpunk futurista
+   Contraste intenso, cores elétricas, glow dramático
+   ======================================== */
+
+/* Neon Dark */
+[data-theme="neon"][data-mode="dark"] {
+  --color-background: #09090F;
+  --color-surface: #12121C;
+  --color-surface-elevated: #1A1A2A;
+  --color-border: #24243A;
+  --color-border-light: #2E2E4A;
+  --color-text: #F4F4FF;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #D4D4E8;
+  --color-text-muted: #7A7A9A;
+  --color-primary: #00F5FF;
+  --color-primary-hover: #33F7FF;
+  --color-primary-dim: rgba(0, 245, 255, 0.2);
+  --color-secondary: #FF00E5;
+  --color-secondary-hover: #FF33EC;
+  --color-accent: #8A2EFF;
+  --color-success: #B6FF00;
+  --color-warning: #FFD600;
+  --color-danger: #FF2D55;
+  --color-danger-hover: #FF4D6E;
+  --color-danger-dim: rgba(255, 45, 85, 0.2);
+  --color-info: #00F5FF;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 28px rgba(0, 245, 255, 0.4), 0 0 48px rgba(255, 0, 229, 0.2);
+  --font-sans: 'Rajdhani', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Rajdhani', 'Orbitron', sans-serif;
+}
+
+/* Neon Light - Branco quase puro, ciano elétrico, magenta, verde ácido */
+[data-theme="neon"][data-mode="light"] {
+  --color-background: #FAFAFF;
+  --color-surface: #F0F0FF;
+  --color-surface-elevated: #E8E8FF;
+  --color-border: #D0D0FF;
+  --color-border-light: #D8D8FF;
+  --color-text: #101020;
+  --color-text-primary: #080818;
+  --color-text-secondary: #282840;
+  --color-text-muted: #787890;
+  --color-primary: #00E0FF;
+  --color-primary-hover: #00C8E8;
+  --color-primary-dim: rgba(0, 224, 255, 0.18);
+  --color-secondary: #FF00D0;
+  --color-secondary-hover: #E800B8;
+  --color-accent: #A020FF;
+  --color-success: #C0FF00;
+  --color-warning: #FFE000;
+  --color-danger: #FF2050;
+  --color-danger-hover: #FF1040;
+  --color-danger-dim: rgba(255, 32, 80, 0.18);
+  --color-info: #00E0FF;
+  --shadow-sm: 0 1px 3px rgba(8, 8, 24, 0.06);
+  --shadow: 0 2px 8px rgba(8, 8, 24, 0.08);
+  --shadow-lg: 0 4px 16px rgba(8, 8, 24, 0.1);
+  --shadow-glow: 0 0 24px rgba(0, 224, 255, 0.25), 0 0 40px rgba(255, 0, 208, 0.12);
+  --font-sans: 'Rajdhani', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Rajdhani', 'Orbitron', sans-serif;
+}
+
+/* ========================================
+   8. DOLLAR - Gravura monetária vintage
+   Estética de cédula antiga: papel envelhecido, tinta verde, ornamentos guilloché,
+   tipografia serifada, dourado clássico, simbologia financeira
+   ======================================== */
+
+/* Dollar Dark - Cédula antiga em ambiente noturno */
+[data-theme="dollar"][data-mode="dark"] {
+  --color-background: #071C14;
+  --color-surface: #0D2B20;
+  --color-surface-elevated: #153C2D;
+  --color-border: #28543D;
+  --color-border-light: #38684D;
+  --color-text: #D4E0C9;
+  --color-text-primary: #E8F0DD;
+  --color-text-secondary: #C4D4B9;
+  --color-text-muted: #A5B99A;
+  --color-primary: #477653;
+  --color-primary-hover: #5A8A66;
+  --color-primary-dim: rgba(71, 118, 83, 0.18);
+  --color-secondary: #3A6B48;
+  --color-secondary-hover: #4D7E5A;
+  --color-accent: #C5A45D;
+  --color-success: #7BAF78;
+  --color-warning: #D6B56D;
+  --color-danger: #B85C50;
+  --color-danger-hover: #C86C60;
+  --color-danger-dim: rgba(184, 92, 80, 0.18);
+  --color-info: #477653;
+  --color-gold: #C5A45D;
+  --color-gold-dim: rgba(197, 164, 93, 0.15);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 24px rgba(197, 164, 93, 0.25);
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Libre Baskerville', 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'DM Sans', 'SF Mono', 'Fira Code', monospace;
+}
+
+/* Dollar Light - Papel de cédula envelhecido */
+[data-theme="dollar"][data-mode="light"] {
+  --color-background: #E8E3C9;
+  --color-surface: #D8D8B8;
+  --color-surface-elevated: #F1EBD7;
+  --color-border: #AEB99A;
+  --color-border-light: #BEC9AA;
+  --color-text: #1C3829;
+  --color-text-primary: #142820;
+  --color-text-secondary: #2A4838;
+  --color-text-muted: #61785F;
+  --color-primary: #426B4C;
+  --color-primary-hover: #365A40;
+  --color-primary-dim: rgba(66, 107, 76, 0.12);
+  --color-secondary: #5A7F58;
+  --color-secondary-hover: #4A6F48;
+  --color-accent: #A58A4F;
+  --color-success: #527C50;
+  --color-warning: #9B793A;
+  --color-danger: #A34E42;
+  --color-danger-hover: #934438;
+  --color-danger-dim: rgba(163, 78, 66, 0.1);
+  --color-info: #426B4C;
+  --color-gold: #A58A4F;
+  --color-gold-dim: rgba(165, 138, 79, 0.12);
+  --shadow-sm: 0 1px 3px rgba(20, 40, 32, 0.06);
+  --shadow: 0 2px 8px rgba(20, 40, 32, 0.08);
+  --shadow-lg: 0 4px 16px rgba(20, 40, 32, 0.1);
+  --shadow-glow: 0 0 20px rgba(165, 138, 79, 0.18);
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Libre Baskerville', 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'DM Sans', 'SF Mono', 'Fira Code', monospace;
+}
+
+/* ========================================
+   Compatibilidade legada
+   ======================================== */
+[data-theme="default"][data-mode="dark"] {
+  /* Alias para Solarized Dark */
+}
+
+/* ----- DEFAULT - Tema original BriqueOS ----- */
+[data-theme="default"][data-mode="dark"] {
+  --color-background: #1A1A2E;
+  --color-surface: #16213E;
+  --color-surface-elevated: #0F3460;
+  --color-border: #2D2D5E;
+  --color-border-light: #3D3D6E;
+  --color-text: #B0B0C0;
+  --color-text-primary: #EAEAEA;
+  --color-text-secondary: #A0A0B0;
+  --color-text-muted: #707080;
+  --color-primary: #00D4AA;
+  --color-primary-hover: #00E8BB;
+  --color-primary-dim: rgba(0, 212, 170, 0.15);
+  --color-secondary: #00D4AA;
+  --color-secondary-hover: #00E8BB;
+  --color-accent: #5B8DEF;
+  --color-success: #6BCB77;
+  --color-warning: #FFD93D;
+  --color-danger: #FF6B6B;
+  --color-danger-hover: #FF8787;
+  --color-danger-dim: rgba(255, 107, 107, 0.15);
+  --color-info: #00D4AA;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(0, 212, 170, 0.3);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: inherit;
+}
+
+[data-theme="default"][data-mode="light"] {
+  --color-background: #F5F5F7;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #E8E8ED;
+  --color-border: #D1D1D6;
+  --color-border-light: #C1C1C6;
+  --color-text: #515154;
+  --color-text-primary: #1D1D1F;
+  --color-text-secondary: #515154;
+  --color-text-muted: #86868B;
+  --color-primary: #00997A;
+  --color-primary-hover: #00B38F;
+  --color-primary-dim: rgba(0, 153, 122, 0.12);
+  --color-secondary: #00997A;
+  --color-secondary-hover: #00B38F;
+  --color-accent: #4A7BE8;
+  --color-success: #2E8B57;
+  --color-warning: #B8860B;
+  --color-danger: #D63030;
+  --color-danger-hover: #E84444;
+  --color-danger-dim: rgba(214, 48, 48, 0.1);
+  --color-info: #00997A;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 20px rgba(0, 153, 122, 0.2);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: inherit;
+}
+
+[data-theme="light"] {
+  /* Fallback antigo - redireciona para Solarized Light */
+  --color-background: #FDF6E3;
+  --color-surface: #EEE8D5;
+  --color-surface-elevated: #E3DBCB;
+  --color-border: #93A1A1;
+  --color-text-primary: #002B36;
+  --color-text-secondary: #586E75;
+  --color-text-muted: #839496;
+  --color-primary: #268BD2;
+  --color-primary-dim: rgba(38, 139, 210, 0.12);
+  --color-danger: #DC322F;
+  --color-success: #859900;
+  --color-warning: #B58900;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================
+   Header & Navegação
+   ======================================== */
+
+.header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 56px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 4px 0;
+  flex: 1;
+  justify-content: center;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.nav-tab {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.nav-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-tab.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.nav-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Header right - theme toggle */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-icon:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-icon:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-theme-toggle .theme-icon-sun {
+  display: none;
+}
+
+.btn-theme-toggle .theme-icon-moon {
+  display: inline-block;
+}
+
+[data-mode="light"] .btn-theme-toggle .theme-icon-sun {
+  display: inline-block;
+}
+
+[data-mode="light"] .btn-theme-toggle .theme-icon-moon {
+  display: none;
+}
+
+/* ========================================
+   Main & Views
+   ======================================== */
+
+.main {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.view {
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.view-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ========================================
+   Cards & Tables
+   ======================================== */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+}
+
+.card-header h2,
+.card-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.search-box {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.search-box input {
+  width: 100%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+th, td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+th {
+  background: var(--bg-tertiary);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+tbody tr {
+  transition: background var(--transition);
+}
+
+tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ========================================
+   Dashboard Stats
+   ======================================== */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.stat-card h3 {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-value[data-positive="true"].positive {
+  color: var(--success);
+}
+
+.stat-value[data-positive="true"].negative {
+  color: var(--danger);
+}
+
+.financeiro-summary {
+  margin-bottom: 1.5rem;
+}
+
+.text-success { color: var(--success); }
+.text-danger { color: var(--danger); }
+.text-warning { color: var(--warning); }
+
+/* ========================================
+   Dashboard Enhanced - Novos Cards e Gráfico
+   ======================================== */
+
+/* Cards de hoje (Compras, Vendas, Lucro) */
+.stat-card--today {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stat-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.stat-card__icon--compras {
+  background: var(--color-primary-dim);
+  color: var(--color-primary);
+}
+
+.stat-card__icon--vendas {
+  background: color-mix(in srgb, var(--success) 15%, transparent);
+  color: var(--success);
+}
+
+.stat-card__icon--lucro {
+  background: color-mix(in srgb, var(--color-gold, var(--warning)) 15%, transparent);
+  color: var(--color-gold, var(--warning));
+}
+
+.stat-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.stat-card__content h3 {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-card__content .stat-value {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Layout principal do dashboard */
+.dashboard-main {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: stretch;
+}
+
+.dashboard-main .card {
+  margin-bottom: 0;
+}
+
+/* Seção do gráfico */
+.chart-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 1rem 0.5rem 0.5rem;
+  position: relative;
+}
+
+.chart-bars {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  /* Linha zero - posicionada via JS */
+}
+
+.chart-bars::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-border);
+  opacity: 0.4;
+  z-index: 1;
+  /* bottom será definido via style="--zero-line: X%" */
+  bottom: var(--zero-line, 0%);
+}
+
+.chart-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  height: 100%;
+  position: relative;
+}
+
+.chart-bar__value {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 3;
+}
+
+.chart-bar:hover .chart-bar__value {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chart-bar__column {
+  width: 100%;
+  border-radius: 4px;
+  transition: all var(--transition);
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  /* bottom e height definidos via style */
+}
+
+.chart-bar__column:hover {
+  opacity: 0.85;
+  filter: brightness(1.1);
+}
+
+.chart-bar__column--positive {
+  background: linear-gradient(0deg, var(--success) 0%, var(--color-success-dim, rgba(90, 158, 90, 0.8)) 100%);
+}
+
+.chart-bar__column--negative {
+  background: linear-gradient(180deg, var(--danger) 0%, var(--color-danger-dim, rgba(184, 92, 80, 0.8)) 100%);
+}
+
+.chart-bar__column--zero {
+  background: var(--color-border);
+  height: 2px !important;
+}
+
+.chart-bar__label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-weight: 500;
+  z-index: 3;
+  margin-top: auto;
+}
+
+.chart-bar__label--today {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.chart-bar__label--best {
+  color: var(--success);
+}
+
+.chart-bar__label--worst {
+  color: var(--danger);
+}
+
+.chart-period {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.chart-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.chart-legend__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.chart-legend__dot--positive {
+  background: var(--success);
+}
+
+.chart-legend__dot--negative {
+  background: var(--danger);
+}
+
+/* Cards laterais de resumo */
+.dashboard-side-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stat-card--summary {
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.stat-card--summary h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-card--summary .stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  margin: 0 0 0.375rem;
+}
+
+.stat-subtitle {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Responsividade */
+@media (max-width: 1100px) {
+  .dashboard-main {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard-side-cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  .stat-card--summary {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  
+  .stat-card--today {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  
+  .dashboard-side-cards {
+    flex-direction: column;
+  }
+  
+  .stat-card--summary {
+    min-width: auto;
+  }
+  
+  .chart-wrapper {
+    height: 200px;
+  }
+  
+  .chart-legend {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .stat-card {
+    padding: 1rem;
+  }
+  
+  .stat-value {
+    font-size: 1.25rem;
+  }
+  
+  .stat-card--today .stat-value {
+    font-size: 1.25rem;
+  }
+  
+  .chart-wrapper {
+    height: 160px;
+  }
+}
+
+/* ========================================
+   Botões
+   ======================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Botões da tabela Financeiro - mais compactos */
+#tabela-financeiro .btn {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  min-width: auto;
+}
+
+#tabela-financeiro .btn {
+  white-space: nowrap;
+  flex: 1;
+}
+
+#tabela-financeiro .btn:not(:last-child) {
+  margin-right: 0.5rem;
+}
+
+#tabela-financeiro .btn-delete-mov {
+  background: var(--danger-dim);
+  color: var(--danger);
+}
+
+#tabela-financeiro .btn-delete-mov:hover {
+  background: var(--danger);
+  color: white;
+}
+
+#tabela-financeiro .btn-estorno {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+#tabela-financeiro .btn-estorno:hover {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: var(--danger-hover);
+}
+
+.btn-estorno {
+  background: var(--accent-dim);
+  color: var(--accent);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.65rem;
+  border-radius: var(--radius-sm);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.btn-estorno:hover {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.btn-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0.25rem;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
+}
+
+.btn-close:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+/* ========================================
+   Formulários
+   ======================================== */
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.375rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-group small.form-hint {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.form-group input[type="date"] {
+  cursor: pointer;
+}
+
+/* Controles explícitos de quantidade: substituem as setas nativas do input. */
+.quantity-control {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
+  align-items: stretch;
+  width: 100%;
+}
+
+.quantity-control input[type="number"] {
+  min-width: 0;
+  border-radius: 0;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+
+.quantity-control input[type="number"]::-webkit-outer-spin-button,
+.quantity-control input[type="number"]::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.quantity-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.quantity-btn:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.quantity-btn:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.quantity-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--color-text-primary); }
+.quantity-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.quantity-control-compact {
+  /* No rolo a coluna é estreita: mantém −, número e + dentro dela. */
+  grid-template-columns: 1.35rem minmax(2.35rem, 1fr) 1.35rem;
+  min-width: 5.2rem;
+}
+
+.quantity-control-compact .quantity-btn {
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.quantity-control-compact input[type="number"] {
+  padding: 0.45rem 0.1rem;
+  font-size: 0.8rem;
+}
+
+/* Controle de item único: switch com descrição da regra de negócio */
+.item-unico-control {
+  margin-top: 0.75rem;
+}
+
+.item-unico-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.item-unico-label {
+  display: flex !important;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 !important;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary) !important;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.item-unico-label:hover {
+  border-color: var(--accent);
+}
+
+.item-unico-label strong,
+.item-unico-label small {
+  display: block;
+}
+
+.item-unico-label strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.item-unico-label small {
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.item-unico-toggle {
+  position: relative;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: var(--border-color);
+  transition: background var(--transition);
+}
+
+.item-unico-toggle::after {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--color-text-primary);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition);
+}
+
+.item-unico-checkbox:checked + .item-unico-label {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.item-unico-checkbox:checked + .item-unico-label .item-unico-toggle {
+  background: var(--accent);
+}
+
+.item-unico-checkbox:checked + .item-unico-label .item-unico-toggle::after {
+  transform: translateX(1.1rem);
+}
+
+.item-unico-checkbox:focus-visible + .item-unico-label {
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+/* Indicadores de estoque para itens singulares */
+/* Alta especificidade e !important evitam que estilos genéricos da tabela
+   sobrescrevam as cores dos indicadores. */
+#tabela-estoque .stock-unico {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.8rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+#tabela-estoque .stock-unico.stock-disponivel {
+  color: #fff !important;
+  background-color: var(--color-info) !important;
+  box-shadow: 0 0 0 1px var(--color-primary-dim) !important;
+}
+
+#tabela-estoque .stock-unico.stock-esgotado {
+  color: #fff !important;
+  background-color: var(--color-danger) !important;
+  box-shadow: 0 0 0 1px var(--color-danger-dim) !important;
+}
+
+fieldset {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+fieldset legend {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0 0.5rem;
+}
+
+.venda-total,
+.rolo-totais {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.rolo-totais {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.rolo-totais .destaque {
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+/* Itens dinâmicos (venda/rolo) */
+.item-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 0.5rem;
+  align-items: end;
+  padding: 0.75rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.5rem;
+}
+
+.item-row select,
+.item-row input {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.item-row .btn-danger {
+  padding: 0.5rem;
+  min-width: 40px;
+}
+
+/* Modal de rolo: duas áreas claras, uma para saída e outra para entrada */
+.rolo-lados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.rolo-lado {
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
+}
+
+.rolo-saida {
+  border-top: 3px solid var(--color-danger);
+}
+
+.rolo-entrada {
+  border-top: 3px solid var(--accent);
+}
+
+.rolo-lado-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.rolo-lado-header h3 {
+  margin: 0.2rem 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.rolo-lado-header p {
+  margin: 0;
+  /* Contraste maior para leitura confortável no fundo escuro do modal. */
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+/* Textos auxiliares do modal de rolo devem permanecer legíveis. */
+#modal-rolo .form-hint,
+#modal-rolo .rolo-empty {
+  color: var(--text-secondary);
+}
+
+#modal-rolo .rolo-empty {
+  border-color: rgba(148, 163, 184, 0.45);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.rolo-lado-tag {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rolo-itens-container {
+  min-height: 3.75rem;
+}
+
+.rolo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.5rem;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.rolo-item-row {
+  display: grid;
+  /* Campos compactos: produto/nome recebe o espaço principal. A coluna de
+     quantidade comporta os dois botões e o valor sem invadir a coluna Valor. */
+  grid-template-columns: minmax(10rem, 2fr) 5.2rem 6.5rem 2.25rem;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.55rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.5rem;
+}
+
+/* Inputs dos itens do rolo não pertencem a .form-group; sem esta regra o
+   navegador usava o fundo branco padrão, diferente do tema escuro. */
+.rolo-item-row select,
+.rolo-item-row input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.45rem 0.55rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.rolo-item-row select:focus,
+.rolo-item-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-dim);
+}
+
+.rolo-item-row input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.rolo-item-row .btn-remove-rolo {
+  width: 2.25rem;
+  height: 2.15rem;
+  padding: 0;
+}
+
+/* O nome do item recebido ganha espaço para digitação, sem alargar os
+   campos de quantidade e valor. */
+.rolo-item-recebido {
+  grid-template-columns: minmax(12rem, 2.3fr) 5.2rem 6.5rem 2.25rem;
+}
+
+/* O próprio #modal-rolo é a janela fixa; aumentar apenas o filho
+   .modal-content não aumenta a área visível. */
+#modal-rolo {
+  /* A largura inclui bordas e scrollbar: evita o espaço excedente à direita. */
+  box-sizing: border-box;
+  top: 50vh;
+  left: 50vw;
+  width: min(calc(100vw - 2rem), 1280px);
+  max-width: calc(100vw - 2rem);
+  max-height: 92vh;
+  margin: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#modal-rolo .modal-content {
+  /* .modal-xl define max-width: 960px; neste modal ela é o conteúdo interno,
+     portanto não pode limitar a área enquanto a janela tem 1280px. */
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+}
+
+#modal-rolo .modal-header {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Mantém o conteúdo centralizado e evita espaços desproporcionais no popup amplo. */
+#modal-rolo form {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+#modal-rolo .rolo-lados,
+#modal-rolo .form-row {
+  align-items: stretch;
+}
+
+#modal-rolo .rolo-lado {
+  display: flex;
+  flex-direction: column;
+  /* Remove a altura vazia quando existe somente uma linha de item. */
+  min-height: 0;
+  padding: 0.8rem;
+}
+
+#modal-rolo .rolo-itens-container {
+  flex: 1;
+}
+
+#modal-rolo .rolo-totais {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+#modal-rolo .rolo-totais .destaque {
+  text-align: right;
+}
+
+#modal-rolo .modal-actions {
+  justify-content: center;
+}
+
+#modal-rolo .modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+@media (min-width: 769px) {
+  #modal-rolo .rolo-lados {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  }
+}
+
+/* ========================================
+   Modais
+   ======================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-overlay.active {
+  display: block;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  z-index: 1001;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  width: 90%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: none;
+  animation: modalIn 0.2s ease forwards;
+}
+
+.modal.active {
+  display: block;
+}
+
+@keyframes modalIn {
+  to { transform: translate(-50%, -50%) scale(1); }
+}
+
+.modal-large { max-width: 720px; }
+.modal-xl { max-width: 960px; }
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.modal-header h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.modal-content {
+  padding: 1.25rem;
+}
+
+.modal-body {
+  padding: 0.5rem 0;
+}
+
+/* Filtros do Financeiro */
+.financeiro-filtros {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1.35fr) minmax(9rem, 1fr) minmax(9rem, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--bg-tertiary);
+}
+
+.financeiro-filtros .filter-field {
+  min-width: 0;
+}
+
+.financeiro-filtros .filter-field label {
+  display: block;
+  margin: 0 0 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.financeiro-filtros select,
+.financeiro-filtros input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.financeiro-filtros select:focus,
+.financeiro-filtros input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.financeiro-filtros .btn-limpar-filtros {
+  min-height: 2.5rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .financeiro-filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .financeiro-filtros .filter-tipo,
+  .financeiro-filtros .btn-limpar-filtros {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Backup Grid - Layout harmonioso com o tema */
+.backup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: stretch;
+}
+
+.backup-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.75rem 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  min-height: 220px;
+}
+
+.backup-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(69, 214, 255, 0.08);
+}
+
+.backup-icon {
+  font-size: 2.75rem;
+  opacity: 0.9;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+}
+
+.backup-export .backup-icon { color: var(--accent); }
+.backup-import .backup-icon { color: var(--success); }
+.backup-reset .backup-icon { color: var(--danger); }
+
+.backup-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.backup-desc {
+  margin: 0 0 auto; /* Empurra o botão para o rodapé */
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 100%;
+  flex: 1; /* Preenche espaço vertical disponível */
+  /* Sem display: flex - evita bugs com strong/em inline */
+}
+
+.backup-desc.warning {
+  color: var(--warning);
+}
+
+.backup-card .btn-block {
+  width: 100%;
+  max-width: 220px;
+  margin-top: 1rem;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.backup-file-input {
+  display: none;
+}
+
+
+
+.backup-info-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+}
+
+@media (max-width: 600px) {
+  .backup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .backup-card {
+    padding: 1.5rem 1rem;
+    min-height: auto;
+  }
+
+  .backup-card .btn-block {
+    max-width: 100%;
+  }
+}
+
+/* ========================================
+   Configurações
+   ======================================== */
+
+.config-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.config-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.config-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.config-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.config-content {
+  padding: 1.25rem;
+}
+
+.config-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.config-item:last-child {
+  border-bottom: none;
+}
+
+.config-item-info h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.config-item-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Theme Select */
+.theme-select {
+  flex-shrink: 0;
+  min-width: 200px;
+  max-width: 280px;
+  padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 16px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.theme-select:hover {
+  border-color: var(--accent);
+}
+
+.theme-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.theme-select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  padding: 0.5rem;
+}
+
+.about-info {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.about-info h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.about-info .version {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.about-info p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Theme toggle button in settings */
+#btn-theme-toggle-settings {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   Toast Notifications
+   ======================================== */
+
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 280px;
+  max-width: 400px;
+  animation: slideIn 0.3s ease;
+}
+
+.toast.success { border-left: 4px solid var(--success); }
+.toast.error { border-left: 4px solid var(--danger); }
+.toast.warning { border-left: 4px solid var(--warning); }
+.toast.info { border-left: 4px solid var(--accent); }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+
+.footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: auto;
+}
+
+/* ========================================
+   Utilidades
+   ======================================== */
+
+.text-muted { color: var(--text-muted); }
+.warning { color: var(--warning); }
+
+.info-list {
+  list-style: none;
+  padding: 0.5rem 0;
+}
+
+.info-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.info-list li:last-child {
+  border-bottom: none;
+}
+
+.info-list strong {
+  color: var(--text-primary);
+}
+
+/* ========================================
+   Responsivo
+   ======================================== */
+
+@media (max-width: 768px) {
+  .rolo-lados {
+    grid-template-columns: 1fr;
+  }
+
+  #modal-rolo .rolo-totais {
+    grid-template-columns: 1fr;
+  }
+
+  #modal-rolo .rolo-totais .destaque {
+    text-align: left;
+  }
+
+  .header {
+    height: auto;
+    padding: 0.75rem 1rem;
+    gap: 0.75rem;
+  }
+
+  .nav-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0.5rem 0 0;
+  }
+
+  .main {
+    padding: 1rem;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .view-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .header-actions .btn {
+    flex: 1;
+  }
+
+  .modal {
+    width: 95%;
+    max-height: 95vh;
+  }
+
+  .item-row,
+  .rolo-item-row {
+    grid-template-columns: 1fr;
+  }
+
+  .item-row .btn-danger,
+  .rolo-item-row .btn-danger {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .toast-container {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .toast {
+    min-width: auto;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  th, td {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ========================================
+   Scrollbar
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ========================================
+   Acessibilidade - Reduzir movimento
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

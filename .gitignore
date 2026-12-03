@@ -1,0 +1,28 @@
+# Dependências
+node_modules/
+
+# Build / dist
+dist/
+build/
+*.tar.gz
+
+# IDEs e editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Backups locais (não subir para o GitHub)
+backup/
+Versions/

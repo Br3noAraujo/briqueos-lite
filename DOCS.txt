@@ -1,0 +1,422 @@
+================================================================================
+BRIQUEOS LITE — DOCUMENTAÇÃO TÉCNICA COMPLETA
+================================================================================
+Versão: Modular Auditada (Pós-Auditoria 28/11/2026)
+Arquitetura: ES Modules (ESM) — Single Page Application
+Ambiente: Navegador (IndexedDB) — Sem Backend
+================================================================================
+
+1. VISÃO GERAL
+--------------
+BriqueOS Lite é um sistema de gestão de estoque, compras, vendas, finanças e
+troca (catira/rolo) para pequenos comerciantes. Funciona 100% offline no
+navegador, usando IndexedDB para persistência. Interface responsiva, 16 temas
+(8 famílias × 2 modos), navegação por abas, modais, toasts e atalhos de teclado.
+
+--------------------------------------------------------------------------------
+2. ARQUITETURA E ESTRUTURA DE ARQUIVOS
+--------------------------------------------------------------------------------
+/home/breno/PROJECTS/BriqueOS-Lite/
+├── index.html                    # Entry point HTML (1026 linhas)
+├── style.css                     # Estilos completos + 16 temas (2000+ linhas)
+├── js/
+│   ├── app.js                    # Ponto de entrada principal (ESM)
+│   ├── db.js                     # Wrapper IndexedDB legado (compatibilidade)
+│   ├── state.js                  # State global legado (compatibilidade)
+│   ├── core/
+│   │   ├── index.js              # Barrel core
+│   │   ├── init.js               # Shim: export { init as initApplication } from '../app.js'
+│   │   ├── navigation.js         # Navegação entre views + limpeza filtros financeiro
+│   │   └── state.js              # Estado global único (State)
+│   ├── database/
+│   │   └── db.js                 # IndexedDB Wrapper (singleton DB + alias db)
+│   ├── models/
+│   │   ├── index.js              # Barrel models
+│   │   ├── categorias.js         # CRUD categorias + initDefaults
+│   │   ├── catiras.js            # CRUD catira + estoque + financeiro
+│   │   ├── compras.js            # CRUD compras + estoque + financeiro
+│   │   ├── financeiro.js         # CRUD financeiro + getResumo + estorno
+│   │   ├── produtos.js           # CRUD produtos + adjustStock (únicos)
+│   │   ├── rolos.js              # CRUD rolo + itens entregues/recebidos
+│   │   └── vendas.js             # CRUD vendas + itens + desconto + financeiro
+│   ├── ui/
+│   │   ├── index.js              # Barrel UI
+│   │   ├── confirm.js            # Modal confirmação + estorno delegation
+│   │   ├── modal.js              # Sistema de modais (open/close/all)
+│   │   ├── navigation.js         # (legado) - não usado pelo app.js
+│   │   ├── render-backup.js      # Render backup (legado)
+│   │   ├── render-catira.js      # Render catira (legado)
+│   │   ├── render-compras.js     # Render compras (legado)
+│   │   ├── render-dashboard.js   # Render dashboard (legado)
+│   │   ├── render-estoque.js     # Render estoque (legado)
+│   │   ├── render-financeiro.js  # Render financeiro (legado)
+│   │   ├── render-rolos.js       # Render rolos (legado)
+│   │   ├── render-vendas.js      # Render vendas (legado)
+│   │   ├── render.js             # Utilitários de render legados
+│   │   ├── theme.js              # Sistema de temas (initTheme, setTheme, toggleMode)
+│   │   └── toast.js              # Notificações toast (success/error/info)
+│   ├── utils/
+│   │   ├── index.js              # Barrel utils
+│   │   ├── date.js               # Utilitários de data legados
+│   │   ├── date-utils.js         # Formatação/data atual (todayInput, format)
+│   │   ├── helpers.js            # $, qs, escapeHtml, formatters, delegações
+│   │   ├── logger.js             # Logger simples
+│   │   └── money.js              # Parse/Format moeda (REAIS, não centavos)
+│   └── views/
+│       ├── app.js                # Barrel views + loadAllData/renderAll
+│       ├── backup.js             # Export/Import/Reset sistema
+│       ├── catira.js             # View catira (modal, render, delete)
+│       ├── compras.js            # View compras (modal, render, delete, novo produto)
+│       ├── dashboard.js          # View dashboard + gráfico semanal linear
+│       ├── estoque.js            # View estoque (modal, render, delete, busca)
+│       ├── financeiro.js         # View financeiro (modal, render, filtros)
+│       ├── rolos.js              # View rolos (modal, itens dinâmicos, render)
+│       └── vendas.js             # View vendas (modal, itens, desconto, auto-fill)
+└── assets/                       # Imagens (configs.png, lua.png, sol.png)
+
+--------------------------------------------------------------------------------
+3. MÓDULOS PRINCIPAIS (CORE)
+--------------------------------------------------------------------------------
+
+3.1 State (js/core/state.js)
+    Estado global único, exposto em window.State:
+    - currentView, editingId, editingType, estornoTarget, confirmCallback
+    - vendaItens[], roloEntregues[], roloRecebidos[]
+    - Caches: produtos[], compras[], vendas[], catiras[], rolos[], financeiro[], categorias[]
+
+3.2 Database (js/database/db.js)
+    Singleton DB (class Database):
+    - name: 'BriqueOSLite', version: 2
+    - Stores: produtos, compras, vendas, catiras, rolos, financeiro, categorias
+    - Índices: nome/codigo/categoria (produtos), produtoId/data (compras), data (vendas/catiras/rolos),
+               tipo/categoria/data/origemId (financeiro), nome/tipo (categorias)
+    - Métodos: init, getAll, get, add, put, delete, getByIndex, clear, clearAll, exportAll, importAll
+
+3.3 Theme (js/ui/theme.js)
+    - initTheme(): restaura tema/modo do localStorage, aplica no documentElement
+    - setTheme(name): aplica data-theme, persiste
+    - toggleMode(): alterna data-mode (dark/light), persiste
+    - 8 famílias: default, solarized, oldmoney, monokai, nord, tokyonight, dracula, neon, dollar
+    - 2 modos: dark, light → 16 combinações
+
+3.4 Navigation (js/ui/navigation.js)
+    - initNavigation(): bind click nas .nav-tab
+    - switchView(viewName): atualiza tabs, views, State.currentView, localStorage, limpa filtros se 'financeiro'
+    - renderCurrentView(): despacha para render* da view ativa
+
+3.5 Helpers (js/utils/helpers.js)
+    - $(id): seletor otimizado (getElementById/querySelector)
+    - qs(sel): querySelector
+    - escapeHtml(str): sanitização básica
+    - formatPagamento, formatTipoFinanceiro, formatCategoriaProduto, formatEstadoProduto
+    - initQuantityControls(): delegação botões +/- em .quantity-control
+    - initDeleteMovDelegation(): delegação .btn-delete-mov → window.confirmDeleteMovimentacao
+    - initEstornoDelegation(): delegação .btn-estorno → Modal.open('modal-estorno')
+
+--------------------------------------------------------------------------------
+4. MODELS (REGRAS DE NEGÓCIO)
+--------------------------------------------------------------------------------
+
+4.1 Produtos (js/models/produtos.js)
+    - loadAll(): carrega State.produtos
+    - get(id): busca por ID
+    - save(data):
+        * custo/venda via Money.parse
+        * unico: boolean → quantidade forçada para 1
+        * autoIncrement: id omitido se novo
+    - delete(id): bloqueia se houver compras/vendas/catiras/rolos vinculados
+    - adjustStock(produtoId, delta, {estorno}):
+        * Impede repoção de item único esgotado (exceto estorno)
+        * Normaliza quantidade (Number)
+        * Valida estoque ≥ 0
+    - getNome(id), getValorVenda(id), getValorCusto(id)
+
+4.2 Compras (js/models/compras.js)
+    - loadAll(): ordena por data desc
+    - save(data):
+        * Valida produto, quantidade ≥ 1, valorTotal > 0
+        * Ajusta estoque (+quantidade)
+        * Registra financeiro: tipo='saida', categoria='compra', origem='compra'
+    - delete(id): estorna estoque (-quantidade) + financeiro (estorno entrada)
+
+4.3 Vendas (js/models/vendas.js)
+    - loadAll(): ordena por data desc
+    - save(data):
+        * Suporta múltiplos itens (vendaItens)
+        * Calcula subtotal, desconto, total
+        * Valida estoque suficiente (exceto edição)
+        * Ajusta estoque (-quantidade por item)
+        * Registra financeiro: tipo='entrada', categoria='venda', origem='venda'
+    - delete(id): estorna estoque (+quantidade) + financeiro (estorno saida)
+
+4.4 Catira (js/models/catiras.js)
+    - loadAll(): ordena por data desc
+    - save(data):
+        * Cria produto recebido se necessário (categoria 5, custo = valorTroca)
+        * Valida produtos diferentes, estoque entregue ≥ 1
+        * Ajusta estoque: entregue -1, recebido +1
+        * Financeiro se dinheiro ≠ 0 (entrada/saida, categoria='catira')
+    - delete(id): estorna estoque entregue +1, tenta deletar produto recebido se criado pela catira
+
+4.5 Rolos (js/models/rolos.js)
+    - loadAll(): ordena por data desc
+    - save(data):
+        * Itens entregues (produtoId, qtd, valor) + recebidos (nome, qtd, valor)
+        * Valida estoque suficientes nos entregues
+        * Ajusta estoque: entregues -qtd, recebidos +qtd (cria produtos recebidos)
+        * Financeiro: diferença (dinheiro) → entrada/saida categoria='rolo'
+    - delete(id): estorna estoque todos os itens (entregues +qtd, recebidos -qtd)
+
+4.6 Financeiro (js/models/financeiro.js)
+    - loadAll(): ordena por data desc
+    - getResumo(): {entradas, saidas, saldo} — SÍNCRONO (lê State)
+    - getFiltered(tipo, dataInicio, dataFim): filtra State.financeiro
+    - add(data): entrada/saida manual (origem='manual')
+    - addManual(data): alias
+    - updateByOrigem(origem, origemId, updates): atualiza ou cria registro financeiro
+    - estornar(origemInfo, motivo): cria registro tipo='estorno' com valor original
+    - deleteAll()/clear(): limpa tabela financeiro
+    - delete(id): remove registro específico
+
+4.7 Categorias (js/models/categorias.js)
+    - loadAll(): carrega State.categorias
+    - save(data): CRUD básico (não permite delete de fixas)
+    - initDefaults(): cria 5 categorias padrão se vazio
+    - getNome(id), getOptions()
+
+--------------------------------------------------------------------------------
+5. VIEWS (INTERFACE DO USUÁRIO)
+--------------------------------------------------------------------------------
+
+5.1 Dashboard (js/views/dashboard.js)
+    - renderDashboard():
+        * Stats: total produtos (qtd), valor estoque (venda*qtd), total vendas, total compras, saldo, mov hoje
+        * Métricas hoje: compras, vendas, lucro (custo real por item)
+        * Lucro semanal/mensal, ticket médio
+        * Gráfico semanal: 7 barras (Seg-Dom) com ESCALA LINEAR SIMÉTRICA
+            - Domínio: maxPositivo/minNegativo + 10% margem
+            - Linha zero dinâmica: zeroLine% = (0 - domainMin) / range * 100
+            - Barras positivas: bottom=zeroLine%, height=valueY-zeroLine% (crescem ↑)
+            - Barras negativas: bottom=valueY, height=zeroLine%-valueY (crescem ↓)
+        * Últimas 10 movimentações financeiras (tabela com ações delete/estorno)
+
+5.2 Estoque (js/views/estoque.js)
+    - renderEstoque(): tabela com busca, badges categoria/estado, indicador único (disponível/esgotado)
+    - openProdutoModal(produto?): modal novo/editar (campo único oculta quantidade)
+    - confirmDeleteProduto(id): deleta via model
+
+5.3 Compras (js/views/compras.js)
+    - renderCompras(): tabela com busca, custo unitário calculado (valorTotal/qtd)
+    - openCompraModal(compra?): modal com select produto + opção "Novo Produto"
+    - openEditarCompraModal(id): pré-preenche
+    - handleNovoProdutoCompra(): cria produto rápido + seleciona
+    - confirmDeleteCompra(id)
+
+5.4 Vendas (js/views/vendas.js)
+    - renderVendas(): tabela com itens, desconto, total
+    - openVendaModal(venda?): modal com itens dinâmicos (add/remove), auto-fill valor total
+    - updateVendaTotal(): recalcula total - desconto (evento 'venda-update-total')
+    - confirmDeleteVenda(id)
+
+5.5 Catira (js/views/catira.js)
+    - renderCatira(): tabela entregue ↔ recebido + valor troca + dinheiro
+    - openCatiraModal(catira?): modal com select entregue + input nome recebido
+    - confirmDeleteCatira(id)
+
+5.6 Rolos (js/views/rolos.js)
+    - renderRolos(): tabela com totais entregue/recebido/dinheiro
+    - openRoloModal(rolo?): modal duas colunas (entregues/recebidos) + itens dinâmicos
+    - renderRoloEntregues/Recebidos(): renderiza linhas dos arrays State.roloEntregues/Recebidos
+    - updateRoloTotais(): soma totais
+    - confirmDeleteRolo(id)
+
+5.7 Financeiro (js/views/financeiro.js)
+    - renderFinanceiro(): lê filtros (tipo, dataIni, dataFim), mostra resumo + tabela
+    - openFinanceiroModal(tipo): modal entrada/saida com categorias dinâmicas
+    - Filtros: tipo (entrada/saida), data início/fim, botão limpar
+
+5.8 Backup (js/views/backup.js)
+    - exportarBackup(): DB.exportAll() → download JSON
+    - importarBackup(file): DB.importAll() → recarrega tudo + renderAll
+    - resetSistema(confirmacao): se confirmacao==='RESETAR' → DB.clearAll() + localStorage.clear() + reload
+
+--------------------------------------------------------------------------------
+6. SISTEMA DE TEMAS (16 VARIANTES)
+--------------------------------------------------------------------------------
+Famílias (data-theme):
+1. default        — Tema original BriqueOS (azul/verde escuro)
+2. solarized      — Ethan Schoonover (equilíbrio cromático)
+3. oldmoney       — Elegância clássica (serif, dourado/oliva)
+4. monokai        — Vibrante IDE (rosa/verde/roxo)
+5. nord           — Minimalismo ártico (gelo/azul glacial)
+6. tokyonight     — Cyberpunk noturno (azul/violeta glow)
+7. dracula        — Gótico moderno (roxo/rosa/ciano)
+8. neon           — Cyberpunk futurista (ciano/magenta/verde elétrico)
+9. dollar         — Gravura monetária vintage (verde cédula/dourado/serif)
+
+Modos (data-mode): dark | light
+Tokens CSS: --color-*, --bg-*, --text-*, --accent, --success, --warning, --danger, --shadow-*, --radius*, --font-*
+Aplicação: document.documentElement.setAttribute('data-theme', name) + data-mode
+
+--------------------------------------------------------------------------------
+7. PERSISTÊNCIA (INDEXEDDB)
+--------------------------------------------------------------------------------
+- Banco: 'BriqueOSLite' v2
+- Stores: 7 (produtos, compras, vendas, catiras, rolos, financeiro, categorias)
+- Operações assíncronas via Promises (wrappers em Database class)
+- Backup/Restore: exportAll/importAll (JSON completo + meta)
+- Reset: clearAll() transacional em todas as stores
+
+--------------------------------------------------------------------------------
+8. EVENTOS E COMUNICAÇÃO
+--------------------------------------------------------------------------------
+- CustomEvent 'venda-update-total': sincroniza total/desconto no modal venda
+- Delegação única (helpers.js):
+    * .btn-delete-mov → window.confirmDeleteMovimentacao(id, fromFinanceiroTab)
+    * .btn-estorno → State.estornoTarget + Modal.open('modal-estorno')
+    * .quantity-control [data-quantity-action] → input.dispatchEvent(input/change)
+- Global window API (exposto em app.js):
+    State, DB, Money, DateUtils, Toast, Modal, Confirm
+    Models: Produtos, Compras, Vendas, Catiras, Rolos, Financeiro, Categorias
+    Renders: renderDashboard, renderEstoque, renderCompras, renderVendas, renderCatira, renderRolos, renderFinanceiro, renderBackup
+    Modals: openProdutoModal, openCompraModal, openEditarCompraModal, openVendaModal, openCatiraModal, openRoloModal, openFinanceiroModal
+    Deletes: confirmDeleteProduto, confirmDeleteCompra, confirmDeleteVenda, confirmDeleteCatira, confirmDeleteRolo
+    Backup: exportarBackup, importarBackup, resetSistema
+    Utils: $, qs, escapeHtml, formatPagamento, formatTipoFinanceiro, formatCategoriaProduto, formatEstadoProduto
+    Theme: initTheme, setTheme, toggleMode, switchView
+
+--------------------------------------------------------------------------------
+9. ATALHOS DE TECLADO
+--------------------------------------------------------------------------------
+- Escape: Fecha todos os modais
+- Ctrl+N: Novo item na view atual (produto/compra/venda/catira/rolo/entrada)
+- Ctrl+Shift+T: Alterna modo dark/light
+
+--------------------------------------------------------------------------------
+10. FLUXOS CRÍTICOS DE NEGÓCIO
+--------------------------------------------------------------------------------
+
+10.1 Venda com Desconto
+    1. Usuário preenche quantidade, valor total, desconto
+    2. Evento 'venda-update-total' recalcula: total = valorTotal - desconto
+    3. Submit → Vendas.save({itens:[{produtoId, qtd, precoUnitario, desconto}], desconto, ...})
+    4. Model: ajusta estoque (-qtd), cria financeiro entrada (categoria=venda)
+
+10.2 Compra com Custo Unitário
+    1. Usuário preenche quantidade, valor total
+    2. Custo unitário = valorTotal / qtd (exibido na tabela)
+    3. Submit → Compras.save({produtoId, qtd, valorTotal})
+    4. Model: ajusta estoque (+qtd), cria financeiro saida (categoria=compra)
+
+10.3 Catira (Troca)
+    1. Seleciona produto entregue, digita nome recebido, valor troca, dinheiro
+    2. Model: cria produto recebido (categoria=5, custo=valorTroca, qtd=0)
+    3. Ajusta estoque: entregue -1, recebido +1
+    4. Financeiro se dinheiro≠0
+
+10.4 Rolo (Troca Múltipla)
+    1. Adiciona N itens entregues (produto+qtd+valor) + M recebidos (nome+qtd+valor)
+    2. Valida estoque entregues
+    3. Model: ajusta estoque todos itens, cria produtos recebidos
+    4. Financeiro: diferença (dinheiro)
+
+10.5 Estorno
+    1. Botão ↩ na tabela financeiro → Modal estorno (motivo)
+    2. Confirm → Financeiro.estornar({tipo, origemId}, motivo)
+    3. Cria registro financeiro tipo='estorno' com valor original invertido
+    4. Estoque NÃO é alterado (apenas financeiro)
+
+10.6 Exclusão de Movimentação (Dashboard/Financeiro)
+    1. Botão 🗑 → Confirm
+    2. Busca origem/origemId no financeiro
+    3. Estorna estoque conforme origem (venda/compra/catira/rolo)
+    4. Deleta registro origem + financeiro
+    5. Recarrega tudo + renderAll
+
+--------------------------------------------------------------------------------
+11. VALIDAÇÕES E REGRAS
+--------------------------------------------------------------------------------
+- Produto único: quantidade sempre 1, não pode ser reposto (exceto estorno da venda que o esgotou)
+- Estoque nunca negativo: validate em adjustStock
+- Código de produto único (índice unique no IndexedDB)
+- Categorias fixas não deletáveis (Celulares, Veiculos, Eletricos, Ferramentas, Outros)
+- Valores monetários: REAIS (não centavos) — Money.parse/format
+- Datas: ISO YYYY-MM-DD (input[type=date])
+
+--------------------------------------------------------------------------------
+12. TESTES E QUALIDADE
+--------------------------------------------------------------------------------
+- Testes de Integração: 15 suítes (jsdom + fake-indexeddb)
+    1. Inicialização
+    2. Cadastro Produto (comum + único)
+    3. Venda + Edição
+    4. Compra + Edição
+    5. Financeiro Manual + Filtros
+    6. Catira + Exclusão
+    7. Rolo + Exclusão
+    8. Navegação (8 views)
+    9. Temas (9 famílias + modo toggle)
+    10. Exclusão Venda + Estorno
+    11. Exclusão Movimentação Dashboard
+    12. Exclusão Manual
+    13. Limpar Histórico
+    14. Backup/Export/Reset
+    15. Persistência IndexedDB
+- ✅ 15/15 PASSAM
+- Sintaxe: node --check (todos arquivos JS)
+- ESM Link: vm.SourceTextModule (614 módulos vinculados)
+- ESLint: no-undef (0 erros)
+
+--------------------------------------------------------------------------------
+13. ARQUIVOS LEGADOS / COMPATIBILIDADE
+--------------------------------------------------------------------------------
+Mantidos para não quebrar referências antigas (não usados pelo app.js):
+- js/db.js           → Database class + export db (singleton)
+- js/state.js        → export State (idêntico a core/state.js)
+- js/core/navigation.js → (não importado)
+- js/ui/render-*.js  → Views legadas (importam ../db.js, ../state.js)
+- js/models/Categorias.js.bak → Backup PascalCase
+
+--------------------------------------------------------------------------------
+14. BACKUPS DE VERSÃO (BriqueOS-Lite/Versions/)
+--------------------------------------------------------------------------------
+97+ arquivos .tar.gz documentando evolução:
+- briqueos-lite-monolito-pre-modularization-20261127-1936.tar.gz (monólito original)
+- briqueos-lite-modular-audited-20261128-0113.tar.gz (modular auditado)
+- briqueos-lite-final-fixed-20261128-0302.tar.gz (ESTE BACKUP — pós-correções finais)
+- Versões v1-v44 + v15-v38 (iterações de features/fixes)
+
+--------------------------------------------------------------------------------
+15. PROBLEMAS CONHECIDOS / LIMITAÇÕES
+--------------------------------------------------------------------------------
+1. Cache do navegador: alterações em JS/CSS exigem Hard Refresh (Ctrl+Shift+R)
+2. Global window pollution: 50+ variáveis expostas (padrão legado necessário para delegação)
+3. Duas versões de render (views/ vs ui/render-*) — ui/* são legadas
+4. Gráfico semanal: linha zero tracejada via CSS ::before (pode não aparecer em impressão)
+5. Valores muito pequenos (<0.5% altura) têm floor visual 0.5% no gráfico
+6. Sem Service Worker / PWA — não instala como app
+7. Sem sincronização multi-dispositivo (offline-first local only)
+
+--------------------------------------------------------------------------------
+16. COMO EXECUTAR
+--------------------------------------------------------------------------------
+1. Servir via HTTP (necessário para ES Modules + IndexedDB):
+   python3 -m http.server 3000
+   # ou
+   npx serve .
+2. Abrir http://localhost:3000/index.html
+3. Navegador moderno com suporte a IndexedDB e ES Modules
+
+--------------------------------------------------------------------------------
+17. CHECKLIST DE DEPLOY / VALIDAÇÃO
+--------------------------------------------------------------------------------
+[✓] node --check em todos .js
+[✓] ESLint no-undef
+[✓] ESM link check (614 módulos)
+[✓] 15/15 testes integração
+[✓] Backup versionado em Versions/
+[✓] DOCS.txt atualizado
+
+================================================================================
+FIM DA DOCUMENTAÇÃO — BRIQUEOS LITE vModular-Auditado-20261128
+================================================================================

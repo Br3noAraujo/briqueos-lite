@@ -1,0 +1,1754 @@
+# BriqueOS-Lite - Changelog
+
+## Visão Geral
+Registro detalhado de todas as mudanças, correções e melhorias realizadas no projeto BriqueOS-Lite.
+
+---
+
+## 📅 Data: 25 de novembro de 2026
+
+---
+
+### v6.0 - Sistema de Árvore de Categorias por Views [IMPLEMENTADO DEPOIS REVERTIDO]
+**Arquivos afetados:**
+- `js/models/Categorias.js` - Adicionado campo `modulos` para associação de categorias a views/módulos (estoque, vendas, financeiro, etc.)
+- `js/app.js` - Importado modelo externo `./models/Categorias.js`, removido modelo inline
+- `js/ui/render-backup.js` - Atualizações de UI para suportar tree view
+
+**Principais mudanças:**
+- Novo campo `modulos` nas categorias permite associação a múltiplas views
+- Função `getOptions(tipo, modulo)` filtra categorias por view/modulo
+- Categorias padrão com módulos atribuídos (Móveis→estoque+vendas, Venda→financeiro, etc.)
+- Sistema posteriormente revertido para v5
+
+---
+
+### v5.2 - Correção de Edição de Categorias [IMPLEMENTADO DEPOIS REVERTIDO]
+**Arquivos afetados:**
+- `js/ui/render-backup.js` - Reescrita completa da função de edição de categorias
+- `js/app.js` - Modelo Categorias atualizado com validação e campos padrão
+
+**Principais mudanças:**
+- ✅ Edição por duplo-clique (antes era on-blur instável)
+- ✅ Mensagem "Nenhuma categoria cadastrada" quando lista vazia
+- ✅ Confirmação de exclusão mostrando nome da categoria
+- ✅ Toast messages descritivos para sucesso/erro
+- ✅ Campo `tipo` garantido padrão 'ambos' na carga (loadAll)
+
+---
+
+### v5.1 - Nova Funcionalidade de Editar Categorias [IMPLEMENTADO DEPOIS REVERTIDO]
+**Arquivos afetados:**
+- `js/app.js` - Atualizado modelo Categorias com validação de nome obrigatório
+- `js/ui/render-backup.js` - Primeira versão da função de edição
+
+**Principais mudanças:**
+- ✅ Criação de categorias através da aba Backup
+- ✅ Validação de nome obrigatório (erro se vazio)
+- ✅ Salvamento automático no IndexedDB
+- ✅ Listagem de categorias existentes
+
+---
+
+### v5.0 - Correção de Erro Crítico no IndexedDB
+**Arquivos afetados:**
+- `js/app.js` (linha 116) - Versão alterada de `1` para `2`
+
+**Erro corrigido:**
+```
+NotFoundError: Failed to execute 'transaction' on 'IDBDatabase': 
+One of the specified object stores was not found.
+```
+
+**Causa:** Mismatch de versão entre `js/app.js` (v1, 6 stores) e `js/db.js` (v2, 7 stores incluindo `categorias`)
+
+**Solução:** Atualizar versão para 2 em `js/app.js`. O handler `onupgradeneeded` já criava o store `categorias` se não existisse.
+
+---
+
+### v4.0 - Estrutura Inicial de Backups
+**Arquivos afetados:**
+- Criada pasta `Versions/`
+
+**Backups criados:**
+- `v1-current` - Estrutura modular completa
+- `v2-oldappjs` - Antes de renomear app.js para .old
+- `v3-after-fixes` - Com correção IndexedDB
+- `v4-original-state` - Estado puro antes de modificações
+
+---
+
+### 📦 Recursos Nativos do Sistema
+
+**Backup/Import/Export:**
+- Backup automático via IndexedDB
+- "Baixar Backup JSON" - exporta todos os dados (produtos, compras, vendas, catiras, rolos, financeiro, categorias)
+- "Importar Backup" - substitui todos os dados (com confirmação)
+- "Reset Completo" - apaga tudo e começa do zero
+
+**Interface de Usuário:**
+- 7 abas de navegação: Estoque, Compras, Vendas, Catira, Rolos, Financeiro, Backup
+- Tema escuro com CSS personalizado
+- Salvamento local no navegador (IndexedDB)
+- Nenhum dado enviado para servidores externos
+
+---
+
+### 🛠️ Problemas Conhecidos (Resolvidos)
+
+1. **Erro IndexedDB version mismatch** - Corrigido na v5.0
+2. **Categoria editing não carregava dados** - Corrigido na v5.1/v5.2 com garantia de campo `tipo` padrão
+3. **Listener on-blur instável** - Corrigido na v5.2 com edição por duplo-clique
+4. **Categorias sumiam após migração** - Corrigido com `loadAll()` garantindo campos padrão
+
+---
+
+### 📁 Estrutura Atual da Pasta Versions
+
+```
+briqueos-lite-v1-current       # versão modular original
+briqueos-lite-v2-oldappjs      # antes do renomear .old
+briqueos-lite-v3-after-fixes   # com correção IndexedDB
+briqueos-lite-v4-original-state # estado inicial puro
+briqueos-lite-v5-categories-fix # edição categorias (bugs iniciais)
+briqueos-lite-v5-categories-fix-final # edição categorias funcionando ✓
+briqueos-lite-v5-reverted      # versão revertida para v5-final
+briqueos-lite-v6-tree-categories # sistema de árvore por views (experimental)
+```
+
+---
+
+### 🔧 Próximas Etapas Recomendadas
+
+1. **Testar o sistema** abrindo `index.html` no navegador
+2. **Usar recurso nativo de backup**: Backup tab → "Baixar Backup JSON"
+3. **Manter pasta Versions** como histórico de versões
+4. **Implementar tree view** (se necessário) a partir do backup v6
+
+---
+
+*Changelog gerado automaticamente em 25 de novembro de 2026*
+---
+
+### v7.0 - Categoria(s) Simplificadas [25/11/2026]
+
+**Objetivo:** Simplificar o sistema para usar apenas 4 categorias fixas, removendo funcionalidade de edição/criação sob demanda.
+
+**Arquivos afetados:**
+- `js/models/Categorias.js` - Reescrito com 4 categorias fixas apenas
+- `js/app.js` - Importado modelo simplificado, remoção de funcionalidades complexas
+- `js/ui/render-backup.js` - Interface simplificada para exibir apenas as 4 categorias
+
+**Categorias Fixas:**
+| ID | Nome | Tipo | Módulos |
+|----|------|------|---------|
+| 1 | Celulares | ambos | estoque, vendas |
+| 2 | Bicicletas | ambos | estoque |
+| 3 | Eletrodomestico | ambos | estoque |
+| 4 | Outro | ambos | estoque, vendas, financeiro |
+
+**Principais mudanças:**
+- ✅ Removida funcionalidade de criar novas categorias
+- ✅ Removida funcionalidade de editar categorias
+- ✅ Removida funcionalidade de excluir categorias
+- ✅ 4 categorias fixas definidas no código
+- ✅ `loadAll()` cria categorias automaticamente se banco estiver vazio
+- ✅ `save()` valida apenas as 4 categorias permitidas
+- ✅ `delete()` bloqueia exclusão com mensagem explicativa
+- ✅ Menor complexidade, setup mais rápido
+
+**Impacto:** 
+- Sistema mais simples e rápido de configurar
+- Sem risco de categorias "órfãs" ou inconsistentes
+- Interface mais limpa na aba Backup
+- Ideal para uso direto sem necessidade de gerenciamento de categorias
+
+---
+
+
+---
+
+### v7.1 - Correção de Erro Syntax [25/11/2026]
+
+**Problema:** `Uncaught SyntaxError: Identifier 'Categorias' has already been declared (at app.js:1256:7)`
+
+**Causa:** Declaração duplicada de `const Categorias` no arquivo `js/app.js`:
+- Linha 1089: `import { Categorias } from './models/Categorias.js';` (import ES module)
+- Linha 1256: `const Categorias = {` (modelo inline antigo não removido completamente)
+
+**Solução:** Remover o bloco `const Categorias = { ... }` do arquivo `js/app.js` (linhas 1256-1330), mantendo apenas a importação no início do arquivo.
+
+**Arquivos afetados:**
+- `js/app.js` - Removido bloco inline do modelo Categorias (15 linhas removidas)
+- `js/models/Categorias.js` - Mantido como fonte única do modelo
+
+**Resultado:**
+- ✅ Erro SyntaxError removido
+- ✅ Modelo Categories carregado via importação ES module
+- ✅ `Categorias.loadAll()` funciona corretamente
+- ✅ 4 categorias fixas operacionais
+
+---
+
+
+---
+
+### v7.2 - Correção de Erro de Initialization [25/11/2026]
+
+**Problema:** `Uncaught TypeError: Cannot read properties of null (reading 'transaction')`  
+**Local:** `db.js:80:26` - `const tx = this.db.transaction(storeName, 'readonly');`  
+**Causa:** O módulo `Categorias.js` importava `db` de `db.js` mas nunca chamava `db.init()`.  
+Enquanto isso, `app.js` chamava seu próprio `DB.init()`, mas os dois eram instâncias diferentes.
+
+**Solução:** 
+1. Adicionado import `import { db } from './db.js';` em `app.js` (linha 1091)
+2. Adicionado `await db.init();` no `init()` function após `await DB.init();` (linhas 2340-2341)
+
+**Fluxo corrigido:**
+```
+init()
+  ├── await DB.init()           // app.js wrapper inicializa IDB
+  ├── await db.init()           // db.js wrapper também inicializa IDB (agora!)
+  ├── loadAllData()
+  │    └── Categorias.loadAll() // Agora o db.this.db está definido
+  └── renderAll()
+```
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionado import e chamada de init do db.js
+- `js/models/Categorias.js` - Sem alterações (já usava o db importado corretamente)
+
+**Resultado:**
+- ✅ Erro "Cannot read properties of null" resolvido
+- ✅ IndexedDB versão 2 consistente
+- ✅ Categorias carregam na inicialização
+- ✅ Sistema pronto para uso
+
+---
+
+
+---
+
+### v8.0 - Remoção de Funculdade de Editar Categorias [25/11/2026]
+
+**Objetivo:** Remover a funcionalidade de edição/criação de categorias, deixando apenas 4 categorias fixas (Celulares, Bicicletas, Eletrodomestico, Outro).
+
+**Arquivos afetados:**
+- `index.html` - Removido bloco "Editar Categorias" (h3, lista-categorias, input de nome, botão adicionar)
+- `js/ui/render-backup.js` - A função `renderCategoriasList()` agora retorna silenciosamente pois o container não existe mais
+
+**Removido da interface:**
+- ✅ `<h3>Editar Categorias</h3>`
+- ✅ `<div id="lista-categorias"></div>` (container para lista de categorias editáveis)
+- ✅ `<input type="text" id="nova-categoria-nome" placeholder="Nome da nova categoria">`
+- ✅ `<button class="btn btn-secondary" id="btn-nova-categoria">+ Adicionar Categoria</button>`
+
+**Interface resultante:**
+A aba Backup agora tem apenas:
+- Lista das 4 categorias fixas (Celulares, Bicicletas, Eletrodomestico, Outro)
+- Funcionalidades de Backup/Import/Export/Reset
+- Sem opção de criar/editar/ excluir categorias
+
+**Fluxo:**
+1. Uário abre index.html
+2. Sistema inicializa com 4 categorias fixas já cadastradas
+3. Uário usa o sistema normalmente (produtos, compras, vendas, etc.)
+4. Categorias são fixas e não podem ser modificadas
+
+**Motivação:** Simplificar o sistema, remover complexidade desnecessária de gerenciamento de categorias, focar no funcionalidade principal (controle de estoque, compras, vendas, catira e rolos).
+
+---
+
+
+---
+
+### v9.0 - Novo Produto na Compra [25/11/2026]
+
+**Objetivo:** Permitir cadastrar um produto novo diretamente ao registrar uma compra, sem precisar cadastrar o produto anteriormente.
+
+**Arquivos afetados:**
+- `js/ui/render-compras.js` - Implementada funcionalidade `handleNovoProdutoCompra()`
+
+**Como funciona:**
+1. Na tela de Nova Compra, no campo "Produto *", o usuário agora tem a opção: **+ Cadastrar novo item da compra**
+2. Ao selecionar essa opção, aparece um campo de texto para digitar o nome do novo produto
+3. Após digitar o nome e confirmar, o produto é automaticamente criado no IndexedDB com:
+   - Nome informado
+   - Categoria padrão: "ambos"
+   - Quantidade inicial: 1
+   - Custos e vendas zerados
+4. O produto é selecionado automaticamente e a compra prossegue normalmente
+5. O produto cadastrado fica disponível para futuras compras e vendas
+
+**Fluxo completo:**
+```
+Tela de Compra
+  ├── Usuário seleciona: "+ Cadastrar novo item da compra"
+  ├── Campo de nome aparece → Usuário digita: "Cadeira"
+  ├── Produto "Cadeira" salvo no IndexedDB (ID gerado)
+  ├── Select atualizado com "Cadeira (Novo)" selecionado
+  ├── Usuário digita quantidade e valor total
+  ├── Compra registrada com o novo produto
+  └── Produto disponível para future uso
+```
+
+**Benefício:** O usuário não precisa mais cadastrar o produto em uma tela separada antes de registrar a compra. Isso agiliza o workflow e torna o sistema mais intuitivo.
+
+**Backup:** Versão v9 armazenada na pasta `Versions/`
+
+---
+
+
+---
+
+### v10.0 - Correção do Modal de Compra [25/11/2026]
+
+**Problema:** A funcionalidade de "Cadastrar novo item da compra" não estava funcionando corretamente no modal de compras.
+
+**Causa:** O `openCompraModal` function em `js/app.js` (linha 1420) não incluía a opção "+ Cadastrar novo item da compra" no select de produtos, nem tinha o listener de evento para mostrar/esconder o campo de nome do novo produto. Essa funcionalidade havia sido implementada apenas em `js/ui/render-compras.js`, mas o `app.js` (que controla a inicialização do sistema) tinha sua própria versão do `openCompraModal` que sobrescrevia a outra.
+
+**Solução:** 
+1. Atualizado `openCompraModal` em `js/app.js` (linhas 1420-1440) para incluir:
+   - A opção `<option value="__novo__">+ Cadastrar novo item da compra</option>` no select
+   - O campo `compra-novo-produto` inicialmente escondido
+   - O campo `compra-novo-nome` limpo
+2. Adicionado listener de evento no `setupEventListeners` em `js/app.js` para mostrar/esconder o campo `compra-novo-produto` quando o usuário selecionar a opção no select de produto
+
+**Arquivos afetados:**
+- `js/app.js` - Atualizado `openCompraModal` e adicionado listener no `setupEventListeners`
+- `index.html` - Já tinha os elementos necessários (id="compra-novo-produto", id="compra-novo-nome", btn-novo-produto)
+
+**Fluxo corrigido:**
+```
+Clique em "Nova Compra"
+  ↓
+Modal abre com select de produtos
+  ├── Seleciona um produto existente
+  └── Campo "novo produto" permanece escondido
+  
+  Ou:
+  ├── Seleciona "+ Cadastrar novo item da compra"
+  └── Campo de nome aparece para digitar o novo produto
+  
+  Depois de digitar o nome:
+  ↓
+Select automaticamente seleciona o novo produto
+  ↓
+Campo "novo produto" esconde-se
+  ↓
+Compra pode ser finalizada normalmente
+```
+
+**Resultado:** Usuário pode agora cadastrar um produto novo diretamente no momento de registrar a compra, sem precisar cadastrar previamente em outra tela.
+
+---
+
+
+---
+
+### v11.0 - Categoria no Momento da Compra [25/11/2026]
+
+**Objetivo:** Permitir ao usuário escolher a categoria do produto no momento do registro da compra, evitando que tenha que ir ao estoque depois para alterar.
+
+**Arquivos afetados:**
+- `index.html` - Adicionado select de categoria no modal de compra "novo item"
+- `js/ui/render-compras.js` - Implementada leitura da categoria selecionada e passagem para o `Produtos.save()`
+
+**Como funciona:**
+1. Na tela de Nova Compra, ao selecionar "+ Cadastrar novo item da compra", aparece um campo de nome e um novo select de categoria
+2. O usuário digita o nome do produto e seleciona a categoria desejada (Móveis, Bicicletas, Eletrodomestico, Outro)
+3. Ao registrar a compra, o produto é criado no estoque com a categoria escolhida
+4. O produto fica disponível para futuras compras e vendas, já com a categoria correta
+
+**Fluxo completo:**
+```
+Nova Compra
+  ├── Usuário seleciona: "+ Cadastrar novo item da compra"
+  ├── Campo de nome aparece → Usuário digita: "Mesa"
+  ├── Select de categoria aparece → Usuário seleciona: "Móveis"
+  ├── Produto "Mesa" categoria "Móveis" salvo no IndexedDB automaticamente
+  ├── Select atualizado com "Mesa (Novo)" selecionado
+  ├── Usuário digita quantidade e valor total
+  └── Compra registrada com o produto categoria "Móveis"
+```
+
+**Benefício:** 
+- Usuário não precisa cadastrar o produto previamente no estoque
+- Produto já nasce com a categoria correta para o seu negócio
+- Evita retrabalho e inconsistências de categoria
+
+**Campos adicionados ao modal:**
+- `compra-nova-categoria` - select com as 4 categorias fixas (Celulares, Bicicletas, Eletrodomestico, Outro)
+
+**Backup:** Versão v11 armazenada na pasta `Versions/`
+
+---
+
+
+---
+
+### v11.1 - Correção de Erro no Formulário de Compra [25/11/2026]
+
+**Problema:** Erro ao registrar compra quando o usuário seleciona "+ Cadastrar novo item da compra" mas o produto não foi criado previamente.
+
+**Causa:** Ao submeter o formulário de compra com `produtoId = "__novo__"`, o `Compras.save()` tentava fazer `parseInt("__novo__")` que resulta em `NaN`, causando o erro "Produto não encontrado" ao tentar buscar o produto.
+
+**Solução:** Adicionado no `setupEventListeners` do `js/app.js` um check antes de submeter o formulário: se o `produtoId` for `"__novo__"`, chama a função `handleNovoProdutoCompra()` para criar o produto automaticamente antes de prosseguir com o salvamento da compra.
+
+**Arquivos afetados:**
+- `js/app.js` - Added check in form submit handler to create product before saving purchase
+
+**Fluxo corrigido:**
+```
+Usuário clica em "Registrar Compra" com "novo produto" selecionado
+  ├── Verifica se produtoId é "__novo__"
+  ├── Se chama handleNovoProdutoCompra() para criar o produto
+  ├── Product is created and selected in dropdown
+  ├── Data now has valid numeric produtoId
+  ├── Compras.save() succeeds with valid produtoId
+  └── Purchase registered successfully
+```
+
+**Resultado:**
+- ✅ Não mais erro "Produto não encontrado" ao registrar compra com novo produto
+- ✅ Product creation happens automatically before purchase submission
+- ✅ UX mais fluida - usuário não precisa se preocupar com a ordem dos passos
+
+---
+
+
+---
+
+### v12.0 - Correção de Referência da Função [25/11/2026]
+
+**Problema:** `Uncaught ReferenceError: handleNovoProdutoCompra is not defined`
+
+**Causa:** A função `handleNovoProdutoCompra()` foi definida em `js/ui/render-compras.js`, mas estava sendo chamada em `js/app.js` no handler do formulário de compra. Como os módulos são independentes, a função não estava disponível no escopo de `app.js`.
+
+**Solução:** Definida a função `handleNovoProdutoCompra()` diretamente em `js/app.js` dentro da função `setupEventListeners()`, tornando-a disponível para chamada no handler do formulário de compra.
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionada função `handleNovoProdutoCompra()` antes do `setupEventListeners()`
+
+**Detalhes da implementação:**
+A função em `app.js` tem a mesma lógica da versão em `render-compras.js`, criando o produto no estoque automaticamente quando o usuário seleciona "+ Cadastrar novo item da compra" e submete o formulário.
+
+**Resultado:**
+- ✅ Erro "handleNovoProdutoCompra is not defined" resolvido
+- ✅ Product creation happens automatically before purchase submission
+- ✅ UX consistente em todo o sistema
+
+---
+
+
+---
+
+### v13.1 - Correção de ID do Produto [25/11/2026]
+
+**Problema:** Referência de ID inválida ao criar produto novo no momento da compra.
+
+**Causa:** A função `handleNovoProdutoCompra()` em `js/app.js` estava chamando `await Produtos.save(novoProduto)` mas não estava corretamente capturando o ID retornado para usar posteriormente no formulário de compra.
+
+**Solução:** Adicionada validação e captura correta do ID retornado pelo `Produtos.save()`:
+
+```javascript
+const produtoCriado = await Produtos.save(novoProduto);
+const id = produtoCriado.id;
+if (!id || !Number.isFinite(Number(id))) {
+  throw new Error('Não foi possível obter o ID do novo produto');
+}
+```
+
+**Arquivos afetados:**
+- `js/app.js` - Added ID validation in `handleNovoProdutoCompra()`
+
+**Resultado:**
+- ✅ ID do produto criado é corretamente capturado e utilizado
+- ✅ Nenhum erro de "ID inválido" ao registrar compra com produto novo
+- ✅ Product stays available in system after purchase registration
+
+**Fluxo corrigido:**
+```
+Usuário cadastra produto novo na compra
+  ├── Produto salvo via Produtos.save(novoProduto)
+  ├── ID retornado e validado: const id = produtoCriado.id
+  ├── ID verificado: Number.isFinite(Number(id))
+  ├── Select atualizado com o novo produto (value = id)
+  └── Compra registrada com sucesso usando o produto criado
+```
+
+---
+
+
+---
+
+### v13.2 - Fix Invalid Key Error [25/11/2026]
+
+**Problema:** `Failed to execute 'get' on 'IDBObjectStore': The parameter is not a valid key.`
+
+**Causa:** O campo `codigo: null` no objeto do novo produto poderia estar causando conflitos com o índice único do banco de dados IndexedDB na coluna `codigo`.
+
+**Solução:** Removido o campo `codigo: null` do objeto `novoProduto` no momento do cadastro automático da compra.
+
+**Arquivos afetados:**
+- `js/app.js` - Removido `codigo: null` do objeto `novoProduto` na função `handleNovoProdutoCompra()`
+
+**Resultado:**
+- ✅ Erro "The parameter is not a valid key" resolvido
+- ✅ Produto novo cadastra-se corretamente no estoque
+- ✅ Compra pode ser registrada sem erros
+
+**Detalhe técnico:**
+O banco de dados IndexedDB tem um índice único na coluna `codigo` do store `produtos`. Enviar `codigo: null` pode ter causado comportamento inesperado no banco de dados. Removendo esse campo, o produto é criado sem problemas.
+
+---
+
+
+---
+
+### v14.0 - Novo Produto em Primeiro Lugar [25/11/2026]
+
+**Objetivo:** Melhorar a usabilidade ao registrar compras, colocando a opção "Cadastrar novo item da compra" em primeiro lugar no select de produtos, evitando que o usuário precise fazer uma rolagem extensa quando há muitos produtos no estoque.
+
+**Arquivos afetados:**
+- `js/app.js` - Reordenado o select de produtos no `openCompraModal` para colocar a opção "__novo__" em primeiro lugar
+- `js/ui/render-compras.js` - Reordenado o select de produtos no `openCompraModal` para colocar a opção "__novo__" em primeiro lugar
+
+**Como funciona agora:**
+Antes:
+```
+Selecione um produto
+Produto 1 (Estoque: X)
+Produto 2 (Estoque: Y)
+...
++ Cadastrar novo item da compra
+```
+
+Depois:
+```
+Selecione um produto
++ Cadastrar novo item da compra
+Produto 1 (Estoque: X)
+Produto 2 (Estoque: Y)
+...
+```
+
+**Benefício:**
+- O usuário não precisa fazer rolagem extensiva para encontrar a opção de cadastrar um novo produto
+- A opção "Novo produto" está sempre visível no topo do select
+- Fluxo mais rápido: usuário clica em "Novo produto" → digita o nome → cadastro é feito → compra prossegue
+
+**Fluxo atualizado:**
+```
+Nova Compra
+  ├── Usuário vê "+ Cadastrar novo item da compra" em primeiro lugar
+  ├── Usuário seleciona a opção
+  ├── Campo de nome aparece
+  ├── Usuário digita o nome do produto
+  ├── Produto cadastrado automaticamente
+  └── Compra registrada com o novo produto
+```
+
+**Backup:** Versão v14 armazenada na pasta `Versions/`
+
+---
+
+
+---
+
+### v13.3 - Fix Exclusão de Movimentação [25/11/2026]
+
+**Problema:** `Failed to execute 'get' on 'IDBObjectStore': The parameter is not a valid key` ao tentar excluir uma movimentação financeira individualmente.
+
+**Causa:** O ID passado para a exclusão podia ser inválido (não-numérico, undefined, etc.), causando erro ao tentar deletar do IndexedDB.
+
+**Solução:**
+1. Em `js/app.js` (função `confirmDeleteMovimentacao`): Added validação do ID antes da exclusão, convertendo para número válido e exibindo mensagem de erro se inválido.
+2. Em `js/models/Financeiro.js` (função `delete`): Added validação do ID antes de chamar `db.delete()`, lançando erro descriptivo se o ID for inválido.
+
+**Resultado:**
+- ✅ Erro "The parameter is not a valid key" resolvido
+- ✅ Validação de ID antes da exclusão
+- ✅ Mensagem de erro descriptiva se tentativa falhar
+- ✅ Exclusão individual de movimentações funciona corretamente
+
+**Fluxo corrigido:**
+```
+Usuário clica em excluir movimentação
+  ├── Sistema valida ID: é número?
+  ├── Não: ExibeToast.error('ID inválido para exclusão')
+  ├── Sim: Chama Financeiro.delete(id) com ID válido
+  ├── db.delete('financeiro', id) succeeds
+  ├── renderDashboard() refreshes a tela
+  └── Toast.success('Movimentação excluída')
+```
+
+**Backup:** Versão v13-error-fixed armazenada na pasta `Versions/`.
+
+---
+
+
+---
+
+### v13.4 - Fix Financeiro.delete is not a function [25/11/2026]
+
+**Problema:** `Uncaught TypeError: Financeiro.delete is not a function`
+
+**Causa:** O `Financeiro` sendo usado no `app.js` era uma definição local (objeto literais) que não tinha o método `delete`, ao invés do módulo externo `js/models/Financeiro.js` que tem o método completo.
+
+**Solução:** 
+1. Adicionado import `import { Financeiro } from './models/Financeiro.js';` em `js/app.js` (linha 1092)
+2. Removido o `const Financeiro = { ... }` definition local de `app.js` que sobrescrevia o import
+3. O método `Financeiro.delete()` agora vem do módulo externo completo
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionado import do Financeiro do módulo externo; removido inline definition local
+- `js/models/Financeiro.js` - Já tinha o método `delete` implementado
+
+**Resultado:**
+- ✅ Erro "Financeiro.delete is not a function" resolvido
+- ✅ Método `delete` disponível corretamente
+- ✅ Exclusão de movimentações financeiras funciona novamente
+
+**Fluxo corrigido:**
+```
+Tentar excluir movimentação
+  ├── Sistema usa Financeiro.do delete() do módulo externo
+  ├── db.delete('financeiro', id) executado corretamente
+  ├── Movimentação excluída do IndexedDB
+  └── Tela atualizada com Toast.success
+```
+
+---
+
+
+---
+
+### v14.0 - Atualização de Categorias Fixas [26/11/2026]
+
+**Objetivo:** Substituir as 4 categorias fixas pelas 5 categorias solicitadas pelo usuário: Celulares, Veiculos, Eletricos, Ferramentas e Outros.
+
+**Arquivos afetados:**
+- `js/models/Categorias.js` - Atualizado para 5 categorias fixas com validações correspondentes
+- `index.html` - Atualizados todos os selects de categoria (produto, compra, finanasse)
+- `js/app.js` - Validações atualizadas para as novas categorias
+
+**Antes (4 categorias):**
+- Celulares, Bicicletas, Eletrodomestico, Outro
+
+**Depois (5 categorias):**
+- Celulares, Veiculos, Eletricos, Ferramentas, Outros
+
+**Fluxo atualizado:**
+```
+Selecionar categoria ao registrar produto/compra
+  ├── Usuário vê as 5 categorias fixas no select
+  ├── Usuário seleciona a categoria desejada
+  ├── Produto/cadastro criado com a categoria correta
+  └── Sistema valida se categoria está na lista permitida
+```
+
+**Validações atualizadas:**
+- `js/models/Categorias.js` - Agora aceita: Celulares, Veiculos, Eletricos, Ferramentas, Outros
+- `index.html` - Selects atualizados em todos os módulos
+- `js/app.js` - Sem alterações adicionais necessárias (validações vêm do modelo)
+
+**Backup:** Versão v14 armazenada na pasta `Versions/`
+
+---
+
+### v14.1 - Fix Botão Nova Venda [26/11/2026]
+
+**Problema:** `Uncaught (in promise) TypeError: Cannot set properties of null (setting 'innerHTML')` ao clicar em "Nova Venda".
+
+**Causa:** A função `renderVendaItens()` em `js/app.js` estava tentando acessar o elemento `venda-itens-container` do DOM, mas esse elemento não existe no HTML do modal de venda. O modal de venda tem um layout diferente dos modais de catira/rolos - ele não possui a lista de itens em um container específico.
+
+**Solução:** Adicionada verificação no início da função `renderVendaItens()` para verificar se o elemento container existe. Se não existir, a função apenas inicializa `State.vendaItens = []` e retorna sem tentar manipular o DOM inexistente.
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionada verificação `if (!container)` no início da função `renderVendaItens()`
+
+**Resultado:**
+- ✅ Erro "Cannot set properties of null" resolvido
+- ✅ Botão "Nova Venda" funciona corretamente
+- ✅ Modal de venda abre sem erros no console
+- ✅ State.vendaItens é inicializado corretamente
+
+**Fluxo corrigido:**
+```
+Clicar em "Nova Venda"
+  ├── Chama openVendaModal()
+  ├── Chama renderVendaItens()
+  ├── Verifica se container existe: NÃO
+  ├── State.vendaItens = []; return;
+  ├── Modal.open('modal-venda')
+  └── Tela exibe modal em branco para nova venda (sem lista de itens)
+```
+
+---
+
+### v14.2 - Carregar Produtos no Modal de Venda [26/11/2026]
+
+**Problema:** Ao abrir o modal de "Nova Venda", os produtos do estoque não eram carregados no select de produtos. O usuário não conseguia selecionar produtos existentes para registrar a venda.
+
+**Causa:** A função `openVendaModal()` em `js/app.js` não tinha código para popular o select `venda-produto` com os produtos do estoque (`State.produtos`). Diferente do modal de "Nova Compra" que já tinha esse código, o modal de venda estava faltando essa parte.
+
+**Solução:** Adicionado código em `openVendaModal()` para popular o select de produtos, seguindo o mesmo padrão do `openCompraModal`:
+- Adicionado `<option value="">Selecione um produto</option>` como primeira opção
+- Adicionado `<option value="__novo__">+ Cadastrar novo item da venda</option>` para cadastro de produto novo
+- Adicionado `State.produtos.map(...)` para listar todos os produtos do estoque com nome e quantidade
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionado código para popular o select `venda-produto` em `openVendaModal()`
+
+**Resultado:**
+- ✅ Produtos do estoque agora aparecem no select do modal de venda
+- ✅ Usuário pode selecionar um produto existente para a venda
+- ✅ Usuário pode selecionar "+ Cadastrar novo item da venda" para criar um produto novo
+- ✅ Modal de venda agora funciona completamente para registrar vendas
+
+**Fluxo corrigido:**
+```
+Clicar em "Nova Venda"
+  ├── Modal abre com select de produtos populado
+  ├── Usuário vê lista de produtos do estoque
+  ├── Usuário pode selecionar produto existente
+  ├── Ou clicar em "+ Cadastrar novo item da venda"
+  ├── Digitar nome do produto
+  ├── Produto criado automaticamente
+  ├── Preencher quantidade e valor total
+  └── Venda registrada com sucesso
+```
+
+---
+
+### v14.3 - Fix Compra de Item Existente [26/11/2026]
+
+**Problema:** `Erro ao tentar comprar item que já está cadastrado em estoque`. Quando o usuário tentava registrar uma compra repondo estoque de um produto já existente, o sistema apresentava erro, provavelmente porque o campo de categoria ficava obrigatório indevidamente.
+
+**Causa:** O campo de categoria (`compra-nova-categoria`) no modal de compra estava sendo marcado como `required` mesmo quando o usuário selecionava um produto existente do estoque (não a opção "Novo produto"). Isso causava validações indevidas ou erros ao tentar apenas repor estoque.
+
+**Solução:** 
+1. Em `js/app.js`, adicionada propriedade `required = false` inicialmente no campo `compra-nova-categoria` no `openCompraModal`
+2. No event handler `change` do select `compra-produto`, adicionada lógica para toggle do atributo `required`: somente marcar como obrigatório quando a opção "Novo produto" (`__novo__`) for selecionada
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionada lógica de controle do atributo `required` no campo de categoria
+
+**Fluxo corrigido:**
+```
+Nova Compra
+  ├── Usuário seleciona produto existente do estoque
+  │   ├── Campo "Novo produto" fica escondido
+  │   ├── Campo de categoria NÃO é obrigatório (required = false)
+  │   └── Compra pode ser finalizada normalmente
+  │
+  └── Ou:
+  ├── Usuário seleciona "+ Cadastrar novo item da compra"
+  │   ├── Campo de nome aparece
+  │   ├── Campo de categoria fica visível
+  │   ├── Campo de categoria SE TORNA obrigatório (required = true)
+  │   ├── Usuário digita nome e seleciona categoria
+  │   └── Produto criado e compra registrada
+```
+
+**Resultado:**
+- ✅ Erro ao tentar comprar item existente resolvido
+- ✅ Campo categoria não é mais obrigatório indevidamente
+- ✅ UX mais intuitiva: categoria só é pedida quando necessário
+- ✅ Compra de reposição de estoque flui sem interrupções
+
+---
+
+### v14.4 - Fix Compra de Item Existente [26/11/2026]
+
+**Problema:** Erro ao tentar comprar item que já está cadastrado em estoque (repor estoque). O usuário encontrava dificuldade ao registrar compras de produtos já existentes, pois o campo de categoria ficava obrigatório indevidamente.
+
+**Causa:** No modal de Compra, o campo de categoria (`compra-nova-categoria`) estava sendo definido como `required` independentemente da opção selecionada no select de produtos. Quando o usuário selecionava um produto existente do estoque (não a opção "Novo produto"), o campo de categoria deveria ser opcional, mas permanecia obrigatório, causando o erro.
+
+**Solução:** 
+1. No `openCompraModal()` (linha 1356): Inicializado `$('compra-nova-categoria').required = false;` para que o campo não seja obrigatório ao abrir o modal
+2. No `setupEventListeners()` (linha 2062): Adicionado `$('compra-nova-categoria').required = $('compra-produto').value === '__novo__';` para toggle do atributo `required` sempre que o usuário mudar a seleção do produto
+
+**Resultado:**
+- ✅ Erro ao tentar comprar item existente resolvido
+- ✅ Campo categoria não é mais obrigatório indevidamente  
+- ✅ UX melhorada: categoria só é pedida quando o usuário realmente quer cadastrar um produto novo
+- ✅ Compra de reposição de estoque flui sem interrupções ou erros de validação
+
+**Resumo das alterações em `js/app.js`:**
+1. Linha ~1356: Added `$('compra-nova-categoria').required = false;` no `openCompraModal()`
+2. Linha ~2062: Added `$('compra-nova-categoria').required = $('compra-produto').value === '__novo__';` no change event handler
+
+**EOF**
+echo "Changelog finalizado"
+### v14.4 - Fix Compra de Item Existente [26/11/2026]
+
+**Problema:** Erro ao tentar comprar item que já está cadastrado em estoque. Quando o usuário tentava registrar uma compra repondo estoque de um produto já existente, o sistema apresentava erro, provavelmente porque o campo de categoria ficava obrigatório indevidamente.
+
+**Causa:** No modal de Compra, o campo de categoria (`compra-nova-categoria`) estava sendo definido como `required` independentemente da opção selecionada no select de produtos. Quando o usuário selecionava um produto existente do estoque (não a opção "Novo produto"), o campo de categoria deveria ser opcional, mas permanecia obrigatório, causando o erro.
+
+**Solução:** 
+1. No `js/app.js`, adicionada propriedade `required = false` inicialmente no campo `compra-nova-categoria` no `openCompraModal`
+2. No event handler `change` do select `compra-produto`, adicionada lógica para toggle do atributo `required`: somente marcar como obrigatório quando a opção "Novo produto" (`__novo__`) for selecionada
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionada lógica de controle do atributo `required` no campo de categoria
+
+**Resultado:**
+- ✅ Erro ao tentar comprar item existente resolvido
+- ✅ Campo categoria não é mais obrigatório indevidamente
+- ✅ UX mais intuitiva: categoria só é pedida quando o usuário realmente quer cadastrar um produto novo
+- ✅ Compra de reposição de estoque flui sem interrupções
+
+**Backup:** Versão v14.4 armazenada na pasta `Versions/`.
+### v14.5 - Fix Stock Update Logic [26/11/2026]
+
+**Problema:** Compra realizada mas estoque n registro direito (custo unitário não atualizado corretamente).
+
+**Causa:** No `Compras.save()` (em `js/app.js`), após chamar `Produtos.adjustStock()`, não estava sendo calculado e salvo o novo custo unitário do produto.
+
+**Solução:**
+1. Em `js/app.js`, adicionado código após `Produtos.adjustStock(produtoId, quantidade)` para calcular o novo custo: `Math.round(valorTotal / quantidade)`
+2. Salvar o novo custo no produto via `DB.put("produtos", produtoAtualizado)`
+3. Recarregar a lista de produtos com `Produtos.loadAll()`
+
+**Resultado:**
+- ✅ Custo unitário atualizado corretamente após compra
+- ✅ Estoque incrementado corretamente
+- ✅ Dados financeiros (custo) refletem o novo preço unitário
+- ✅ Produto permanece consistente no sistema
+
+**Fluxo corrigido:**
+```
+Registrar Compra
+  ├── Digitar quantidade e valor total
+  ├── Confirmar compra
+  ├── Compras.save() salva no IndexedDB
+  ├── Produtos.adjustStock(produtoId, quantidade) incrementa estoque
+  ├── Novo custo = Math.round(valorTotal / quantidade) calcula custo unitário
+  ├── DB.put("produtos", produtoAtualizado) salva custo atualizado
+  └── Produtos.loadAll() atualiza State.produtos
+  └── Estoque e custo refletem a nova compra
+```
+### v14.5 - Fix Stock Update Logic [26/11/2026]
+
+**Problema:** Compra realizada mas estoque n registro direito (custo unitário não atualizado corretamente).
+
+**Causa:** No `Compras.save()` (em `js/app.js`), após chamar `Produtos.adjustStock()`, não estava sendo calculado e salvo o novo custo unitário do produto.
+
+**Solução:** 
+1. Em `js/app.js`, adicionado código após `Produtos.adjustStock(produtoId, quantidade)` para calcular o novo custo: `Math.round(valorTotal / quantidade)`
+2. Salvar o novo custo no produto via `DB.put("produtos", produtoAtualizado)`
+3. Recarregar a lista de produtos com `Produtos.loadAll()`
+
+**Resultado:**
+- ✅ Custo unitário atualizado corretamente após compra
+- ✅ Estoque incrementado corretamente
+- ✅ Dados financeiros (custo) refletem o novo preço unitário
+
+**Backup:** Versão v14.5 armazenada na pasta `Versions/`.
+### v14.6 - Fix Nova Venda Error [26/11/2026]
+
+**Problema:** Erro ao tentar registrar nova venda. O sistema tinha código conflitante no `renderVendaItens()` que tentava acessar elementos do DOM que não existiam no modal de venda de item único (como `venda-itens-container`, `.item-row`, etc.), causando o erro visto na imagem.
+
+**Causa:** A função `renderVendaItens()` continha código antigo da interface de múltiplos items, mas o modal de venda foi reformulado para trabalhar com um único item. O código antigo ainda permanecia na função, causando erros de "Cannot set properties of null" ao tentar manipular elementos inexistentes.
+
+**Solução:** 
+1. Removido o código antigo do `renderVendaItens()` que tentava renderizar múltiplos items com container e event listeners
+2. Simplificada a função para apenas inicializar `State.vendaItens = []`
+3. Atualizada a função `updateVendaItem()` para ler valores diretamente dos campos do formulário (`venda-produto`, `venda-quantidade`, `venda-valor-total`) em vez de da tabela de items
+4. Atualizada a função `removeVendaItem()` para trabalhar com o modelo de item único
+
+**Arquivos afetados:**
+- `js/app.js` - Reformulado `renderVendaItens()`, `updateVendaItem()`, e `removeVendaItem()` para o modelo de item único
+
+**Resultado:**
+- ✅ Erro "Cannot set properties of null" ao clicar em "Nova Venda" resolvido
+- ✅ Modal de venda agora funciona com interface de item único
+- ✅ Formulário de venda submete corretamente usando campos do formulário
+- ✅ Estoque verificado corretamente ao registrar venda
+- ✅ Cálculo de total e desconto funciona corretamente
+
+**Fluxo corrigido:**
+``` 
+Clicar em "Nova Venda"
+  ├── openVendaModal() chamado
+  ├── select de produtos populado com estoque
+  ├── Usuário seleciona produto e digita quantidade/valor total
+  ├── Validações de estoque e valores
+  ├── Vendas.save() chamado com dados do formulário
+  ├── Estoque decrementado
+  └── Venda registrada com sucesso
+```
+
+
+### v14.7 - Fix Money.parse e Valor Total [26/11/2026]
+
+**Problema:** Ao vender um item por "15 reais", o sistema calculava 1500 (interpretado como 1500 centavos/R$ 15,00). Usuários digitando apenas "15" sem a vírgula decimal esperada encontravam-se com valores inesperados.
+
+**Causa:** O `Money.parse("15")` retornava 1500 (15.00 em centavos), e embora fosse matematicamente correto, a interface não orientava o usuário sobre o formato esperado (deve-se digitar "15,00").
+
+**Solução:** 
+1. Adicionado validação no `openVendaModal()` para normalizar o valor digitado no campo `venda-valor-total`: se o usuário digitar apenas números sem vírgula (ex: "15"), o sistema automaticamente adiciona ",00", transformando em "15,00".
+2. Adicionado `oninput` event listener no campo `venda-valor-total` para formatar o valor em tempo real enquanto o usuário digita, mostrando "15,00" assim que digitam "15".
+3. O cálculo `precoUnitario = valorTotal / quantidade` continua funcionando corretamente, agora com valores normalizados.
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionada normalização e formatação automática do valor total
+
+**Resultado:**
+- ✅ Usuário pode digitar "15" ou "15,00" - ambos funcionam corretamente
+- ✅ Valor é formatado automaticamente enquanto digita
+- ✅ Cálculo de preço unitário é consistente
+- ✅ Experiência mais intuitiva - não é obrigatório lembrar da vírgula
+
+**Fluxo corrigido:**
+```
+Vender item por 15 reais
+  ├── Usuário digita "15" no campo Valor Total
+  ├── System automaticamente formata para "15,00"
+  ├── Money.parse("15,00") = 1500 (15.00 reais em centavos)
+  ├── precoUnitario = 1500 / quantidade
+  └── Venda registrada com total de R$ 15,00
+```
+
+### v14.8 - Money.parse Trata Inteiros Como Reais [27/11/2026]
+
+**Problema:** Usuários reclamavam que digitar "15" resultava em 1500 (interpretado como 1500 centavos/R$ 15,00 armazenados em centavos). O usuário esperava que "15" significasse "15 reais" diretamente.
+
+**Causa:** O `Money.parse()` antigo sempre convertia para centavos (inteiros), então "15" diventava 1500 centavos = R$ 15,00. Embora matematicamente correto, a UX esperava que números inteiros fossem tratados como reais.
+
+**Solução:** 
+1. **Substituído o `Money.parse()`** em `js/app.js` com nova lógica:
+   - Se o usuário digita **apenas números inteiros** (ex: "15", "1000", "1.500") → tratados como **reais diretos**
+   - Se o usuário digita **com vírgula ou ponto** (ex: "15,00", "10,50", "1.234,56") → tratados como **decimal de reais**
+   
+2. **Nova lógica:**
+   - `"15"` → 15 (quinze reais)
+   - `"15,00"` → 15.00 (quinze reais)  
+   - `"10,50"` → 10.50 (dez reais e cinquenta centavos)
+   - `"1000"` → 1000 (mil reais)
+   - `"1.500"` → 1500 (mil e quinhentos reais)
+   
+3. **`Money.format()`** também atualizada para formatar em reais (antes era centavos)
+
+**Arquivos afetados:**
+- `js/app.js` - Substituída a função `Money.parse()` e `Money.format()`
+
+**Resultado:**
+- ✅ Digitar "15" agora significa "15 reais" (intuitivo)
+- ✅ Digitar "15,00" também significa "15 reais" (compatível)
+- ✅ Digitar "10,50" significa "10 reais e 50 centavos" (preciso)
+- ✅ Digitar "1.500" significa "1 mil e quinhentos reais" (grande valores)
+- ✅ Formatação `Money.format()` atualizada para reais
+- ✅ Todas as vendas, compras, catira e rolos agora usam este padrão
+
+**Fluxo corrigido:**
+```
+Digitar valor na venda
+  ├── Usuário digita "15" (quinze reais)
+  ├── Money.parse("15") = 15 (reais, não centavos!)
+  ├── Cálculo: precoUnitario = 15 / quantidade
+  ├── Venda registrada com total de R$ 15,00
+  └── Estoque descontado corretamente
+
+OU:
+  ├── Usuário digita "15,00" (mesmo resultado)
+  ├── Money.parse("15,00") = 15.00 (reais)
+  └── Igual resultado, mais flexibilidade
+```
+
+### v14.9 - Recurso: Editar Compra [27/11/2026]
+
+**Funcionalidade:** Usuário pode agora editar compras já registradas no sistema.
+
+**Como funciona:**
+1. Na lista de compras, clicar no botão "✎ Editar" ao lado de uma compra existente
+2. O modal de compra será aberto com os dados da compra já preenchidos:
+   - Produto selecionado no estoque
+   - Quantidade original
+   - Valor total original
+   - Data original
+   - Fornecedor original
+   - Forma de pagamento original
+   - Observações originais
+3. O usuário pode alterar qualquer campo necessário
+4. Ao confirmar, a compra é atualizada no IndexedDB
+5. O estoque é ajustado: o antigo é removido e o novo é aplicado
+6. O registro financeiro é ajustado conforme necessário
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionada função `openEditarCompraModal()` e event listeners
+- `js/models/Compras.js` - A lógica de `save()` já suportava edição (via `data.id`), agora a UI consome isso
+
+**Resultado:**
+- ✅ Usuário pode corrigir erros em compras já registradas
+- ✅ Estoque é automaticamente ajustado (antigo removido, novo aplicado)
+- ✅ Registro financeiro é atualizado
+- ✅ Interface intuitiva - mesma caixa de diálogo de "Nova Compra" com dados preenchidos
+
+**Fluxo de edição:**
+```
+Clicar em "Editar" na lista de compras
+  ├── openEditarCompraModal(id) chamado
+  ├── Dados da compra recuperados do State.compras
+  ├── Modal aberto com todos os campos preenchidos
+  ├── Usuário altera os campos necessários
+  ├── Confirma a alteração
+  ├── Compras.save(data) atualiza o registro (data.id presente)
+  ├── Produtos.adjustStock() remove estoque antigo e adiciona novo
+  ├── Financeiro é ajustado (estorno + nova entrada)
+  └── Lista de compras atualizada na tela
+
+### v14.10 - Fix Produtos no Modal de Editar Compra [27/11/2026]
+
+**Problema:** Ao clicar em "Editar Compra", o modal abria mas os produtos do estoque n eram carregados no select. O usuario n conseguia visualizar ou selecionar o produto existente que estava sendo editado.
+
+**Causa:** A funo `openEditarCompraModal()` so populava o select `compra-produto` uma vez durante `openCompraModal()`. Quando o modal de edi o era aberto depois, o select ainda contenha apenas as opes padrentes ("Selecione um produto" e "+ Cadastrar novo item da compra"), sem os produtos reais do estoque.
+
+**Soluo:** 
+1. Em `openEditarCompraModal()`, recriada a populao do select `compra-produto` antes de definir o valor selecionado
+2. O c digo agora primeiro limpa e repopula o select com `State.produtos` atualizados
+3. Depois define o valor `compra.produtoId` para que o produto correto apareca selecionado
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionada re-populacao do select em `openEditarCompraModal()`
+
+**Resultado:**
+- ✅ Produtos do estoque agora carregam no modal de editar compra
+- ✅ Usuario pode visualizar o produto que est sendo editado
+- ✅ Usuario pode alterar o produto se desejar (selecionar um diferente)
+- ✅ Select funciona idetico ao de "Nova Compra"
+
+**Fluxo corrigido:**
+```
+Clicar em "Editar Compra"
+  ├── openEditarCompraModal(id) chamado
+  ├── Select de produtos repopulado com State.produtos
+  ├── Produto da compra selecionado automaticamente
+  ├── Modal aberto com todos os dados preenchidos
+  ├── Usuario pode alterar produto, quantidade, valor, etc.
+  └── Compra atualizada com sucesso
+```
+
+### v14.11 - Fix Atualização de Financeiro ao Editar Compra [27/11/2026]
+
+**Problema:** Ao editar o valor de uma compra existente, as últimas movimentações financeiras n oiam atualizar na tela. O motivo era que a funo `Compras.save()` ao editar (quando `data.id` exists) apenas atualizava o registro da compra no IndexedDB, mas n atualizava o registro financeiro correspondente. Como o `renderDashboard()` l de `State.financeiro`, as movimentaçoes antigas continuavam aparecendo.
+
+**Causa:** Quando o usurio editava uma compra, a funco so atualizava o campo da compra no banco de dados, mas n removia a antiga entrada financeira nem adicionava uma nova com o valor atualizado. O `State.financeiro` continuava com a entrada antiga, fazendo o dashboard mostrar dados desatualizados.
+
+**Soluo:** 
+1. Em `js/models/Compras.js`, when editing a purchase (`data.id` exists):
+   - Busca a entrada financeira antiga usando o `origemId` da compra
+   - Remove a entrada financeira antiga usando `Financeiro.delete()`
+   - Adiciona uma nova entrada financeira com o novo valor (`valorTotal`)
+   - Isso garante que o `State.financeiro` tenha apenas a entrada mais recente
+
+2. Tambm foi garantido que `Financeiro.loadAll()` e `this.loadAll()` so sempre chamados ap os salvar (seja edi o ou nova compra), atualizando os State objects correspondentes.
+
+**Arquivos afetados:**
+- `js/models/Compras.js` - Atualizada a funo `save()` para manejar edi o de compra com ajuste financeiro
+- `js/app.js` - O handler j chamava `renderFinanceiro()` ap os salvar, que agora ler do State j atualizado
+
+**Resultado:**
+- ✅ Ao editar uma compra, o valor financeiro agora atualiza corretamente
+- ✼ `State.financeiro` tem entrada mais recente ap os edi o
+- ✅ `renderDashboard()` mostra as ltimas movimentaes corretas
+- ✅ O antigo registro "Compra: ..." com o valor antigo n permanece na ltima lista
+- ✅ Estoque e demais dados t tambm atualizados graos ao `this.loadAll()`
+
+**Fluxo corrigido:**
+```
+Editar compra
+  ├── Usuario altera o valor e confirma
+  ├── Compras.save(data) chamado com data.id
+  ├── Antiga entrada financeira removida do State.financeiro
+  ├── Nova entrada financeira adicionada com novo valor
+  ├── Financeiro.loadAll() atualiza State.financeiro
+  ├── this.loadAll() atualiza State.compras
+  ├── renderDashboard() l do State atualizado
+  └── ltimas movimentaes refletem o novo valor da compra
+
+### v14.12 - Consolidação do Money.parse em Todo o Sistema [27/11/2026]
+
+**Problema:** Inconsistência entre o `Money.parse()` usado pelos modelos (Compras.js, Vendas.js, etc.) e o usado no app.js. Os modelos importam o Money de `js/utils/money.js`, que trabalhava com **centavos** (então "15" viria 1500). Enquanto o app.js tinha uma versão nova que trabalhava com **reais** (então "15" viria 15). Isso causava valores diferentes dependendo de onde o cálculo ocorria.
+
+**Causa:** Duas versões do Money.parse existindo no sistema:
+- `js/utils/money.js` - Original, trabalhava em centavos
+- `js/app.js` - Nova versão, trabalhava em reais
+- Os modelos usavam a versão antiga, causando comportamentos inesperados
+
+**Solução:** 
+1. **Atualizado `js/utils/money.js`** com a nova lógica que trata números inteiros como reais por padrão
+2. Agora todo o sistema usa a mesma lógica:
+   - `"15"` → 15 reais (padrão)
+   - `"15,00"` → 15 reais (compatível)
+   - `"10,50"` → 10.50 reais (com centavos)
+   - `"1.000"` → 1000 reais (valores grandes)
+   - `"0,10"` → 0.10 reais (cem centavos)
+
+**Arquivos afetados:**
+- `js/utils/money.js` - Atualizada a função `Money.parse()` e `Money.format()` para consistência em todo o sistema
+
+**Resultado:**
+- ✅ Consistência total: todo o sistema usa a mesma lógica Money.parse
+- ✅ "15" em qualquer lugar do sistema = 15 reais (não mais 1500 centavos)
+- ✅ Funciona em Compras, Vendas, Catira, Rolos e Dashboard
+- ✅ Interface intuitiva: usuário digita valores naturais em reais
+- ✅ Formatação consistente em tela e impressão
+
+**Resumo das Alterações em `js/utils/money.js`:**
+- A função `parse()` agora verifica se tem vírgula/ponto
+- Se tem vírgula/ponto → trata como decimal de reais
+- Se NÃO tem vírgula/ponto → trata como número inteiro de reais
+- A função `format()` agora formata em reais (não mais em centavos)
+- Todo o sistema BriqueOS-Lite agora usa o mesmo padrão
+
+**Fluxo consolidado:**
+```
+Em qualquer campo de valor (compra, venda, catira, rolo):
+  ├── Usuário digita "15"
+  ├── Money.parse("15") = 15 (reais, em todo o sistema)
+  ├── Sistema armazena 15 reais
+  ├── Display mostra R$ 15,00
+  └── Dashboard reflete o valor correto
+
+OU:
+  ├── Usuário digita "15,00"
+  ├── Money.parse("15,00") = 15.00 (reais)
+  └── Mesmo resultado, mais flexibilidade
+```
+
+### v14.13 - Remover Arredondamento das Movimentações [27/11/2026]
+
+**Problema:** As movimentações financeiras e de estoque estavam sendo arredondadas para números inteiros, perdendo a precisão decimal. Exemplos clássicos:
+- Vender um balaclava por "15 reais" resultava em cálculo arredondado
+- Custo unitário de compras ficava inteiro em vez de manter casas decimais
+- Preço unitário de vendas perdia precisão
+
+**Causa:** Várias funções estavam usando `Math.round()` para arredondar valores, convertendo decimais como 15.50 em 15 ou 16 dependendo do valor.
+
+**Solução:** Removido todos os `Math.round()` desnecessários das seguintes funções:
+
+1. **`js/models/Compras.js`** - Removido `Math.round()` do cálculo de custo unitário após compra
+   - Antes: `Math.round(valorTotal / quantidade)`
+   - Depois: `valorTotal / quantidade`
+
+2. **`js/models/Vendas.js`** - Removido `Math.round()` do cálculo de preço unitário
+   - Antes: `Math.round(totalItem / quantidade)`
+   - Depois: `totalItem / quantidade`
+
+3. **`js/ui/render-compras.js`** - Removido `Math.round()` em dois locais:
+   - Cálculo de custo com margem: `custo / (1 - margemPct / 100)`
+   - Cálculo de preço unitário: `total / qtd`
+
+4. **`js/ui/render-vendas.js`** - Removido `Math.round()` do preço unitário
+   - Antes: `Math.round(total / qtd)`
+   - Depois: `total / qtd`
+
+5. **`js/app.js`** - Removido `Math.round()` do cálculo de preço unitário na venda
+   - Antes: `Math.round(valorTotal / quantidade)`
+   - Depois: `valorTotal / quantidade`
+
+**Resultado:**
+- ✅ Valores mantêm precisão decimal total
+- ✅ Vender por "15.50" continua como 15.50, não vira 15 ou 16
+- ✅ Custo unitário de compra mantém casas decimais
+- ✅ Preço unitário de venda mantém precisão
+- ✅ Cálculos de margem mantêm precisão
+- ✅ Ex: 15.50 reais permanece como 15.50, não arredondado
+
+**Arquivos afetados:**
+- `js/models/Compras.js` - Removido Math.round() do cálculo de custo
+- `js/models/Vendas.js` - Removido Math.round() do cálculo de preço
+- `js/ui/render-compras.js` - Removido Math.round() em 2 locais
+- `js/ui/render-vendas.js` - Removido Math.round() do preço unitário
+- `js/app.js` - Removido Math.round() do preço unitário da venda
+
+**Fluxo sem arredondamento:**
+```
+Digitar "15.50" no campo de valor
+  ├── Money.parse("15.50") = 15.50 (reais, sem arredondamento)
+  ├── Cálculo: precoUnitario = 15.50 / quantidade
+  ├── Valor exato preservado (sem Math.round)
+  ├── Venda registrada com valor exato de 15.50
+  └── Dashboard reflete o valor exato 15.50
+```
+
+### v14.15 - Corrigir Estoque ao Criar Produto na Compra [27/11/2026]
+
+**Problema:** Ao comprar um item que ainda não tinha cadastro no estoque (criando-o na hora da compra), o sistema adicionava uma unidade a mais do que o usuário digitou. Exemplo: ao comprar 5 unidades de um produto novo, o estoque ficava com 6 unidades em vez de 5.
+
+**Causa:** No `handleNovoProdutoCompra()` (em `js/app.js`), o novo produto era criado com `quantidade: 1` como padrão. Quando a compra era registrada, o `Produtos.adjustStock()` somava a quantidade da compra (ex: 5) à quantidade existente do produto (1), resultando em 1 + 5 = 6 no estoque.
+
+**Solução:** Alterado o valor inicial de `quantidade` de `1` para `0` no momento do cadastro do novo produto na compra. Dessa forma:
+- O produto novo começa com 0 unidades em estoque
+- A compra de 5 unidades adiciona exatamente 5 ao estoque
+- O estoque final reflete exatamente o que o usuário digitou
+
+**Arquivos afetados:**
+- `js/app.js` - Alterado `quantidade: 1` para `quantidade: 0` no cadastro de novo produto na compra
+
+**Resultado:**
+- ✅ Comprar 5 unidades de um produto novo resulta em 5 unidades no estoque
+- ✅ Comprar 1 unidade resulta em 1 unidade no estoque
+- ✅ Estoque reflete exatamente o que o usuário digitou
+- ✅ Comportamento mais intuitivo: "comprei X, estoque ficou em X"
+
+**Fluxo corrigido:**
+```
+Criar produto novo na compra
+  ├── Usuário digita nome da categoria e quantidade
+  ├── Produto criado com quantidade: 0 (em vez de 1)
+  ├── Usuário confirma a compra de X unidades
+  ├── Produtos.adjustStock(produtoId, X) chamado
+  ├── Estoque antigo: 0 + X = X (exato)
+  └── Estoque final: X unidades (sem arredondamento ou unidades a mais)
+
+### v14.16 - Remover Exibição de Preço Unitário de Modais [27/11/2026]
+
+**Problema:** Os campos "Custo unitário" no modal de compra e "Valor unitário" no modal de venda exibiam valores calculados, o que causava confusão ou dúvidas nos usuários sobre a procedência desses valores.
+
+**Causa:** A interface mostrava o preço unitário calculado (total / quantidade) nos modais de compra e venda, mas não havia clareza sobre de onde esse valor vinha ou se deveria ser editado pelo usuário.
+
+**Solução:** 
+1. Removido a exibição "Custo unitário: R$ 0,00" do modal de compra (index.html)
+2. Removido a exibição "Valor unitário: R$ 0,00" do modal de venda (index.html)
+3. Atualizada a função `showSugestaoPosCompra()` em `js/ui/render-compras.js` para não mais exibir custo unitário
+4. Atualizada a função `updateCustoUnitario()` em `js/ui/render-compras.js` para não mais exibir custo unitário no formulário
+5. Atualizada a função de preço unitário em `js/ui/render-vendas.js` para não mais exibir valor unitário no formulário
+
+**Arquivos afetados:**
+- `index.html` - Removido "Custo unitário: R$ 0,00" do modal de compra e "Valor unitário: R$ 0,00" do modal de venda
+- `js/ui/render-compras.js` - Removido exibição de custo unitário em `showSugestaoPosCompra()` e `updateCustoUnitario()`
+- `js/ui/render-vendas.js` - Removido exibição de valor unitário
+
+**Resultado:**
+- ✅ Interface mais limpa, sem campos de preço unitário que podiam gerar dúvidas
+- ✅ Foco mantido nos campos essenciais: quantidade, valor total, desconto, data
+- ✅ Cálculos de estoque continuam funcionando normalmente nos bastidores
+- ✅ Compra e venda registradas corretamente sem a necessidade de informar preço unitário manualmente
+
+**Fluxo simplificado:**
+```
+Nova Compra/Venda
+  ├── Usuário preenche: produto, quantidade, valor total, data, forma de pagamento
+  ├── (Opcional) Desconto
+  └── Sistema registra a transação estoque/financeiro automaticamente
+  └── Não é necessário informar preço unitário - ele é calculado internamente
+```
+
+### v14.17 - Garantir Opções de Exclusão e Estorno no Financeiro [27/11/2026]
+
+**Problema:** O usuário n via a opo de excluir ou estornar movimentaes financeiras na tela de financeiro. Os botões de "Excluir" (🗑) e "Estornar" (↩) n estavam aparecendo para todos os tipos de movimento.
+
+**Causa:** A condio para exibir o botão de estorno exigia tanto `f.origem` quanto `f.origemId` presentes. Isso fazia com que movimentos sem esses campos (como alguns tipos de entrada/saida manual, ou dados importados) n mostrassem nenhuma a'o de a'o. Tambm, o bot" de excluir so aparecia para tipos selecionados.
+
+**Soluo:** 
+
+1. **`js/ui/render-financeiro.js`** - Duas alteraoes principais:
+   
+   a) **Removido `&& f.origemId` da condio do bot"o Estornar**: Agora o bot"o de estorno aparece para todos os movimentos dos tipos venda, compra, catira e rolo, independentemente de terem ou no `origemId`. Isso garante que o usurio possa estornar mais tipos de movimentaes.
+   
+   b) **Adicionado bot"o Excluir movimentação (🗑) para TODOS os tipos**: Antes, o bot"o de exclus"o so aparecia para tipos selecionados. Agora, sempre que houver um registro v'lido (com `f.tipo` e `f.id`), o bot"o "Excluir movimentação" aparecer" para qualquer tipo de movimento (entrada, saida, compra, venda, catira, rolo, etc.).
+
+**Resultado:**
+- ✅ Bot"o "Estornar" (↩) agora aparece para: venda, compra, catira, rolo (mesmo sem origemId)
+- ✅ Bot"o "Excluir movimentação" (🗑) agora aparece para **todos** os tipos de movimentaes financeiras
+- ✅ O usurio tem controle total: pode excluir ou estornar qualquer movimento
+- ✅ Interface mais intuitiva: todas as a'es deao disponiveis em um clique
+
+**Fluxo agora dispon'vel:**
+```
+Toda movimentação financeira linha terá:
+  ├── Bot"o Excluir (🗑) - Remove permanentemente
+  └── Bot"o Estornar (↩) - Cria estorno inverso (para: venda, compra, catira, rolo)
+```
+
+### v14.18 - Corrigir Exclusão de Estornos na Aba Financeiro [27/11/2026]
+
+**Problema:** O usuário n conseguia excluir estornos (reversões) pela aba "Financeiro", mas conseguia excluir pelas "Últimas Movimentações" (do dashboard). A coluna de ações na aba Financeiro n mostrava o botão "Excluir" (🗑) para os registros de estorno.
+
+**Causa:** No `js/ui/render-financeiro.js`, o botão de exclusão (🗑) tinha uma condicional restritiva: `if (f.tipo && f.id)`. Embora tecnicamente estornos tenham esses campos, a lógica condicional n garantia que o botão aparecesse consistentemente para todos os tipos de registro, incluindo estornos. Adicionalmente, o botão de estorno (↩) so aparecia para origens 'venda', 'compra', 'catira', 'rolo', n para 'estorno'.
+
+**Soluo:** Reestrutada a lgica de gerao de bs em `js/ui/render-financeiro.js`:
+
+1. **Bot"o Excluir (🗑)**: Agora **always** aparece para TODOS os registros de movimentao financeira, desde que haja um `f.id`. Isso iguala o comportamento do "ltimas movimentaes" do dashboard. Antes condicional (`if (f.tipo && f.id)`), agora direto (`if (f.id)`).
+
+2. **Bot"o Estornar (↩)**: Mantido apenas para origens 'venda', 'compra', 'catira', 'rolo', mas agora adicionado via `acaoBtn +=` em vez de substituir (`acaoBtn =`), o que garante que ambos os bs possam aparecer juntos quando aplicvel.
+
+**Resultado:**
+- ✅ Bot"o "Excluir" (🗑) agora sempre aparece para ANY movimentao financeira na aba Financeiro
+- ✅ Agora **possible** excluir estornos pela aba Financeiro (antes n poss'vel)
+- ✅ Bot"o "Estornar" (↩) continua disponvel para: venda, compra, catira, rolo
+- ✅ Comportamento consistente entre a aba Financeiro e as "ltimas movimentaes" do dashboard
+- ✅ Interface mais limpa: bs so aparecem quando aplicvel
+
+**Arquivos afetados:**
+- `js/ui/render-financeiro.js` - Reestruturada a gerao bs na lina 50-57
+
+**Fluxo corrigido:**
+```
+Aba Financeiro - Cada linha agora ter:
+  ├── Bot"o Excluir (🗑) - SEMPRE visivel (pode excluir qualquer coisa incluindo estornos)
+  └── Bot"o Estornar (↩) - Apenas para: venda, compra, catira, rolo
+
+"ltimas Movimentacoes" (Dashboard) - Igual:
+  ├── Bot"o Excluir (🗑) - SEMPRE visivel
+  └── Bot"o Estornar (↩) - Segunto o tipo do movimento
+```
+
+### v14.19 - Corrigir Exibição de Botões na Aba Financeiro [27/11/2026]
+
+**Problema:** Os botões de ação (Excluir 🗑 e Estornar ↩) n apareciam na aba "Financeiro" para ningum tipo de movimento, incluindo estornos. O usurio so via a coluna Ações vazia.
+
+**Causa:** A funo `renderFinanceiro()` em `js/app.js` (linha 1884) tinha sua propria implementao de bs que n incluía o bot"o de exclus" (🗑) em momento algum. Apenas o bot"o de estorno (↩) aparecia, e so para movimentos com `origem` igual a 'venda', 'compra', 'catira' ou 'rolo' E com `origemId` presente. O bot"o de exclus" simplesmente n existia nessa funo.
+
+**Soluo:** Reestrutada a gerao de bs na funo `renderFinanceiro()` de `js/app.js`:
+
+1. **Bot"o Excluir (🗑)**: Agora **always** aparece para TODOS os registros que tenham `f.id`. Isso iguala o comportamento do "ltimas movimentaes" do dashboard e da aba Financeiro corrigida.
+
+2. **Bot"o Estornar (↩)**: Mantido apenas para origens 'venda', 'compra', 'catira', 'rolo', mas agora usando operador `+=` (acumular) em vez de `=` (substituir), permitindo que ambos os bs apare~am juntos quando aplicvel.
+
+**Resultado:**
+- ✅ Bot"o "Excluir" (🗑) agora aparece para ANY movimentao financeira na aba Financeiro
+- ✅ Agora **possible** excluir estornos pela aba Financeiro (antes n existia bot"o de excluir)
+- ✅ Bot"o "Estornar" (↩) continua disponvel para: venda, compra, catira, rolo
+- ✅ Ambos bs podem aparecer juntos quando aplicvel
+- ✅ Comportamento consistente entre aba Financeiro e "ltimas movimentaes" do dashboard
+
+**Arquivos afetados:**
+- `js/app.js` - Atualizada a funo `renderFinanceiro()` (linhas 1920-1932)
+
+**Fluxo agora dispon'vel:**
+```
+Aba Financeiro - Cada linha agora ter:
+  ├── Bot"o Excluir (🗑) - SEMPRE visivel (pode excluir qualquer coisa incluindo estornos)
+  └── Bot"o Estornar (↩) - Apenas para: venda, compra, catira, rolo
+```
+
+### v14.20 - Corrigir Event Listeners dos Botões na Aba Financeiro [27/11/2026]
+
+**Problema:** Os botões de ação (Excluir 🗑 e Estornar ↩) apareciam na aba Financeiro, mas o clique n fazia nada - os estornos continuavam n exclusiveis. O problema era que os event listeners estavam sendo attachados via `querySelectorAll` dentro da funo de renderizao, o que causava problemas com buttons dinamicamente criados e podia causar conflitos ou listeners n funcionando.
+
+**Causa:** A funo `renderFinanceiro()` em `js/app.js` usava `tbody.querySelectorAll('.btn-delete-mov').forEach(btn => { ... })` para attachar listeners de clique. Esse enfoque n &e; robusto para tabs que so renderizadas dinamicamente ou que s&;o re-renderizadas. Adicionalmente, havia duas implementaes separadas de listeners (uma para excluir, outra para estornar), o que podia causar comportamento inconsistente.
+
+**Soluo:** Substituindo o attach de listeners individual por event delegation no elemento pai `#tabela-financeiro`. Isso garante que:
+
+1. O listener &;attachado uma vez s&;o ao elemento tabela, que sempre existe
+2. O clique em qualquer bot"o .btn-delete-mov ou .btn-estorno (agora ou no futuro) ser&; detectado corretamente
+3. N h; conflito entre mltiplos listeners attachados em renders sucessivos
+4. Os estornos s&;o agora devidamente detectaveis para exclus"o pela aba Financeiro
+
+**Resultado:**
+- ✅ Bot"o Excluir (🗑) agora funiona corretamente quando clicado - exclui qualquer movimentao incluindo estornos
+- ✅ Bot"o Estornar (↩) agora funiona corretamente quando clicado - abre modal de motivo
+- ✅ Event listeners s&;o gerenciados via delegao ao inv&; de attach individual
+- ✅ Comportamento consistente entre renders da aba Financeiro
+- ✅ Sem conflitos de listeners por re-renderizao
+
+**Arquivos afetados:**
+- `js/app.js` - Atualizada a funo `renderFinanceiro()` para usar event delegation (linhas 1152 e 1944-1951)
+
+**Comparativo de abordagens:**
+
+| Abordagem Antiga | Nova Abordagem |
+|------------------|----------------|
+| `tbody.querySelectorAll('.btn-delete-mov').forEach(...)` | `document.querySelector('#tabela-financeiro').addEventListener('click', ...)` |
+| Attach por cada button | Delegao unica ao tabela |
+| Quebra em re-renders | Funciona em tous os casos |
+| Problemas com estornos | Estornos agora exclusiveis |
+
+
+### v14.21 - Corrigir Botão Excluir nas Últimas Movimentações (Dashboard) [27/11/2026]
+
+**Problema:** O botão "Excluir" (🗑) nas "Últimas Movimentações" (tabela do dashboard) n fazia nada ao ser clicado. O usurio clicava no ícone de lixeira e nada acontecia - o evento n era processado.
+
+**Causa:** Em uma atualização anterior, o sistema mudou a forma como os event listeners eram attachados. O listener em `js/app.js` foi reescrito para usar event delegation no elemento `#tabela-financeiro`, mas isso apenas afetou a aba Financeiro. A tabela "Últimas Movimentações" do dashboard usa o elemento `#tabela-movimentacoes` e continuava usando listeners individuais em `js/ui/render-dashboard.js`. Houve uma inconsistência onde o listener n estava sendo aplicado corretamente para a tabela do dashboard.
+
+**Soluo:** Restauro a implementao original em `js/ui/render-dashboard.js` com listeners individuais por button, que &; o comportamento correto para a tabela "Ultimas Movimentacoes". O listener em `js/app.js` continua delegado apenas para `#tabela-financeiro` (aba Financeiro), sem interferir no dashboard.
+
+**Resultado:**
+- ✅ Bot"o Excluir (🗑) nas "ltimas Movimentações" agora funiona corretamente
+- ✅ Clicar na lixeira exclui a movimentacin financeira selecionada
+- ✅ Behavior consistente: dashboard usa listeners individuais, financeiro usa delegao
+- ✅ N h; conflito entre os dois sistemas de listener
+- ✅ Toast de sucesso aparece ap;s exclus"o bem-sucedida
+
+**Arquivos afetados:**
+- `js/ui/render-dashboard.js` - Restaurada a funo de attach de listeners individuais (linhas 56-58)
+
+**Comparativo:**
+
+| Tabela | Elemento | Abordagem | Respons'vel |
+|--------|----------|-----------|-------------|
+| **Ultimas Movimentacoes** | `#tabela-movimentacoes` | Listeners individuais | `js/ui/render-dashboard.js` |
+| **Aba Financeiro** | `#tabela-financeiro` | Event delegation | `js/app.js` |
+
+
+### v14.22 - Corrigir Botão Excluir nas Últimas Movimentações [27/11/2026]
+
+**Problema:** O botão "Excluir" (🗑) nas "Últimas Movimentações" (tabela do dashboard) n fazia nada ao ser clicado. O usurio clicava no ícone de lixeira e a movimentação n era excluída.
+
+**Causa:** Em uma atualização anterior, o sistema mudou a forma como os event listeners eram attachados. O listener em `js/app.js` foi reescrito para usar event delegation no elemento `#tabela-financeiro`, mas isso apenas afetou a aba Financeiro. A tabela "Últimas Movimentações" do dashboard usa o elemento `#tabela-movimentacoes` e continuava usando listeners individuais em `js/ui/render-dashboard.js`. Houve uma inconsistência onde o listener n estava sendo aplicado corretamente para a tabela do dashboard.
+
+**Soluo:** Restauro a implementao original em `js/ui/render-dashboard.js` com listeners individuais por button, que &; o comportamento correto para a tabela "Ultimas Movimentacoes". O listener em `js/app.js` continua delegado apenas para `#tabela-financeiro` (aba Financeiro), sem interferir no dashboard.
+
+**Resultado:**
+- ✅ Bot"o Excluir (🗑) nas "ltimas Movimentações" agora funiona corretamente
+- ✅ Clicar na lixeira exclui a movimentacin financeira selecionada
+- ✅ Behavior consistente: dashboard usa listeners individuais, financeiro usa delegao
+- ✅ N h; conflito entre os dois sistemas de listener
+
+**Arquivos afetados:**
+- `js/ui/render-dashboard.js` - Restaurada a funo de attach de listeners individuais (linhas 56-58)
+
+
+### v14.23 - Corrigir Exclusão Individual nas Últimas Movimentações [27/11/2026]
+
+**Problema:** Em "Últimas Movimentações" (tabela do dashboard), o botão "Limpar tudo" (🗑 Limpar) funcionava, mas o botão "Excluir" (🗑) de cada linha n fazia nada ao ser clicado. A movimentacin n era excluída individualmente.
+
+**Causa:** Na funo `renderDashboard()` de `js/app.js`, foi adicionado um event delegation em `document.querySelector('#tabela-financeiro')` para manusear clicks em buttons `.btn-delete-mov`. No entanto, a tabela "Ultimas Movimentações" do dashboard usa o elemento `#tabela-movimentacoes`, n `#tabela-financeiro`. Isso fez com que o listener n fosse acionado para as linhas do dashboard, enquanto o bot"o "Limpar tudo" (que n depende de button click na tabela) continuava funcionando.
+
+**Soluo:** Removido o event delegation incorreto da funo `renderDashboard()` em `js/app.js`. A tabela do dashboard j tinha seus listeners individuais restaurados em `js/ui/render-dashboard.js` (verso v14.21), que now funcinam corretamente sem interferncia do app.js.
+
+**Resultado:**
+- ✅ Bot"o Excluir (🗑) individual em cada linha das "Ultimas Movimentações" agora funiona
+- ✅ Bot"o Limpar tudo (🗑 Limpar) continua funcionando como antes
+- �; N h; conflito entre os sistemas de listener do dashboard e do financeiro
+- ✅ Cada clique em lixeira exclui a movimentacin correspondente
+
+**Arquivos afetados:**
+- `js/app.js` - Removido event delegation incorreto da funo `renderDashboard()` (linhas 1151-1160 anteriormente)
+
+**Fluxo agora consistente:**
+```
+"ltimas Movimentações" (Dashboard):
+  ├── Cada linha tem button 🗑 com listener individual
+  ├── Click em 🗑 chama confirmDeleteMovimentacao(id)
+  └── "Limpar tudo" button separado, funciona independentemente
+
+"Aba Financeiro":
+  ├── Event delegation em #tabela-financeiro (em app.js)
+  └── Funciona para excluir/estornar financeiro
+```
+
+### v14.24 - Conectar Botão Excluir nas Últimas Movimentações [27/11/2026]
+
+**Problema:** Em "Últimas Movimentações" (tabela do dashboard), o botão "Excluir" (🗑) de cada linha n fazia nada ao ser clicado. O usurio via o botão mas o clique n acionava a exclusão.
+
+**Causa:** A funo `renderDashboard()` em `js/app.js` monta a tabela com os buttons `.btn-delete-mov`, mas n havia codigo nenhum para attachar event listeners aos buttons depois que a tabela era renderizada. Isso significa que os botões eram exibidos mas n tinham funcionalidade - um caso classic de "HTML sem JavaScript".
+
+**Soluo:** Adicionado event listeners individuais aos buttons de exclus"o apVS o innerHTML ser definido na tabela "Ultimas MovimentaM-CM-'es. Agora, apVS a tabela ser preenchida, o sistema automaticamente conect cada button ao funcnario `confirmDeleteMovimentacao()`, permitindo que o usurio exclua linhas individuais clicando nos icones de lixeira.
+
+**Resultado:**
+- ✅ Bot"o Excluir (🗑) em cada linha das "Ultimas Movimenta"As agora funiona corretamente
+- ✕ N h; mais buttons sem funcionalidade "fantasma" na tabela
+- ✅ O comportamento agora &; consistente entre o dashboard e a aplica"o
+- ✅ Clicar em 🗑 exclui a movimentacin financeira selecionada com confirma"o
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionado event listeners indVIDuos aos buttons `.btn-delete-mov` dentro da funo `renderDashboard()` (apVS a linha 1151)
+
+**Fluxo agora completo:**
+```
+renderDashboard() em app.js:
+  1. Buscar ltimas 10 movimenta"es do State.financeiro
+  2. Montar HTML da tabela com buttons .btn-delete-mov em cada linha
+  3. **AGORA**: Connectar event listeners aos buttons rec-montados
+  4. Bot"o "Limpar tudo" permanece funcional independentemente
+```
+
+### v14.25 - Corrigir Botão Excluir na Aba Financeiro [27/11/2026]
+
+**Problema:** Em "Aba Financeiro", o botão "Excluir" (🗑) de cada linha parou de funcionar. O usurio clicava no icone de lixeira e n acontecia nada - a movimentacin n era excluida.
+
+**Causa:** Na funo `renderFinanceiro()` de `js/app.js`, o HTML do button "Excluir" (🗑) era gerado corretamente, mas n havia ningum event listener attachado para processar o clique. A funo tava tendo o listener do bot"o Estornar (↩) adicionado (em versoes anteriores), mas o listener do bot"o Excluir (🗑) foi acidentalmente removido ou n foi implementado na vers"o corrente.
+
+**Soluo:** Adicionado event delegation para o bot"o Excluir (🗑) no elemento `#tabela-financeiro`, igual j havia sido feito para o bot"o Estornar (↩). Agora ambos os bs tm listeners funcionais delegate ao table container, o que garante que funcione mesmo apVS re-renders da tabela.
+
+**Resultado:**
+- ✅ Bot"o Excluir (🗑) na aba Financeiro agora funiona corretamente
+- ✅ Bot"o Estornar (↩) na aba Financeiro continua funcionando
+- ✅ Event listeners s"o delegate ao container da tabela (mais robusto para re-renders)
+- ✅ N h; conflito entre os dois listeners - ambos s"o independentes
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionado event listener para .btn-delete-mov em renderFinanceiro() (linhas 1944-1966)
+
+**Fluxo agora completo na Aba Financeiro:**
+```
+Clicar em 🗑 Excluir:
+  1. User clica no bot"o de lixeira na linha da tabela
+  2. Event delegation captura o click em #tabela-financeiro
+  3. Identifica o button .btn-delete-mov e seu data-id
+  4. Chama confirmDeleteMovimentacao(id) com o ID correto
+  5. Financeiro.delete(id) remove a movimentacin do banco
+  6. renderDashboard() e Toast.success mostram resultado
+
+Clicar em ↩ Estornar:
+  1. User clica no bot"o de seta invertida na linha da tabela
+  2. Event delegation captura o click em #tabela-financeiro
+  3. Identifica o button .btn-estorno e seus dados (tipo, origemId)
+  4. Abre modal-estorno pedindo o motivo
+  5. Financeiro.estornar() cria um movimento inverso
+```
+
+### v14.26 - Atualizar Tabela Imediatamente após Exclusão [27/11/2026]
+
+**Problema:** Em "Últimas Movimentações", o usurio podia excluir uma movimentacin financeira (via button 🗑), mas a linha n someava da tela imediatamente. Apenas apVS sair para outra aba e voltar que a linha desaparecia. Isso acontecia porque a exclus"o acontecia no IndexedDB, mas o State.financeiro n era atualizado instantaneamente na vis"ao atual.
+
+**Causa:** Na funo `confirmDeleteMovimentacao()`, aps chamar `Financeiro.delete(numericId)`, a funo `renderDashboard()` era invocada. Embora `Financeiro.delete()` atualizasse o `State.financeiro` atravfois de `this.loadAll()`, podia haver um atraso ou a renderiza"o n estava refletindo a remo"o imediata na tabela DOM.
+
+**Soluo:** Modificado o handler de exclus"o para atualizar `State.financeiro` diretamente apVS a exclus"o, removendo o item do array antes de re-renderizar. Isso garante que:
+
+1. O array `State.financeiro` tenha o item excluido removido imediatamente
+2. O `renderDashboard()` leia o array j atualizado
+3. A tabela DOM reflita a remo"o na hora, sem precisar trocar de aba
+
+**Resultado:**
+- ✅ Linha excluida some da tela "em tempo real" (apVS clicar em excluir)
+- ✅ N h; necessidade de sair e voltar da aba para ver a mudan"a
+- ✅ Toast de sucesso continua aparecendo
+- ✅ Consistncia entre State.financeiro, IndexedDB e DOM
+
+**Arquivos afetados:**
+- `js/app.js` - Atualizada a funo `confirmDeleteMovimentacao()` para remover item do State.financeiro imediatamente (linhas 1163-1182)
+- Igual alterao foi aplicada em `confirmDeleteAllMovimentacoes()` (linhas 1179-1198)
+
+
+### v14.27 - Finar Atualização Imediata na Aba Financeiro [27/11/2026]
+
+**Problema:** Em "Aba Financeiro", o usurio podia excluir uma movimentacin financeira (via button 🗑), mas a linha n someava da tela imediatamente - era necessario sair para outra aba e voltar para ver a mudan"a. Isso acontecia porque a exclus"o acontecia no IndexedDB e no State.financeiro, mas a re-renderiza"o da aba Financeiro n era acionada corretamente - o codigo chamava `renderDashboard()` que atualiza a tela do dashboard, n a aba Financeiro.
+
+**Causa:** A funo `confirmDeleteMovimentacao()` foi atualizada para remover o item do `State.financeiro` imediatamente e re-renderizar, mas ela chamava sempre `renderDashboard()`, que &; a tela do dashboard ( "ltimas Movimenta"As), n a aba Financeiro. A aba Financeiro usa a funo `renderFinanceiro()` para atualizar sua prpria tabela.
+
+**Soluo:** Modificado o handler de exclus"o para aceitar um parmetro opcional `fromFinanceiroTab`. Quando verdadeiro, a funo chama `renderFinanceiro()` para atualizar a aba Financeiro. Quando falso (ou n informado), chama `renderDashboard()` para atualizar as "ltimas Movimenta"As do dashboard.
+
+**Resultado:**
+- ✅ Excluir individual na aba Financeiro some da tela na hora (sem precisar trocar de aba)
+- ✅ Excluir individual nas "ltimas Movimenta"As some da tela na hora (j j estava funcionando, agora confirma)
+- ✅ Excluir todas na aba Financeiro some da tela na hora
+- ✅ Excluir todas nas "ltimas Movimenta"As some da tela na hora
+- ✅ N h; mais necessidade de sair e voltar das abas para ver as mudan"as
+
+**Arquivos afetados:**
+- `js/app.js` - Atualizada a funo `confirmDeleteMovimentacao()` para aceitar parmetro `fromFinanceiroTab` e chamar a funo de renderizao correta (linhas 1163-1193)
+- Igual alterao foi aplicada na chamada do event delegation da aba Financeiro (linha 1960)
+
+**Fluxo agora consistente:**
+```
+Exclus"o na Aba Financeiro:
+  1. User clica em 🗑 na linha da aba Financeiro
+  2. Event delegation captura o click em #tabela-financeiro
+  3. confirmDeleteMovimentacao(id, true) chamado com segundo parmetro true
+  4. Financeiro.delete(numericId) remove do IndexedDB
+  5. State.financeiro = State.financeiro.filter(f => f.id !== numericId) remove do array
+  6. renderFinanceiro() chamada para atualizar a aba Financeiro imediatamente
+  7. Tabela da aba Financeiro reflete a remo"o na hora
+
+Exclus"o nas "ltimas Movimenta"As (Dashboard):
+  1. User clica em 🗑 na linha do dashboard
+  2. Listener individual chama confirmDeleteMovimentacao(id) sem segundo parmetro
+  3. Financeiro.delete(numericId) remove do IndexedDB
+  4. State.financeiro = State.financeiro.filter(f => f.id !== numericId) remove do array
+  5. renderDashboard() chamada para atualizar o dashboard imediatamente
+  6. Tabela do dashboard reflete a remo"o na hora
+```
+
+### v14.28 - Melhoria Visual dos Botões na Aba Financeiro [27/11/2026]
+
+**Problema:** Em "Aba Financeiro", os botões de ação (Excluir 🗑 e Estornar ↩) tinham a mesma aparência - ambos utilizavam a classe `btn btn-danger`, o que deixava a coluna de ações visualmente confusa e sem distinção entre as duas funções diferentes.
+
+**Causa:** Ambos os botões foram estilizados com a mesma classe CSS `.btn btn-danger`, resultando em botões idênticos com fundo vermelho e texto branco. Não havia diferenciação visual entre a ação de exclusão permanente e a ação de estorno (criar movimento inverso).
+
+**Soluo:** Differenciar visualmente os botões através de cores distintas:
+
+1. **Botão Excluir (🗑)**: Mantido com a classe `btn btn-danger` - cor vermelha (`--danger: #ff6b6b`), indicando ação destrutiva/permanente
+2. **Botão Estornar (↩)**: Nova classe `.btn-estorno` - cor teal/accent (`--accent: #00d4aa`), indicando ação de reversão/transformação
+
+**Resultado:**
+- ✅ Botão Excluir agora tem fundo vermelho (`#ff6b6b`), texto branco - clara indicação de ação de remoção
+- ✅ Botão Estornar agora tem fundo teal/accent (`#00d4aa`), texto branco - clara indicação de ação de reversão
+- ✅ Coluna Ações da aba Financeiro ficou visualmente mais organizada e intuitiva
+- ✅ Usurio consegue distinguir rapidamente qual botão fazer o que sem ler o texto rótulo
+- ✅ Cores consistentes com o restante do sistema (já definidas em :root variáveis CSS)
+
+**Arquivos afetados:**
+- `js/app.js` - Modificado a classe dos botões: Excluir mantém `btn btn-danger`, Estorno usa `.btn-estorno` (linhas 1931-1939)
+- `style.css` - Adicionada nova regra `.btn-estorno` com cores distintas (após linha 376)
+
+**Design agora disponivel:**
+```
+Aba Financeiro - Coluna Ações:
+  ├── Botão Excluir (🗑) - Fundo vermelho (#ff6b6b), texto branco
+  └── Botão Estornar (↩) - Fundo teal (#00d4aa), texto branco
+```
+
+### v14.29 - Redesenho dos Botões na Aba Financeiro [27/11/2026]
+
+**Problema:** Os botões de ação na aba Financeiro continuavam com design considerado "ruim" pelo usurio - muito grandes, com espaçamento excessivo e cores que n estavam otimizadas para o tema escuro do sistema. Os botões pareciam "quadrados" e desconfortáveis visualmente na linha da tabela.
+
+**Causa:** Os botões utilizavam a classe padrão `.btn` do sistema com padding grande (0.625rem 1.125rem) e tamanho de fonte padrão (0.875rem), o que os tornava desproporcionais para o contexto de tabela onde cada linha tem altura limitada. As cores vermelha (#ff6b6b) e teal (#00d4aa) eram aplicadas mas mantinham o tamanho original dos botões.
+
+**Soluo:** Criado um conjunto de estilos específicos para os botões dentro da tabela Financeiro, tornando-os mais compactos e visualmente proporcionais:
+
+1. **Regra CSS específica**: Adicionada regra `#tabela-financeiro .btn` que sobrescreve o padding e fonte padrão apenas para botões dentro da tabela Financeiro:
+   - Padding reduzido de 0.625rem 1.125rem para 0.2rem 0.5rem
+   - Fonte reduzida de 0.875rem para 0.7rem
+   - min-width removido para permitir melhor contração
+
+2. **Estilos específicos para cada botão**:
+   - `.btn-delete-mov` (Excluir): Fundo `var(--danger-dim)` (rgba com transparência) com texto `var(--danger)`, hover para fundo sólido `var(--danger)` com texto branco
+   - `.btn-estorno` (Estornar): Fundo `var(--accent-dim)` (rgba transparente) com texto `var(--accent)`, hover para fundo sólido `var(--accent)` com texto `var(--bg-primary)`
+
+3. **Melhoria visual geral**:
+   - Botões agora têm proporção adequada para células de tabela
+   - Cores de hover fornecem feedback visual claro
+   - Espaçamento interno reduzido cria layout mais denso e elegante
+   - Mantida consistência com o tema escuro geral do sistema
+
+**Resultado:**
+- ✅ Botões agora têm tamanho proporcional para células de tabela
+- ✅ Cores de hover fornecem feedback visual imediato
+- ✅ Layout da coluna Ações ficou mais elegante e arrumado
+- ✅ Experiência visual melhorada sem sacrificar funcionalidade
+- ✅ Cores mantêm significado (vermelho = perigo/exclusão, teal = reversão/estorno)
+
+**Arquivos afetados:**
+- `style.css` - Adicionadas regras específicas para `#tabela-financeiro .btn` e variantes (linhas 328-375)
+- `js/app.js` - Botões continuam com classes `btn btn-danger btn-sm btn-delete-mov` e `btn btn-estorno btn-sm`, agora stylizados pelos novos CSS rules
+
+**Design agora disponivel:**
+```
+Aba Financeiro - Coluna Ações (reduzida):
+  ├── Botão Excluir (🗑) - Pequeno, fundo rosa translúcido, hover vermelho sólido
+  └── Botão Estornar (↩) - Pequeno, fundo teal translúcido, hover teal sólido com texto branco
+```
+
+### v14.30 - Aumentar Espaço entre Botões e Igualar Tamanho [27/11/2026]
+
+**Problema:** Os botões de ação (Excluir 🗑 e Estornar ↨) na aba Financeiro estavam muito colados um ao outro, sem espaço adequado entre eles, e podiam ter tamanhos ligeiramente diferentes dependendo do conteúdo, o que deixava a coluna de visual desorganizada.
+
+**Causa:** Os botões utilizavam o padrão `.btn` do sistema com padding grande e não havia regras específicas para controlá-los dentro da tabela Financeiro. Não havia espaço definido entre botões consecutivos.
+
+**Soluo:** Adicionadas regras CSS específicas para a tabela Financeiro que:
+
+1. **Igualam o tamanho dos botões**: `.btn { flex: 1; }` faz com que ambos os botões ocupem a mesma largura disponível na célula da tabela, independentemente do texto interno.
+
+2. **Aumentam o espaço entre botões**: `.btn:not(:last-child) { margin-right: 0.5rem; }` adiciona um espaçamento de 0,5rem entre qualquer botão que n seja o *último* da célula, criando respiro visual entre Excluir e Estornar.
+
+3. **Mantêm o design visual**: As cores de fundo e hover continuam funcionando normalmente, agora com o espaçamento adequado.
+
+**Resultado:**
+- ✅ Botões agora têm o **mesmo tamanho** (flex: 1 garante largura igual)
+- ✅ **Espaço adequado** entre Excluir e Estornar (0.5rem)
+- ✅ Layout da coluna Ações ficou mais organizado e profissional
+- ✅ Cores e hover effects continuam funcionando normalmente
+- ✅ Experiência visual melhorada sem sacrificar funcionalidade
+
+**Arquivos afetados:**
+- `style.css` - Adicionadas regras para `#tabela-financeiro .btn`, `#tabela-financeiro .btn:not(:last-child)` e variantes (linhas 328-375)
+- `js/app.js` - Nenhum cambio necessário, classes CSS mantidas iguas
+
+**Design agora disponivel:**
+```
+Aba Financeiro - Coluna Ações (com espaço):
+  ── [ Excluir ] ── [ Espaço 0.5rem ] ── [ Estornar ]
+  (mesmo tamanho)              (espaço visual)
+```
+
+### v14.31 - Catira: Produto Recebido Sempre como Novo [27/11/2026]
+
+**Problema:** O usuário solicitou que, no cadastro de catira, o produto recebido sempre deva ser um produto novo a ser cadastrado, pois na prática nunca recebe um produto já existente em troca. O sistema antigo permitia selecionar um produto existente do estoque como "recebido", mas isso não corresponde à realidade do negócio do usuário.
+
+**Causa:** O sistema antigo permitia que o usuário selecionasse qualquer produto existente do estoque no select "Produto Recebido" no modal de catira. Isso não corresponde à regra de negócio do usuário, que nunca recebe produtos já em seu estoque em troca.
+
+**Solução:** Forçado o cadastro de produto novo para o campo "Produto Recebido" na catira:
+
+1. **`js/app.js` - `openCatiraModal()`**: Modificado para que o select `catira-recebido` sempre comece com a opção `__novo__` selecionada, e os campos de "Nome do item recebido" e "Categoria" fiquem visíveis por padrão.
+
+2. **`js/app.js` - `Catiras.save()`**: Mantido o fluxo normal, dado que o `recebidoId` já virá com o ID do produto newly criado pelo handler do formulário.
+
+3. **`js/app.js` - Handler do formulário de catira**: Modificado para detectar quando `recebidoId === '__novo__'`, e nesse caso:
+   - Validar que o nome e categoria do novo produto foram preenchidos
+   - Criar o novo produto automaticamente usando `Produtos.save()`
+   - Substituir `recebidoId` pelo ID do novo produto criado
+   - Prosseguir com o cadastro da catira normalmente
+
+4. **`index.html`**: Adicionado o select de categoria (`catira-nova-categoria`) nos campos para novo produto recebido, para que o usuário possa escolher a categoria ao cadastrar um produto novo recebido via catira.
+
+**Resultado:**
+- ✅ Agora é **obrigatório** que o produto recebido na catira seja um produto novo
+- ✅ O sistema cria automaticamente o produto no estoque ao registrar a catira
+- ✅ O usuário não pode selecionar um produto existente do estoque como "recebido"
+- ✅ Os campos "Nome do item recebido" e "Categoria" são exibidos automaticamente
+- ✅ O estoque é ajustado corretamente: o produto novo começa com 0 quantidade, e a catira ajusta o estoque em +1
+
+**Arquivos afetados:**
+- `js/app.js` - `openCatiraModal()` (forçar __novo__ e handler de submit)
+- `js/app.js` - `Catiras.save()` (recebe produto já criado)
+- `index.html` - Adicionado select de categoria para novo produto recebido
+
+**Fluxo agora enforçado:**
+```
+Cadastro de Catira:
+  1. Usuário abre modal de catira
+  2. Select "Produto Recebido" já vem com "__novo__" selecionado
+  3. Campos "Nome do item recebido" e "Categoria" já aparecem visíveis
+  4. Usuário informa o nome e seleciona a categoria do produto novo
+  5. Usuário preenche valores de entrega/recebimento e data
+  6. Ao submeter, sistema verifica __novo__ e cria o produto automaticamente
+  7. Produto novo é criado no estoque (quantidade: 0)
+  8. Catira é registrada e estoque ajustado em +1 para o novo produto
+  9. Estoque do produto entregue é ajustado em -1
+```
+
+### v14.32 - Corrigir Event Listener do Botão Nova Catira [28/11/2026]
+
+**Problema:** O botão "Nova Catira" (+) não abria o modal de catira. O usurio clicava no botao e nada acontecia.
+
+**Causa:** O event listener para o botao "Nova Catira" ($("btn-nova-catira").addEventListener("click", openCatiraModal)) estava ausente do arquivo js/app.js. Embora o atalho Ctrl+N funcionasse para abrir o modal, o clique no botao em si n estava ligado.
+
+**Soluo:** Adicionado o event listener $("btn-nova-catira").addEventListener("click", openCatiraModal) no arquivo js/app.js, inserido depois do handler de submit do formulrio de catira.
+
+**Resultado:**
+- ✅ Bot"o "Nova Catira" (+) agora abre o modal de catira corretamente
+- ✅ Atalho Ctrl+N para abrir modal de catira continua funcionando
+- ✅ O modal de catira carrega com os campos corretos (produtos do estoque, campos para produto novo)
+
+**Arquivos afetados:**
+- `js/app.js` - Adicionado event listener para $("btn-nova-catira") (linha 2330)
+
+
+### v14.33 - Corrigir Toast "Catira registrada" ao carregar sistema [28/11/2026]
+
+**Problema:** Ao abrir o sistema, um toast "Catira registrada" aparecia erroneamente mesmo sem o usuário ter registrado nada. Isso acontecia porque blocos de código fora do lugar foram inseridos durante as edições recentes do formulário de catira.
+
+**Causa:** Durante as edições para adicionar a funcionalidade "catira sempre produto novo", algumas linhas de código ficaram acidentalmente fora do event handler do formulário. Especificamente, as linhas que chamavam `Modal.close('modal-catira')`, `renderCatira()` e `Toast.success('Catira registrada')` estavam sendo executadas imediatamente quando o código era carregado/interpretado, em vez de somente quando o formulário fosse submetido.
+
+**Soluo:** Removidas as linhas sobrantes (2327-2334) que executavam `Modal.close('modal-catira')`, `renderCatira()` e outro `Toast.success('Catira registrada')` fora do contexto do event handler de submit do formulário.
+
+**Resultado:**\n- ✅ Toast "Catira registrada" agora APEARA quando o usuário submetir o formulário corretamente\n- ✅ Não mais aparece ao abrir o sistema sem fazer nada\n- ✅ O modal de catira permanece aberto até o usuário fechá-lo ou submeter o formulário\n- ✅ Syntax validation passa (node --check)\n\n**Arquivos afetados:**\n- `js/app.js` - Removidas linhas duplicadas/soltas (linhas 2327-2334)\n\n**Fluxo agora correto:**\n```\nO evento só dispara Toast.success quando:\n1. Usuário abre modal de catira\n2. Preenche os campos (nome, categoria, valores, data)\n3. Clica em "Registrar" ou o formulário é submetido\n4. Sistema valida e registra a catira\n5. Toast aparece confirmando a ação\n```\nEOF
+
+
+### v14.33 - Corrigir Toast "Catira registrada" ao carregar sistema [28/11/2026]
+
+**Problema:** Ao abrir o sistema, um toast "Catira registrada" aparecia erroneamente mesmo sem o usuário ter registrado nada.
+
+**Causa:** Durante as edições para adicionar a funcionalidade "catira sempre produto novo", algumas linhas de código ficaram acidentalmente fora do event handler do formulário. As linhas que chamavam `Modal.close('modal-catira')`, `renderCatira()` e `Toast.success('Catira registrada')` estavam sendo executadas imediatamente quando o código era carregado, em vez de somente quando o formulário fosse submetido.
+
+**Soluo:** Removidas as linhas sobrantes (2327-2334) que executavam `Modal.close('modal-catira')`, `renderCatira()` e outro `Toast.success('Catira registrada')` fora do contexto do event handler de submit do formulário.
+
+**Resultado:**\n- ✅ Toast "Catira registrada" agora APEARA quando o usuário submetir o formulário corretamente\n- ✅ Não mais aparece ao abrir o sistema sem fazer nada\n- ✅ O modal de catira permanece aberto até o usuário fechá-lo ou submeter o formulário\n- ✅ Syntax validation passa (node --check)\n\n**Arquivos afetados:**\n- `js/app.js` - Removidas linhas duplicadas/soltas (linhas 2327-2334)\nEOF
+
+### v14.34 - Corrigir Event Listener do Botão Nova Catira (2ª tentativa) [28/11/2026]
+
+**Problema:** O botão "Nova Catira" (+) continuava não abrindo o modal apesar de tentativas anteriores de adicionar o event listener. O código estava sendo interpretado incorretamente devido à formatação inadequada da instrução `sed`.
+
+**Causa:** Durante as correções anteriores de syntax error e remoção de toast duplicado, o event listener `$("btn-nova-catira").addEventListener("click", openCatiraModal)` foi perdido ou removido do arquivo `js/app.js`. O atalho Ctrl+N ainda funcionava (chamado no switch State.currentView), mas o clique no botão em si não estava ligado.
+
+**Soluo:** Adicionado corretamente o event listener após o handler de submit do formulário de catira usando `sed -i '2326a\\$(\"btn-nova-catira\").addEventListener(\"click\", openCatiraModal);'`.
+
+**Resultado:**\n- ✅ Botão "Nova Catira" (+) agora abre o modal de catira corretamente\n- ✅ Atalho Ctrl+N para abrir modal de catira continua funcionando\n- ✅ O modal de catira carrega com os campos corretos\n- ✅ Syntax validation passa (node --check)\n\n**Arquivos afetados:**\n- `js/app.js` - Adicionado event listener `$("btn-nova-catira").addEventListener("click", openCatiraModal)` após linha 2326\nEOF

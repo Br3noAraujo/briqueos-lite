@@ -1,0 +1,93 @@
+/**
+ * Model Categorias
+ */
+import { DB } from '../database/db.js';
+import { State } from '../core/state.js';
+
+export const Categorias = {
+  async loadAll() {
+    State.categorias = await DB.getAll('categorias');
+    return State.categorias;
+  },
+
+  async get(id) {
+    return await DB.get('categorias', id);
+  },
+
+  async getByNome(nome) {
+    const categorias = await db.getByIndex('categorias', 'nome', nome);
+    return categorias[0] || null;
+  },
+
+  async save(data) {
+    const now = new Date().toISOString();
+    const payload = {
+      ...data,
+      nome: data.nome.trim(),
+      updatedAt: now
+    };
+
+    if (data.id) {
+      payload.id = parseInt(data.id);
+      payload.createdAt = data.createdAt || now;
+      await DB.put('categorias', payload);
+    } else {
+      delete payload.id;
+      payload.createdAt = now;
+      const id = await db.add('categorias', payload);
+      payload.id = id;
+    }
+    await this.loadAll();
+    return payload;
+  },
+
+  async delete(id) {
+    // Verifica se a categoria está em uso
+    const produtos = State.produtos.filter(p => p.categoria === id);
+    if (produtos.length > 0) {
+      throw new Error(`Categoria em uso por ${produtos.length} produto(s).`);
+    }
+    await db.delete('categorias', parseInt(id));
+    await this.loadAll();
+  },
+
+  getNome(id) {
+    const c = State.categorias.find(x => x.id === id);
+    return c ? c.nome : `#${id}`;
+  },
+
+  getOptions(tipo = 'produto') {
+    return State.categorias
+      .filter(c => c.tipo === tipo || c.tipo === 'ambos')
+      .map(c => `<option value="${c.id}">${c.nome}</option>`)
+      .join('');
+  },
+
+  async initDefaults() {
+    const defaults = [
+      { nome: 'Móveis', tipo: 'ambos' },
+      { nome: 'Decoração', tipo: 'ambos' },
+      { nome: 'Livros', tipo: 'ambos' },
+      { nome: 'Roupas', tipo: 'ambos' },
+      { nome: 'Eletrônicos', tipo: 'ambos' },
+      { nome: 'Brinquedos', tipo: 'ambos' },
+      { nome: 'Ferramentas', tipo: 'ambos' },
+      { nome: 'Outros', tipo: 'ambos' },
+      { nome: 'Venda', tipo: 'financeiro' },
+      { nome: 'Compra', tipo: 'financeiro' },
+      { nome: 'Despesa', tipo: 'financeiro' },
+      { nome: 'Receita', tipo: 'financeiro' },
+      { nome: 'Catira', tipo: 'financeiro' },
+      { nome: 'Rolo', tipo: 'financeiro' },
+      { nome: 'Estorno', tipo: 'financeiro' },
+      { nome: 'Outra', tipo: 'financeiro' }
+    ];
+
+    for (const cat of defaults) {
+      const existing = await this.getByNome(cat.nome);
+      if (!existing) {
+        await this.save(cat);
+      }
+    }
+  }
+};

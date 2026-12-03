@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriqueOS Lite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <h1 class="logo">BriqueOS Lite</h1>
+    </div>
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" role="tab" data-view="dashboard" aria-selected="true">Dashboard</button>
+      <button class="nav-tab" role="tab" data-view="estoque" aria-selected="false">Estoque</button>
+      <button class="nav-tab" role="tab" data-view="compras" aria-selected="false">Compras</button>
+      <button class="nav-tab" role="tab" data-view="vendas" aria-selected="false">Vendas</button>
+      <button class="nav-tab" role="tab" data-view="catira" aria-selected="false">Catira</button>
+      <button class="nav-tab" role="tab" data-view="rolos" aria-selected="false">Rolos</button>
+      <button class="nav-tab" role="tab" data-view="financeiro" aria-selected="false">Financeiro</button>
+      <button class="nav-tab" role="tab" data-view="configuracoes" aria-selected="false">
+        <img src="assets/configs.png" alt="" width="18" height="18" style="vertical-align: middle; margin-right: 6px;">
+        Configurações
+      </button>
+    </nav>
+    <div class="header-right">
+      <button class="btn btn-icon btn-theme-toggle" id="btn-theme-toggle" aria-label="Alternar tema" title="Alternar tema (Ctrl+Shift+T)">
+        <img class="theme-icon-sun" src="assets/sol.png" alt="" width="24" height="24" aria-hidden="true">
+        <img class="theme-icon-moon" src="assets/lua.png" alt="" width="24" height="24" aria-hidden="true">
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Dashboard -->
+    <section class="view active" id="view-dashboard" role="tabpanel">
+      <!-- Cards de Resumo Principal -->
+      <div class="dashboard-grid">
+        <div class="card stat-card">
+          <h3>Unidades em Estoque</h3>
+          <p class="stat-value" id="stat-produtos">0</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Produtos Distintos</h3>
+          <p class="stat-value" id="stat-produtos-distintos">0</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Valor do Estoque</h3>
+          <p class="stat-value" id="stat-valor-estoque">R$ 0,00</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Total de Vendas</h3>
+          <p class="stat-subtitle" style="font-size:0.7rem;color:var(--text-muted);margin:0.25rem 0 0;">Apenas categoria Venda</p>
+          <p class="stat-value" id="stat-total-vendas">R$ 0,00</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Total de Compras</h3>
+          <p class="stat-subtitle" style="font-size:0.7rem;color:var(--text-muted);margin:0.25rem 0 0;">Apenas categoria Compra</p>
+          <p class="stat-value" id="stat-total-compras">R$ 0,00</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Saldo Financeiro</h3>
+          <p class="stat-subtitle" style="font-size:0.7rem;color:var(--text-muted);margin:0.25rem 0 0;">Todas entradas − saídas</p>
+          <p class="stat-value" id="stat-saldo" data-positive="true">R$ 0,00</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Movimentações Hoje</h3>
+          <p class="stat-value" id="stat-mov-hoje">0</p>
+        </div>
+
+        <!-- Novos indicadores do dia -->
+        <div class="card stat-card stat-card--today" data-tipo="compras">
+          <div class="stat-card__icon stat-card__icon--compras">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <div class="stat-card__content">
+            <h3>Compras Hoje</h3>
+            <p class="stat-value" id="stat-compras-hoje">0</p>
+          </div>
+        </div>
+        <div class="card stat-card stat-card--today" data-tipo="vendas">
+          <div class="stat-card__icon stat-card__icon--vendas">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"></path>
+            </svg>
+          </div>
+          <div class="stat-card__content">
+            <h3>Vendas Hoje</h3>
+            <p class="stat-value" id="stat-vendas-hoje">0</p>
+          </div>
+        </div>
+        <div class="card stat-card stat-card--today" data-tipo="lucro">
+          <div class="stat-card__icon stat-card__icon--lucro">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="20" x2="12" y2="10"></line>
+              <line x1="18" y1="20" x2="18" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="16"></line>
+            </svg>
+          </div>
+          <div class="stat-card__content">
+            <h3>Lucro Hoje</h3>
+            <p class="stat-value" id="stat-lucro-hoje" data-positive="true">R$ 0,00</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico Semanal + Cards Complementares -->
+      <div class="dashboard-main">
+        <div class="dashboard-chart-section">
+          <div class="card chart-card">
+            <div class="card-header">
+              <h2>Lucro Semanal</h2>
+              <span class="chart-period" id="chart-period-label">Segunda a Domingo</span>
+            </div>
+            <div class="chart-wrapper">
+              <div class="chart-bars" id="chart-lucro-semanal" role="img" aria-label="Gráfico de lucro semanal"></div>
+            </div>
+            <div class="chart-legend" id="chart-legend"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-side-cards">
+          <div class="card stat-card stat-card--summary">
+            <h3>Lucro Semanal</h3>
+            <p class="stat-value" id="stat-lucro-semanal" data-positive="true">R$ 0,00</p>
+            <p class="stat-subtitle">Acumulado da semana</p>
+          </div>
+          <div class="card stat-card stat-card--summary">
+            <h3>Lucro Mensal</h3>
+            <p class="stat-value" id="stat-lucro-mensal" data-positive="true">R$ 0,00</p>
+            <p class="stat-subtitle">Acumulado do mês</p>
+          </div>
+          <div class="card stat-card stat-card--summary">
+            <h3>Ticket Médio</h3>
+            <p class="stat-value" id="stat-ticket-medio">R$ 0,00</p>
+            <p class="stat-subtitle">Valor médio por venda</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Últimas Movimentações</h2>
+          <button class="btn btn-secondary btn-sm" id="btn-limpar-historico" title="Limpar histórico financeiro">🗑 Limpar</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="tabela-movimentacoes">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+                <th class="text-right">Valor</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="empty-movimentacoes">Nenhuma movimentação registrada.</p>
+      </div>
+    </section>
+
+    <!-- Estoque -->
+    <section class="view" id="view-estoque" role="tabpanel">
+      <div class="view-header">
+        <h2>Estoque</h2>
+        <button class="btn btn-primary" id="btn-novo-produto">+ Novo Produto</button>
+      </div>
+
+      <div class="card">
+        <div class="search-box">
+          <input type="text" id="busca-estoque" placeholder="Buscar por nome, código ou categoria...">
+        </div>
+        <div class="table-wrapper">
+          <table id="tabela-estoque">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Código</th>
+                <th>Categoria</th>
+                <th>Estado</th>
+                <th class="text-right">Qtd</th>
+                <th class="text-right">Custo</th>
+                <th class="text-right">Venda</th>
+                <th class="text-right">Lucro/UN</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="empty-estoque">Nenhum produto cadastrado.</p>
+      </div>
+    </section>
+
+    <!-- Compras -->
+    <section class="view" id="view-compras" role="tabpanel">
+      <div class="view-header">
+        <h2>Compras</h2>
+        <button class="btn btn-primary" id="btn-nova-compra">+ Nova Compra</button>
+      </div>
+
+      <div class="card">
+        <div class="search-box">
+          <input type="text" id="busca-compras" placeholder="Buscar por produto, fornecedor ou data...">
+        </div>
+        <div class="table-wrapper">
+          <table id="tabela-compras">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Produto</th>
+                <th>Qtd</th>
+                <th class="text-right">Total</th>
+                <th>Fornecedor</th>
+                <th>Pagamento</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="empty-compras">Nenhuma compra registrada.</p>
+      </div>
+    </section>
+
+    <!-- Vendas -->
+    <section class="view" id="view-vendas" role="tabpanel">
+      <div class="view-header">
+        <h2>Vendas</h2>
+        <button class="btn btn-primary" id="btn-nova-venda">+ Nova Venda</button>
+      </div>
+
+      <div class="card">
+        <div class="search-box">
+          <input type="text" id="busca-vendas" placeholder="Buscar por produto ou data...">
+        </div>
+        <div class="table-wrapper">
+          <table id="tabela-vendas">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Itens</th>
+                <th class="text-right">Subtotal</th>
+                <th class="text-right">Desconto</th>
+                <th class="text-right">Total</th>
+                <th>Pagamento</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="empty-vendas">Nenhuma venda registrada.</p>
+      </div>
+    </section>
+
+    <!-- Catira -->
+    <section class="view" id="view-catira" role="tabpanel">
+      <div class="view-header">
+        <h2>Catira (Troca)</h2>
+        <button class="btn btn-primary" id="btn-nova-catira">+ Nova Catira</button>
+      </div>
+
+      <div class="card">
+        <div class="search-box">
+          <input type="text" id="busca-catira" placeholder="Buscar por produto ou data...">
+        </div>
+        <div class="table-wrapper">
+          <table id="tabela-catira">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Entregue</th>
+                <th>Recebido</th>
+                <th class="text-right">Dif. Dinheiro</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="empty-catira">Nenhuma catira registrada.</p>
+      </div>
+    </section>
+
+    <!-- Rolos -->
+    <section class="view" id="view-rolos" role="tabpanel">
+      <div class="view-header">
+        <h2>Rolos (Troca Múltipla)</h2>
+        <button class="btn btn-primary" id="btn-novo-rolo">+ Novo Rolo</button>
+      </div>
+
+      <div class="card">
+        <div class="search-box">
+          <input type="text" id="busca-rolos" placeholder="Buscar por data ou observação...">
+        </div>
+        <div class="table-wrapper">
+          <table id="tabela-rolos">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Itens Entregues</th>
+                <th>Itens Recebidos</th>
+                <th class="text-right">Total Entregue</th>
+                <th class="text-right">Total Recebido</th>
+                <th class="text-right">Dif. Dinheiro</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="empty-rolos">Nenhum rolo registrado.</p>
+      </div>
+    </section>
+
+    <!-- Financeiro -->
+    <section class="view" id="view-financeiro" role="tabpanel">
+      <div class="view-header">
+        <h2>Financeiro</h2>
+        <div class="header-actions">
+          <button class="btn btn-secondary" id="btn-nova-entrada">+ Entrada</button>
+          <button class="btn btn-secondary" id="btn-nova-saida">+ Saída</button>
+          <button class="btn btn-warning" id="btn-reparar-financeiro" title="Corrigir valores corrompidos (bug antigo)">🔧 Reparar</button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid financeiro-summary">
+        <div class="card stat-card">
+          <h3>Total Entradas</h3>
+          <p class="stat-value text-success" id="fin-total-entradas">R$ 0,00</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Total Saídas</h3>
+          <p class="stat-value text-danger" id="fin-total-saidas">R$ 0,00</p>
+        </div>
+        <div class="card stat-card">
+          <h3>Saldo Atual</h3>
+          <p class="stat-value" id="fin-saldo" data-positive="true">R$ 0,00</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-row financeiro-filtros" aria-label="Filtros financeiros">
+          <div class="filter-field filter-tipo">
+            <label for="filtro-tipo">Tipo</label>
+            <select id="filtro-tipo">
+              <option value="">Todos os tipos</option>
+              <option value="entrada">Entradas</option>
+              <option value="saida">Saídas</option>
+              <option value="despesa">Despesas</option>
+              <option value="receita">Receitas</option>
+              <option value="venda">Vendas</option>
+              <option value="compra">Compras</option>
+              <option value="catira">Catira</option>
+              <option value="rolo">Rolos</option>
+              <option value="estorno">Estornos</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filtro-data-inicio">De</label>
+            <input type="date" id="filtro-data-inicio">
+          </div>
+          <div class="filter-field">
+            <label for="filtro-data-fim">Até</label>
+            <input type="date" id="filtro-data-fim">
+          </div>
+          <button class="btn btn-secondary btn-limpar-filtros" id="btn-limpar-filtros" type="button">Limpar filtros</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="tabela-financeiro">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Categoria</th>
+                <th>Descrição</th>
+                <th class="text-right">Valor</th>
+                <th>Origem</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="empty-financeiro">Nenhuma movimentação financeira.</p>
+      </div>
+    </section>
+
+    <!-- Configurações -->
+    <section class="view" id="view-configuracoes" role="tabpanel">
+      <div class="view-header">
+        <h2>Configurações</h2>
+      </div>
+
+      <div class="config-sections">
+        <!-- Backup & Restauração -->
+        <div class="card config-card">
+          <div class="config-header">
+            <img src="assets/configs.png" alt="" width="24" height="24" aria-hidden="true">
+            <h3>Backup & Restauração</h3>
+          </div>
+          <div class="config-content">
+            <div class="backup-grid">
+              <div class="card backup-card backup-export">
+                <div class="backup-icon" aria-hidden="true">⬇</div>
+                <h3>Exportar Backup</h3>
+                <p class="backup-desc">Baixe um arquivo JSON com todos os dados: estoque, movimentações, financeiro.</p>
+                <button class="btn btn-primary btn-block" id="btn-exportar">
+                  <span>Baixar Backup JSON</span>
+                </button>
+              </div>
+
+              <div class="card backup-card backup-import">
+                <div class="backup-icon" aria-hidden="true">⬆</div>
+                <h3>Importar Backup</h3>
+                <p class="backup-desc warning">⚠️ Substituirá <strong>TODOS</strong> os dados atuais. Faça backup antes.</p>
+                <input type="file" id="input-importar" accept=".json" class="backup-file-input">
+                <button class="btn btn-secondary btn-block" id="btn-importar">
+                  <span>Selecionar Arquivo JSON</span>
+                </button>
+              </div>
+
+              <div class="card backup-card backup-reset">
+                <div class="backup-icon" aria-hidden="true">🗑</div>
+                <h3>Resetar Sistema</h3>
+                <p class="backup-desc warning">Ação <strong>IRREVERSÍVEL</strong>. Apaga: produtos, compras, vendas, catiras, rolos, financeiro. Use apenas para começar do zero absoluto.</p>
+                <button class="btn btn-danger btn-block" id="btn-reset-sistema">
+                  <span>Resetar Tudo</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card backup-info-card">
+              <h3>Informações</h3>
+              <ul class="info-list">
+                <li>Os dados são armazenados localmente no navegador via <strong>IndexedDB</strong>.</li>
+                <li>Não há envio de dados para servidores externos.</li>
+                <li>O backup JSON contém todos os registros para restauração completa.</li>
+                <li>Funciona offline, sem necessidade de internet.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aparência -->
+        <div class="card config-card">
+          <div class="config-header">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <h3>Aparência</h3>
+          </div>
+          <div class="config-content">
+            <div class="config-item">
+              <div class="config-item-info">
+                <h4>Tema Visual</h4>
+                <p>Escolha o estilo de cores da interface</p>
+              </div>
+              <select id="select-tema" class="theme-select" aria-label="Selecionar tema visual">
+                <option value="default">Default</option>
+                <option value="solarized">Solarized</option>
+                <option value="oldmoney">Old Money</option>
+                <option value="monokai">Monokai</option>
+                <option value="nord">Nord</option>
+                <option value="tokyonight">Tokyo Night</option>
+                <option value="dracula">Dracula</option>
+                <option value="neon">Neon</option>
+                <option value="dollar">Dollar</option>
+              </select>
+            </div>
+            <div class="config-item">
+              <div class="config-item-info">
+                <h4>Modo</h4>
+                <p>Alterne entre modo claro e escuro</p>
+              </div>
+              <button class="btn btn-icon btn-theme-toggle" id="btn-theme-toggle-settings" aria-label="Alternar modo claro/escuro" title="Alternar modo (Ctrl+Shift+T)">
+                <img class="theme-icon-sun" src="assets/sol.png" alt="" width="22" height="22" aria-hidden="true">
+                <img class="theme-icon-moon" src="assets/lua.png" alt="" width="22" height="22" aria-hidden="true">
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sobre -->
+        <div class="card config-card">
+          <div class="config-header">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <h3>Sobre</h3>
+          </div>
+          <div class="config-content">
+            <div class="about-info">
+              <h4>BriqueOS Lite</h4>
+              <p class="version">Versão 1.0.0</p>
+              <p>Sistema local para gerenciamento de brique, catira e rolos.</p>
+              <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.85rem;">Dados armazenados localmente via IndexedDB. Funciona offline.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>BriqueOS Lite — Sistema local para brique, catira e rolos</p>
+  </footer>
+
+  <!-- Modais -->
+  <div class="modal-overlay" id="modal-overlay"></div>
+
+  <!-- Modal Produto -->
+  <div class="modal" id="modal-produto" role="dialog" aria-labelledby="modal-produto-title" aria-modal="true">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="modal-produto-title">Novo Produto</h2>
+        <button class="btn-close" aria-label="Fechar">&times;</button>
+      </header>
+      <form id="form-produto">
+        <input type="hidden" id="produto-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="produto-nome">Nome *</label>
+            <input type="text" id="produto-nome" required maxlength="100">
+          </div>
+          <div class="form-group">
+            <label for="produto-codigo">Código</label>
+            <input type="text" id="produto-codigo" maxlength="30">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="produto-categoria">Categoria *</label>
+            <select id="produto-categoria" required>
+              <option value="">Selecione</option>
+              <option value="1">Celulares</option>
+              <option value="2">Veiculos</option>
+              <option value="3">Eletricos</option>
+              <option value="4">Ferramentas</option>
+              <option value="5">Outros</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="produto-estado">Estado *</label>
+            <select id="produto-estado" required>
+              <option value="">Selecione</option>
+              <option value="novo">Novo</option>
+              <option value="como_novo">Como novo</option>
+              <option value="bom">Bom</option>
+              <option value="regular">Regular</option>
+              <option value="ruim">Ruim</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" id="produto-quantidade-field">
+            <label for="produto-quantidade">Quantidade *</label>
+            <div class="quantity-control">
+              <button type="button" class="quantity-btn" data-quantity-action="decrease" aria-label="Diminuir quantidade">−</button>
+              <input type="number" id="produto-quantidade" min="0" value="0" required>
+              <button type="button" class="quantity-btn" data-quantity-action="increase" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="produto-custo">Custo (R$)</label>
+            <input type="text" id="produto-custo" inputmode="decimal" placeholder="0,00">
+            <div class="item-unico-control">
+              <input type="checkbox" id="produto-unico" class="item-unico-checkbox">
+              <label for="produto-unico" class="item-unico-label">
+                <span class="item-unico-toggle" aria-hidden="true"></span>
+                <span>
+                  <strong>Item único</strong>
+                  <small>Uma unidade; após a venda fica esgotado e não pode ser reposto.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="produto-venda">Preço Venda (R$) *</label>
+            <input type="text" id="produto-venda" inputmode="decimal" placeholder="0,00" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="produto-obs">Observações</label>
+          <textarea id="produto-obs" rows="3" maxlength="500"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Compra -->
+  <div class="modal" id="modal-compra" role="dialog" aria-labelledby="modal-compra-title" aria-modal="true">
+    <div class="modal-content modal-large">
+      <header class="modal-header">
+        <h2 id="modal-compra-title">Nova Compra</h2>
+        <button class="btn-close" aria-label="Fechar">&times;</button>
+      </header>
+      <form id="form-compra">
+        <input type="hidden" id="compra-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="compra-produto">Produto *</label>
+            <select id="compra-produto" required>
+              <option value="">Selecione um produto</option>
+              <option value="__novo__">+ Cadastrar novo item da compra</option>
+            </select>
+            <div id="compra-novo-produto" class="form-group" style="display:none; margin-top: .75rem;">
+              <label for="compra-novo-nome">Nome do novo item *</label>
+              <input type="text" id="compra-novo-nome" maxlength="100" placeholder="Ex: Cadeira antiga">
+              <small class="form-hint">O item será criado automaticamente no estoque após registrar a compra.</small>
+              <label for="compra-nova-categoria">Categoria *</label>
+              <select id="compra-nova-categoria" required>
+                <option value="">Selecione</option>
+                <option value="1">Celulares</option>
+                <option value="2">Veiculos</option>
+                <option value="3">Eletricos</option>
+                <option value="4">Ferramentas</option>
+                <option value="5">Outros</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="compra-quantidade">Quantidade *</label>
+            <div class="quantity-control">
+              <button type="button" class="quantity-btn" data-quantity-action="decrease" aria-label="Diminuir quantidade">−</button>
+              <input type="number" id="compra-quantidade" min="1" value="1" required>
+              <button type="button" class="quantity-btn" data-quantity-action="increase" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="compra-valor-total">Valor Total (R$) *</label>
+            <input type="text" id="compra-valor-total" inputmode="decimal" placeholder="0,00" required>
+          </div>
+          <div class="form-group">
+            <label for="compra-data">Data *</label>
+            <input type="date" id="compra-data" required>
+          </div>
+        </div>
+        <div id="compra-sugestao-venda" class="card" style="display:none; margin-top:1rem; padding:1rem; background:var(--bg-tertiary); border-radius:var(--radius);">
+          <h4 style="margin:0 0 .75rem 0; font-size:.875rem;">Sugestão de Preço de Venda</h4>
+          <div id="compra-sugestoes" style="display:flex; flex-wrap:wrap; gap:.5rem; font-size:.8125rem;"></div>
+        </div>
+        <!-- Box pós-compra -->
+        <div id="compra-pos-venda" class="card" style="display:none; margin-top:1rem; padding:1rem; background:linear-gradient(135deg, var(--bg-tertiary), var(--bg-hover)); border-radius:var(--radius); border:1px solid var(--accent);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:.75rem;">
+            <h4 style="margin:0; font-size:.875rem; color:var(--accent);">Definir Preço de Venda</h4>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-fechar-pos-venda" style="padding:.125rem .5rem;">✕</button>
+          </div>
+          <div id="compra-pos-venda-info" style="margin-bottom:1rem; font-size:.8125rem; color:var(--muted);"></div>
+          <div id="compra-pos-venda-botoes" style="display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem;"></div>
+          <div style="display:flex; align-items:center; gap:.5rem;">
+            <label style="font-size:.75rem; color:var(--muted);">% Personalizado:</label>
+            <input type="number" id="compra-pct-custom-pos" min="1" max="500" step="1" placeholder="%" style="width:70px; padding:.4rem;">
+            <span id="compra-preview-custom" style="font-size:.8125rem; color:var(--accent); min-width:120px;"></span>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-aplicar-custom-pos" style="padding:.4rem .75rem;">Aplicar</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="compra-fornecedor">Fornecedor</label>
+            <select id="compra-fornecedor">
+              <option value="">Selecione ou digite</option>
+              <option value="Shopee">Shopee</option>
+              <option value="Mercado Livre">Mercado Livre</option>
+              <option value="FB Marketplace">FB Marketplace</option>
+              <option value="OLX">OLX</option>
+              <option value="Fornecedor Local">Fornecedor Local</option>
+              <option value="Outro">Outro...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="compra-pagamento">Forma Pagamento *</label>
+            <select id="compra-pagamento" required>
+              <option value="dinheiro">Dinheiro</option>
+              <option value="pix">PIX</option>
+              <option value="cartao_debito">Cartão Débito</option>
+              <option value="cartao_credito">Cartão Crédito</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="compra-obs">Observações</label>
+          <textarea id="compra-obs" rows="2" maxlength="300"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Registrar Compra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Venda -->
+  <div class="modal" id="modal-venda" role="dialog" aria-labelledby="modal-venda-title" aria-modal="true">
+    <div class="modal-content modal-large">
+      <header class="modal-header">
+        <h2 id="modal-venda-title">Nova Venda</h2>
+        <button class="btn-close" aria-label="Fechar">&times;</button>
+      </header>
+      <form id="form-venda">
+        <input type="hidden" id="venda-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="venda-produto">Produto *</label>
+            <select id="venda-produto" required>
+              <option value="">Selecione um produto</option>
+              <option value="__novo__">+ Cadastrar novo item da venda</option>
+            </select>
+            <div id="venda-novo-produto" class="form-group" style="display:none; margin-top: .75rem;">
+              <label for="venda-novo-nome">Nome do novo item *</label>
+              <input type="text" id="venda-novo-nome" maxlength="100" placeholder="Ex: Camiseta vintage">
+              <small class="form-hint">O item será criado automaticamente no estoque ao registrar a venda.</small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="venda-quantidade">Quantidade *</label>
+            <div class="quantity-control">
+              <button type="button" class="quantity-btn" data-quantity-action="decrease" aria-label="Diminuir quantidade">−</button>
+              <input type="number" id="venda-quantidade" min="1" value="1" required>
+              <button type="button" class="quantity-btn" data-quantity-action="increase" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="venda-valor-total">Valor Total (R$)</label>
+            <input type="text" id="venda-valor-total" inputmode="decimal" placeholder="0,00">
+          </div>
+          <div class="form-group">
+            <label for="venda-desconto">Desconto (R$)</label>
+            <input type="text" id="venda-desconto" inputmode="decimal" placeholder="0,00" value="0,00">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="venda-data">Data *</label>
+            <input type="date" id="venda-data" required>
+          </div>
+          <div class="form-group">
+            <label for="venda-pagamento">Forma Pagamento *</label>
+            <select id="venda-pagamento" required>
+              <option value="dinheiro">Dinheiro</option>
+              <option value="pix">PIX</option>
+              <option value="cartao_debito">Cartão Débito</option>
+              <option value="cartao_credito">Cartão Crédito</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="venda-obs">Observações</label>
+          <textarea id="venda-obs" rows="2" maxlength="300"></textarea>
+        </div>
+        <div class="venda-total">
+          <span>Total: <strong id="venda-total-display">R$ 0,00</strong></span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Registrar Venda</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Catira -->
+  <div class="modal" id="modal-catira" role="dialog" aria-labelledby="modal-catira-title" aria-modal="true">
+    <div class="modal-content modal-large">
+      <header class="modal-header">
+        <h2 id="modal-catira-title">Nova Catira</h2>
+        <button class="btn-close" aria-label="Fechar">&times;</button>
+      </header>
+      <form id="form-catira">
+        <input type="hidden" id="catira-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="catira-entregue">Produto Entregue *</label>
+            <select id="catira-entregue" required>
+              <option value="">Selecione</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="catira-recebido">Produto Recebido *</label>
+            <input type="text" id="catira-recebido" maxlength="100" placeholder="Ex: Mesa antiga" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="catira-dinheiro">Diferença em Dinheiro (R$)</label>
+            <input type="text" id="catira-dinheiro" inputmode="decimal" placeholder="0,00" value="0,00">
+            <small class="form-hint">Positivo = recebeu dinheiro, Negativo = pagou dinheiro</small>
+          </div>
+          <div class="form-group hidden" id="catira-valor-entregue-field">
+            <label for="catira-valor-entregue" style="display:none">Valor Entregue</label>
+            <input type="hidden" id="catira-valor-entregue" name="catira-valor-entregue" value="0">
+          </div>
+          <div class="form-group">
+            <label for="catira-data">Data *</label>
+            <input type="date" id="catira-data" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="catira-obs">Observações</label>
+          <textarea id="catira-obs" rows="2" maxlength="300"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Registrar Catira</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Rolo -->
+  <div class="modal" id="modal-rolo" role="dialog" aria-labelledby="modal-rolo-title" aria-modal="true">
+    <div class="modal-content modal-xl">
+      <header class="modal-header">
+        <h2 id="modal-rolo-title">Novo Rolo</h2>
+        <button class="btn-close" aria-label="Fechar">&times;</button>
+      </header>
+      <form id="form-rolo">
+        <input type="hidden" id="rolo-id">
+        <div class="rolo-lados">
+          <section class="rolo-lado rolo-saida" aria-labelledby="rolo-entregues-titulo">
+            <div class="rolo-lado-header">
+              <div>
+                <span class="rolo-lado-tag">Saída</span>
+                <h3 id="rolo-entregues-titulo">O que você entrega</h3>
+                <p>Selecione os itens que sairão do seu estoque.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-add-entregue">+ Adicionar item</button>
+            </div>
+            <div id="rolo-entregues-container" class="rolo-itens-container"></div>
+          </section>
+
+          <section class="rolo-lado rolo-entrada" aria-labelledby="rolo-recebidos-titulo">
+            <div class="rolo-lado-header">
+              <div>
+                <span class="rolo-lado-tag">Entrada</span>
+                <h3 id="rolo-recebidos-titulo">O que você recebe</h3>
+                <p>Adicione os itens que entrarão no estoque.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-recebido">+ Adicionar item</button>
+            </div>
+            <div id="rolo-recebidos-container" class="rolo-itens-container"></div>
+          </section>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rolo-dinheiro">Diferença em Dinheiro (R$)</label>
+            <input type="text" id="rolo-dinheiro" inputmode="decimal" placeholder="0,00" value="0,00">
+            <small class="form-hint">Positivo = recebeu dinheiro, Negativo = pagou dinheiro</small>
+          </div>
+          <div class="form-group">
+            <label for="rolo-data">Data *</label>
+            <input type="date" id="rolo-data" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="rolo-obs">Observações</label>
+          <textarea id="rolo-obs" rows="2" maxlength="500"></textarea>
+        </div>
+        <div class="rolo-totais">
+          <div>Total Entregue: <strong id="rolo-total-entregue">R$ 0,00</strong></div>
+          <div>Total Recebido: <strong id="rolo-total-recebido">R$ 0,00</strong></div>
+          <div class="destaque">Diferença: <strong id="rolo-diferenca">R$ 0,00</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Registrar Rolo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Financeiro (Entrada/Saída) -->
+  <div class="modal" id="modal-financeiro" role="dialog" aria-labelledby="modal-financeiro-title" aria-modal="true">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="modal-financeiro-title">Nova Movimentação</h2>
+        <button class="btn-close" aria-label="Fechar">&times;</button>
+      </header>
+      <form id="form-financeiro">
+        <input type="hidden" id="fin-id">
+        <input type="hidden" id="fin-tipo">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fin-categoria">Categoria *</label>
+            <select id="fin-categoria" required>
+              <option value="">Selecione</option>
+              <option value="venda">Venda</option>
+              <option value="compra">Compra</option>
+              <option value="catira">Catira</option>
+              <option value="rolo">Rolo</option>
+              <option value="despesa">Despesa</option>
+              <option value="receita">Receita</option>
+              <option value="outra">Outra</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fin-data">Data *</label>
+            <input type="date" id="fin-data" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fin-valor">Valor (R$) *</label>
+            <input type="text" id="fin-valor" inputmode="decimal" placeholder="0,00" required>
+          </div>
+          <div class="form-group">
+            <label for="fin-origem">Origem/Referência</label>
+            <input type="text" id="fin-origem" maxlength="100" placeholder="Ex: Venda #12, Compra #5, Aluguel...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fin-descricao">Descrição *</label>
+          <input type="text" id="fin-descricao" required maxlength="200">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Estorno -->
+  <div class="modal" id="modal-estorno" role="dialog" aria-labelledby="modal-estorno-title" aria-modal="true">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="modal-estorno-title">Confirmar Estorno</h2>
+        <button class="btn-close" aria-label="Fechar">&times;</button>
+      </header>
+      <div class="modal-body">
+        <p>Esta ação criará um lançamento de estorno (oposto ao original) para manter o histórico. A movimentação original <strong>não será apagada</strong>.</p>
+        <div class="form-group">
+          <label for="estorno-motivo">Motivo do estorno *</label>
+          <input type="text" id="estorno-motivo" required maxlength="200" placeholder="Ex: Devolução, Erro de lançamento...">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-estorno">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btn-confirm-estorno">Confirmar Estorno</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmação Genérica -->
+  <div class="modal" id="modal-confirm" role="dialog" aria-labelledby="modal-confirm-title" aria-modal="true">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="modal-confirm-title">Confirmar</h2>
+        <button class="btn-close" aria-label="Fechar">&times;</button>
+      </header>
+      <div class="modal-body">
+        <p id="confirm-message"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-confirm">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btn-ok-confirm">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Reset Sistema -->
+  <div class="modal" id="modal-reset" role="dialog" aria-labelledby="modal-reset-title" aria-modal="true">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="modal-reset-title">⚠️ Confirmar Reset Total</h2>
+        <button class="btn-close" aria-label="Fechar">&times;</button>
+      </header>
+      <div class="modal-body">
+        <p class="warning"><strong>ATENÇÃO: Esta ação é IRREVERSÍVEL!</strong></p>
+        <p>Serão apagados <strong>TODOS</strong> os dados:</p>
+        <ul style="margin: 1rem 0; padding-left: 1.5rem;">
+          <li>Produtos (estoque completo)</li>
+          <li>Compras</li>
+          <li>Vendas</li>
+          <li>Catiras</li>
+          <li>Rolos</li>
+          <li>Movimentações financeiras</li>
+        </ul>
+        <p>Os estoques voltarão a zero. Não há como desfazer.</p>
+        <div class="form-group">
+          <label for="reset-confirmacao">Digite "RESETAR" para confirmar:</label>
+          <input type="text" id="reset-confirmacao" maxlength="20" placeholder="RESETAR">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-reset">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btn-confirm-reset">🗑 Resetar Tudo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
