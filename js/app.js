@@ -23,12 +23,12 @@ import { Categorias } from './models/categorias.js';
 
 // Views
 import { renderDashboard } from './views/dashboard.js';
-import { renderEstoque, openProdutoModal, confirmDeleteProduto } from './views/estoque.js';
-import { renderCompras, openCompraModal, openEditarCompraModal, confirmDeleteCompra, handleNovoProdutoCompra } from './views/compras.js';
-import { renderVendas, openVendaModal, confirmDeleteVenda } from './views/vendas.js';
-import { renderCatira, openCatiraModal, confirmDeleteCatira } from './views/catira.js';
-import { renderRolos, openRoloModal, confirmDeleteRolo } from './views/rolos.js';
-import { renderFinanceiro, openFinanceiroModal, renderBackup } from './views/financeiro.js';
+import { renderEstoque, openProdutoModal, confirmDeleteProduto, initEstoqueSort } from './views/estoque.js';
+import { renderCompras, openCompraModal, openEditarCompraModal, confirmDeleteCompra, handleNovoProdutoCompra, initComprasSort } from './views/compras.js';
+import { renderVendas, openVendaModal, confirmDeleteVenda, initVendasSort } from './views/vendas.js';
+import { renderCatira, openCatiraModal, confirmDeleteCatira, initCatiraSort } from './views/catira.js';
+import { renderRolos, openRoloModal, confirmDeleteRolo, initRolosSort } from './views/rolos.js';
+import { renderFinanceiro, openFinanceiroModal, renderBackup, initFinanceiroSort } from './views/financeiro.js';
 import { exportarBackup, importarBackup, resetSistema } from './views/backup.js';
 
 // Re-exportar funções para uso global (window) onde necessário
@@ -317,6 +317,12 @@ function setupEventListeners() {
   });
   $('#btn-novo-produto').addEventListener('click', () => openProdutoModal());
   $('#busca-estoque').addEventListener('input', renderEstoque);
+  initEstoqueSort();
+  initComprasSort();
+  initVendasSort();
+  initCatiraSort();
+  initRolosSort();
+  initFinanceiroSort();
 
   // Item único: a quantidade é sempre 1 até ser vendido
   $('#produto-unico').addEventListener('change', function() {

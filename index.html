@@ -157,10 +157,10 @@
           <table id="tabela-movimentacoes">
             <thead>
               <tr>
-                <th>Data</th>
-                <th>Tipo</th>
-                <th>Descrição</th>
-                <th class="text-right">Valor</th>
+                <th data-sort="data" class="sortable">Data <span class="sort-indicator"></span></th>
+                <th data-sort="tipo" class="sortable">Tipo <span class="sort-indicator"></span></th>
+                <th data-sort="descricao" class="sortable">Descrição <span class="sort-indicator"></span></th>
+                <th data-sort="valor" class="sortable text-right">Valor <span class="sort-indicator"></span></th>
                 <th>Ações</th>
               </tr>
             </thead>
@@ -186,14 +186,14 @@
           <table id="tabela-estoque">
             <thead>
               <tr>
-                <th>Nome</th>
-                <th>Código</th>
-                <th>Categoria</th>
-                <th>Estado</th>
-                <th class="text-right">Qtd</th>
-                <th class="text-right">Custo</th>
-                <th class="text-right">Venda</th>
-                <th class="text-right">Lucro/UN</th>
+                <th data-sort="nome" class="sortable">Nome <span class="sort-indicator"></span></th>
+                <th data-sort="codigo" class="sortable">Código <span class="sort-indicator"></span></th>
+                <th data-sort="categoria" class="sortable">Categoria <span class="sort-indicator"></span></th>
+                <th data-sort="estado" class="sortable">Estado <span class="sort-indicator"></span></th>
+                <th data-sort="quantidade" class="sortable text-right">Qtd <span class="sort-indicator"></span></th>
+                <th data-sort="custo" class="sortable text-right">Custo <span class="sort-indicator"></span></th>
+                <th data-sort="venda" class="sortable text-right">Venda <span class="sort-indicator"></span></th>
+                <th data-sort="lucro" class="sortable text-right">Lucro/UN <span class="sort-indicator"></span></th>
                 <th>Ações</th>
               </tr>
             </thead>
@@ -219,12 +219,12 @@
           <table id="tabela-compras">
             <thead>
               <tr>
-                <th>Data</th>
-                <th>Produto</th>
-                <th>Qtd</th>
-                <th class="text-right">Total</th>
-                <th>Fornecedor</th>
-                <th>Pagamento</th>
+                <th data-sort="data" class="sortable">Data <span class="sort-indicator"></span></th>
+                <th data-sort="produto" class="sortable">Produto <span class="sort-indicator"></span></th>
+                <th data-sort="quantidade" class="sortable text-right">Qtd <span class="sort-indicator"></span></th>
+                <th data-sort="valorTotal" class="sortable text-right">Total <span class="sort-indicator"></span></th>
+                <th data-sort="fornecedor" class="sortable">Fornecedor <span class="sort-indicator"></span></th>
+                <th data-sort="pagamento" class="sortable">Pagamento <span class="sort-indicator"></span></th>
                 <th>Ações</th>
               </tr>
             </thead>
@@ -250,12 +250,12 @@
           <table id="tabela-vendas">
             <thead>
               <tr>
-                <th>Data</th>
-                <th>Itens</th>
-                <th class="text-right">Subtotal</th>
-                <th class="text-right">Desconto</th>
-                <th class="text-right">Total</th>
-                <th>Pagamento</th>
+                <th data-sort="data" class="sortable">Data <span class="sort-indicator"></span></th>
+                <th data-sort="itens" class="sortable">Itens <span class="sort-indicator"></span></th>
+                <th data-sort="subtotal" class="sortable text-right">Subtotal <span class="sort-indicator"></span></th>
+                <th data-sort="desconto" class="sortable text-right">Desconto <span class="sort-indicator"></span></th>
+                <th data-sort="total" class="sortable text-right">Total <span class="sort-indicator"></span></th>
+                <th data-sort="pagamento" class="sortable">Pagamento <span class="sort-indicator"></span></th>
                 <th>Ações</th>
               </tr>
             </thead>
@@ -281,10 +281,10 @@
           <table id="tabela-catira">
             <thead>
               <tr>
-                <th>Data</th>
-                <th>Entregue</th>
-                <th>Recebido</th>
-                <th class="text-right">Dif. Dinheiro</th>
+                <th data-sort="data" class="sortable">Data <span class="sort-indicator"></span></th>
+                <th data-sort="entregue" class="sortable">Entregue <span class="sort-indicator"></span></th>
+                <th data-sort="recebido" class="sortable">Recebido <span class="sort-indicator"></span></th>
+                <th data-sort="dinheiro" class="sortable text-right">Dif. Dinheiro <span class="sort-indicator"></span></th>
                 <th>Ações</th>
               </tr>
             </thead>
@@ -310,12 +310,12 @@
           <table id="tabela-rolos">
             <thead>
               <tr>
-                <th>Data</th>
-                <th>Itens Entregues</th>
-                <th>Itens Recebidos</th>
-                <th class="text-right">Total Entregue</th>
-                <th class="text-right">Total Recebido</th>
-                <th class="text-right">Dif. Dinheiro</th>
+                <th data-sort="data" class="sortable">Data <span class="sort-indicator"></span></th>
+                <th data-sort="entregues" class="sortable">Itens Entregues <span class="sort-indicator"></span></th>
+                <th data-sort="recebidos" class="sortable">Itens Recebidos <span class="sort-indicator"></span></th>
+                <th data-sort="totalEntregue" class="sortable text-right">Total Entregue <span class="sort-indicator"></span></th>
+                <th data-sort="totalRecebido" class="sortable text-right">Total Recebido <span class="sort-indicator"></span></th>
+                <th data-sort="dinheiro" class="sortable text-right">Dif. Dinheiro <span class="sort-indicator"></span></th>
                 <th>Ações</th>
               </tr>
             </thead>
@@ -383,12 +383,12 @@
           <table id="tabela-financeiro">
             <thead>
               <tr>
-                <th>Data</th>
-                <th>Tipo</th>
-                <th>Categoria</th>
-                <th>Descrição</th>
-                <th class="text-right">Valor</th>
-                <th>Origem</th>
+                <th data-sort="data" class="sortable">Data <span class="sort-indicator"></span></th>
+                <th data-sort="tipo" class="sortable">Tipo <span class="sort-indicator"></span></th>
+                <th data-sort="categoria" class="sortable">Categoria <span class="sort-indicator"></span></th>
+                <th data-sort="descricao" class="sortable">Descrição <span class="sort-indicator"></span></th>
+                <th data-sort="valor" class="sortable text-right">Valor <span class="sort-indicator"></span></th>
+                <th data-sort="origem" class="sortable">Origem <span class="sort-indicator"></span></th>
                 <th>Ações</th>
               </tr>
             </thead>

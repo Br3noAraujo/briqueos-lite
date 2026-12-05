@@ -959,6 +959,32 @@ th {
   z-index: 1;
 }
 
+/* Cabeçalhos ordenáveis */
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+th.sortable:hover {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+th.sortable.sort-active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+th.sortable .sort-indicator {
+  margin-left: 0.4rem;
+  font-size: 0.7rem;
+  opacity: 0.45;
+}
+
+th.sortable.sort-active .sort-indicator {
+  opacity: 1;
+}
+
 tbody tr {
   transition: background var(--transition);
 }

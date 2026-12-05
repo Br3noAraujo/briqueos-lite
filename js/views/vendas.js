@@ -12,12 +12,84 @@ import { renderEstoque } from './estoque.js';
 import { renderDashboard } from './dashboard.js';
 import { renderFinanceiro } from './financeiro.js';
 
+// ========================================
+// Estado de ordenação da tabela Vendas
+// ========================================
+let vendasSortColuna = null;
+let vendasSortDirecao = 'asc';
+
+function toggleVendasSort(coluna) {
+  if (vendasSortColuna === coluna) {
+    vendasSortDirecao = vendasSortDirecao === 'asc' ? 'desc' : 'asc';
+  } else {
+    vendasSortColuna = coluna;
+    vendasSortDirecao = 'asc';
+  }
+}
+
+function aplicarOrdenacaoVendas(lista) {
+  if (!vendasSortColuna) return lista;
+  return [...lista].sort((a, b) => {
+    let va, vb;
+    switch (vendasSortColuna) {
+      case 'data':
+        va = new Date(a.data).getTime();
+        vb = new Date(b.data).getTime();
+        break;
+      case 'itens':
+        va = String(a.itens.map(i => Produtos.getNome(i.produtoId)).join(' ')).toLowerCase();
+        vb = String(b.itens.map(i => Produtos.getNome(i.produtoId)).join(' ')).toLowerCase();
+        break;
+      case 'subtotal':
+        va = Number(a.subtotal) || 0;
+        vb = Number(b.subtotal) || 0;
+        break;
+      case 'desconto':
+        va = Number(a.desconto) || 0;
+        vb = Number(b.desconto) || 0;
+        break;
+      case 'total':
+        va = Number(a.total) || 0;
+        vb = Number(b.total) || 0;
+        break;
+      case 'pagamento':
+        va = String(formatPagamento(a.pagamento) || '').toLowerCase();
+        vb = String(formatPagamento(b.pagamento) || '').toLowerCase();
+        break;
+      default:
+        return 0;
+    }
+    if (typeof va === 'string') {
+      return vendasSortDirecao === 'asc'
+        ? va.localeCompare(vb)
+        : vb.localeCompare(va);
+    }
+    return vendasSortDirecao === 'asc' ? va - vb : vb - va;
+  });
+}
+
+function atualizarIndicadoresOrdenacaoVendas() {
+  document.querySelectorAll('#tabela-vendas th[data-sort]').forEach(th => {
+    const col = th.dataset.sort;
+    const indicator = th.querySelector('.sort-indicator');
+    if (col === vendasSortColuna) {
+      th.classList.add('sort-active');
+      indicator.textContent = vendasSortDirecao === 'asc' ? ' ▲' : ' ▼';
+    } else {
+      th.classList.remove('sort-active');
+      indicator.textContent = '';
+    }
+  });
+}
+
 export function renderVendas() {
   const termo = $('#busca-vendas').value.toLowerCase();
-  const filtrados = State.vendas.filter(v => {
+  let filtrados = State.vendas.filter(v => {
     const itensNomes = v.itens.map(i => Produtos.getNome(i.produtoId)).join(' ');
     return itensNomes.toLowerCase().includes(termo) || v.data.includes(termo);
   });
+
+  filtrados = aplicarOrdenacaoVendas(filtrados);
 
   const tbody = $('#tabela-vendas tbody');
   const empty = $('#empty-vendas');
@@ -25,6 +97,7 @@ export function renderVendas() {
   if (!filtrados.length) {
     tbody.innerHTML = '';
     empty.style.display = 'block';
+    atualizarIndicadoresOrdenacaoVendas();
     return;
   }
   empty.style.display = 'none';
@@ -55,6 +128,21 @@ export function renderVendas() {
   });
   tbody.querySelectorAll('.btn-delete').forEach(btn => {
     btn.addEventListener('click', () => confirmDeleteVenda(parseInt(btn.dataset.id)));
+  });
+
+  atualizarIndicadoresOrdenacaoVendas();
+}
+
+/**
+ * Inicializa os listeners de ordenação nos cabeçalhos da tabela Vendas
+ */
+export function initVendasSort() {
+  document.querySelectorAll('#tabela-vendas th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const coluna = th.dataset.sort;
+      toggleVendasSort(coluna);
+      renderVendas();
+    });
   });
 }
 

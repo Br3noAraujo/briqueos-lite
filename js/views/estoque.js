@@ -9,16 +9,101 @@ import { Modal } from '../ui/modal.js';
 import { Confirm } from '../ui/confirm.js';
 import { renderDashboard } from './dashboard.js';
 
+// ========================================
+// Estado de ordenação da tabela Estoque
+// ========================================
+let estoqueSortColuna = null;
+let estoqueSortDirecao = 'asc'; // 'asc' | 'desc'
+
+function toggleEstoqueSort(coluna) {
+  if (estoqueSortColuna === coluna) {
+    estoqueSortDirecao = estoqueSortDirecao === 'asc' ? 'desc' : 'asc';
+  } else {
+    estoqueSortColuna = coluna;
+    estoqueSortDirecao = 'asc';
+  }
+}
+
+function aplicarOrdenacaoEstoque(lista) {
+  if (!estoqueSortColuna) return lista;
+
+  return [...lista].sort((a, b) => {
+    let va, vb;
+
+    switch (estoqueSortColuna) {
+      case 'nome':
+        va = String(a.nome || '').toLowerCase();
+        vb = String(b.nome || '').toLowerCase();
+        break;
+      case 'codigo':
+        va = String(a.codigo || '').toLowerCase();
+        vb = String(b.codigo || '').toLowerCase();
+        break;
+      case 'categoria':
+        va = String(a.categoria || '').toLowerCase();
+        vb = String(b.categoria || '').toLowerCase();
+        break;
+      case 'estado':
+        va = String(a.estado || '').toLowerCase();
+        vb = String(b.estado || '').toLowerCase();
+        break;
+      case 'quantidade':
+        va = Number(a.quantidade) || 0;
+        vb = Number(b.quantidade) || 0;
+        break;
+      case 'custo':
+        va = Number(a.custo) || 0;
+        vb = Number(b.custo) || 0;
+        break;
+      case 'venda':
+        va = Number(a.venda) || 0;
+        vb = Number(b.venda) || 0;
+        break;
+      case 'lucro':
+        va = (Number(a.venda) || 0) - (Number(a.custo) || 0);
+        vb = (Number(b.venda) || 0) - (Number(b.custo) || 0);
+        break;
+      default:
+        return 0;
+    }
+
+    if (typeof va === 'string') {
+      return estoqueSortDirecao === 'asc'
+        ? va.localeCompare(vb)
+        : vb.localeCompare(va);
+    }
+
+    return estoqueSortDirecao === 'asc' ? va - vb : vb - va;
+  });
+}
+
+function atualizarIndicadoresOrdenacao() {
+  document.querySelectorAll('#tabela-estoque th[data-sort]').forEach(th => {
+    const col = th.dataset.sort;
+    const indicator = th.querySelector('.sort-indicator');
+    if (col === estoqueSortColuna) {
+      th.classList.add('sort-active');
+      indicator.textContent = estoqueSortDirecao === 'asc' ? ' ▲' : ' ▼';
+    } else {
+      th.classList.remove('sort-active');
+      indicator.textContent = '';
+    }
+  });
+}
+
 /**
  * Renderiza a view de Estoque
  */
 export function renderEstoque() {
   const termo = $('#busca-estoque').value.toLowerCase();
-  const filtrados = State.produtos.filter(p =>
+  let filtrados = State.produtos.filter(p =>
     p.nome.toLowerCase().includes(termo) ||
     (p.codigo && p.codigo.toLowerCase().includes(termo)) ||
     p.categoria.toLowerCase().includes(termo)
   );
+
+  // Aplica ordenação se houver coluna selecionada
+  filtrados = aplicarOrdenacaoEstoque(filtrados);
 
   const tbody = $('#tabela-estoque tbody');
   const empty = $('#empty-estoque');
@@ -26,6 +111,7 @@ export function renderEstoque() {
   if (!filtrados.length) {
     tbody.innerHTML = '';
     empty.style.display = 'block';
+    atualizarIndicadoresOrdenacao();
     return;
   }
   empty.style.display = 'none';
@@ -62,6 +148,21 @@ export function renderEstoque() {
   });
   tbody.querySelectorAll('.btn-delete').forEach(btn => {
     btn.addEventListener('click', () => confirmDeleteProduto(parseInt(btn.dataset.id)));
+  });
+
+  atualizarIndicadoresOrdenacao();
+}
+
+/**
+ * Inicializa os listeners de ordenação nos cabeçalhos da tabela Estoque
+ */
+export function initEstoqueSort() {
+  document.querySelectorAll('#tabela-estoque th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const coluna = th.dataset.sort;
+      toggleEstoqueSort(coluna);
+      renderEstoque();
+    });
   });
 }
 

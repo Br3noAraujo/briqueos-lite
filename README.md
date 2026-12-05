@@ -1,68 +1,93 @@
 # BriqueOS Lite
 
-Sistema local para quem vive de brique: estoque, compras, vendas, catira, rolos e caixa — tudo no navegador, sem servidor e sem internet.
+Sistema local de gestão para quem vive de brique: estoque, compras, vendas, catira, rolos e caixa — tudo no navegador, sem servidor e sem internet.
 
-Os dados ficam no IndexedDB da máquina. Nada é enviado para fora. Abra o `index.html` e o banco é criado no primeiro uso.
+Os dados ficam armazenados no **IndexedDB** da sua máquina. Nada é enviado para fora. Abra o `index.html` e o banco é criado no primeiro uso.
+
+> **Modo anônimo e alguns bloqueios de armazenamento podem impedir o IndexedDB.** Se a tela avisar "Erro ao inicializar", abra numa janela normal do navegador.
 
 ---
 
-## Como usar
+## 🚀 Como usar
 
-1. Coloque a pasta do projeto em qualquer lugar.
+1. Baixe ou clone este repositório.
 2. Abra o `index.html` no Chrome, Firefox, Edge ou Safari.
-3. Cadastre os produtos e registre compras, vendas e trocas.
-
-O arquivo que o navegador executa é `js/app.js` (módulo ES). O `app.js` na raiz é a versão antiga, em um arquivo só, e não entra na tela atual.
-
-> Modo anônimo e alguns bloqueios de armazenamento podem impedir o IndexedDB. Se a tela avisar “Erro ao inicializar”, abra numa janela normal.
+   - Precisa ser servido via HTTP (por causa de ES Modules + IndexedDB):
+     ```bash
+     python3 -m http.server 3000
+     # ou
+     npx serve .
+     ```
+   - Depois acesse `http://localhost:3000/index.html`
+3. Cadastre os produtos e registre compras, vendas, trocas (catira/rolo) e movimentações financeiras.
 
 ---
 
-## O que ele faz
+## 📦 O que ele faz
 
 | Área | O que acontece |
 |------|----------------|
-| **Dashboard** | Produtos, valor do estoque, vendas, compras, saldo e movimentações do dia. As dez últimas lançamentos ficam logo abaixo. |
-| **Estoque** | Nome, código, categoria, estado, quantidade, custo, preço e observações. Busca por nome, código ou categoria. |
-| **Compras** | Entra quantidade no estoque e lança a saída no caixa, no mesmo passo. |
-| **Vendas** | Vários itens, preço e desconto por item, desconto da venda. Baixa o estoque e lança a entrada. Recusa se faltar peça. |
-| **Catira** | Troca 1×1. Sai um item, entra outro. A diferença em dinheiro vira lançamento (positivo = recebeu, negativo = pagou). |
+| **Dashboard** | Cards de resumo (estoque, vendas, compras, saldo, movimentações hoje), métricas do dia, gráfico semanal de lucro com escala linear e linha zero dinâmica, últimas 10 movimentações. |
+| **Estoque** | Nome, código, categoria, estado, quantidade, custo, preço de venda e observações. Busca por nome, código ou categoria. Indicador de item único (disponível/esgotado). |
+| **Compras** | Entra quantidade no estoque e lança a saída no caixa, no mesmo passo. Custo unitário calculado automaticamente. Opção de cadastrar produto novo na hora da compra. |
+| **Vendas** | Vários itens, preço e desconto por item, desconto da venda. Baixa o estoque e lança a entrada no caixa. Recusa se faltar peça. |
+| **Catira** | Troca 1×1. Sai um item, entra outro (sempre produto novo cadastrado na hora). A diferença em dinheiro vira lançamento (positivo = recebeu, negativo = pagou). |
 | **Rolos** | Troca N×M. Listas de entregues e recebidos, cada um com quantidade e valor. A diferença em dinheiro segue a mesma regra da catira. |
-| **Financeiro** | Entradas e saídas manuais, filtro por tipo e período, totais e saldo. Estorno de lançamento automático cria o movimento oposto e preserva o histórico. |
-| **Backup** | Exporta um JSON com todas as stores. Importar substitui os dados atuais, depois de confirmação e de uma checagem básica do arquivo. |
+| **Financeiro** | Entradas e saídas manuais, filtro por tipo e período, totais e saldo. Estorno de lançamento cria o movimento oposto e preserva o histórico. Botão de reparar valores corrompidos. |
+| **Backup** | Exporta um JSON com todas as stores. Importar substitui os dados atuais, depois de confirmação e checagem básica do arquivo. |
+| **Configurações** | 9 temas visuais × modo claro/escuro (18 combinações), reset completo do sistema. |
 
-Atalhos: `Esc` fecha o modal aberto. `Ctrl+N` abre um novo registro da aba ativa.
-
----
-
-## Regras
-
-- Valores em **centavos** (inteiros), para não depender de ponto flutuante.
-- Estoque **nunca fica negativo**. Venda, catira e rolo param se faltar item.
-- Estoque e financeiro andam juntos: uma operação atualiza os dois.
-- Movimentação automática não some. O estorno fica registrado.
-- Código de produto, quando preenchido, é único.
-- Campos obrigatórios são validados antes de gravar.
+**Atalhos de teclado:**
+- `Esc` — fecha o modal aberto
+- `Ctrl+N` — abre um novo registro da aba ativa
+- `Ctrl+Shift+T` — alterna modo claro/escuro
 
 ---
 
-## Arquitetura
+## 📐 Arquitetura
 
 HTML, CSS e JavaScript puro. Sem framework, sem build e sem dependência.
 
 ```
 index.html          telas e modais
-style.css           tema escuro (variáveis no :root)
+style.css           tema + 9 famílias × 2 modos (claro/escuro)
 js/
-  app.js            inicialização
-  db.js             IndexedDB (BriqueOSLite, versão 1)
-  state.js          caches em memória e estado da UI
-  models/           produtos, compras, vendas, catiras, rolos, financeiro
-  ui/               navegação, toast, modal, confirmação e um render por aba
-  utils/            dinheiro, datas e formatação
+  app.js            inicialização (ES Module)
+  db.js             IndexedDB wrapper legado (compatibilidade)
+  state.js          state global legado (compatibilidade)
+  core/
+    state.js        estado global único
+    navigation.js   navegação entre views
+  database/
+    db.js           IndexedDB Wrapper (singleton)
+  models/
+    produtos.js     CRUD produtos + adjustStock (itens únicos)
+    compras.js      CRUD compras + estoque + financeiro
+    vendas.js       CRUD vendas + itens + desconto + financeiro
+    catiras.js      CRUD catira + estoque + financeiro
+    rolos.js        CRUD rolos + itens entregues/recebidos
+    financeiro.js   CRUD financeiro + resumo + estorno
+    categorias.js   categorias fixas (5)
+  ui/
+    modal.js        sistema de modais
+    toast.js        notificações
+    confirm.js      confirmação + estorno
+    theme.js        sistema de temas
+    helpers.js      seletores, formatadores, delegações de evento
+  views/
+    dashboard.js    dashboard + gráfico semanal
+    estoque.js      view estoque
+    compras.js      view compras
+    vendas.js       view vendas
+    catira.js       view catira
+    rolos.js        view rolos
+    financeiro.js   view financeiro + backup
+    backup.js       exportar/importar/reset
 ```
 
 O fluxo é direto: `db.init()` abre o banco, os models carregam as stores para o `State`, e a UI desenha a aba atual a partir desses caches.
+
+### Stores do IndexedDB (banco `BriqueOSLite`, versão 2)
 
 | Store | Conteúdo |
 |-------|----------|
@@ -72,76 +97,86 @@ O fluxo é direto: `db.init()` abre o banco, os models carregam as stores para o
 | `catiras` | Trocas 1×1 |
 | `rolos` | Trocas N×M |
 | `financeiro` | Automáticos, manuais e estornos |
+| `categorias` | 5 categorias fixas |
 
 ---
 
-## Backup
+## 💰 Regras de negócio
 
-O JSON traz as seis stores e um `_meta` com data e versão. Valores continuam em centavos.
+- Valores em **reais** (não centavos) — `Money.parse("15")` = 15 reais, `Money.parse("15,50")` = 15,50 reais.
+- Estoque **nunca fica negativo**. Venda, catira e rolo param se faltar item.
+- Estoque e financeiro andam juntos: uma operação atualiza os dois.
+- Item **único**: quantidade sempre 1, não pode ser reposto (exceto estorno da venda que o esgotou).
+- Código de produto, quando preenchido, é único.
+- Campos obrigatórios são validados antes de gravar.
+- Movimentação automática não some. O estorno fica registrado no financeiro.
+- Exclusão de movimentação reverte o estoque conforme a origem (venda/compra/catira/rolo).
+
+---
+
+## 🎨 Temas
+
+9 famílias × 2 modos (claro/escuro) = 18 combinações:
+
+1. **Default** — azul/verde escuro (original BriqueOS)
+2. **Solarized** — equilíbrio cromático (Ethan Schoonover)
+3. **Old Money** — elegância clássica, serif, dourado
+4. **Monokai** — vibrante, IDE
+5. **Nord** — minimalismo ártico
+6. **Tokyo Night** — cyberpunk noturno
+7. **Dracula** — gótico moderno
+8. **Neon** — cyberpunk futurista
+9. **Dollar** — gravura monetária vintage
+
+Alterne no botão de tema no cabeçalho ou na aba Configurações. A escolha é salva no `localStorage`.
+
+---
+
+## 💾 Backup
+
+O JSON traz as sete stores e um `_meta` com data e versão. Valores continuam em reais.
 
 ```json
 {
-  "produtos": [
-    {
-      "id": 1,
-      "nome": "Mesa antiga",
-      "codigo": "M001",
-      "categoria": "moveis",
-      "estado": "bom",
-      "quantidade": 2,
-      "custo": 15000,
-      "venda": 35000,
-      "obs": ""
-    }
-  ],
-  "compras": [],
-  "vendas": [],
-  "catiras": [],
-  "rolos": [],
-  "financeiro": [],
-  "_meta": { "exportedAt": "2025-01-21T10:30:00.000Z", "version": 1 }
+  "produtos": [...],
+  "compras": [...],
+  "vendas": [...],
+  "catiras": [...],
+  "rolos": [...],
+  "financeiro": [...],
+  "categorias": [...],
+  "_meta": { "exportedAt": "2026-11-28T03:02:00.000Z", "version": 2 }
 }
 ```
 
-`15000` é R$ 150,00. Para importar, o arquivo precisa das seis stores.
+Para importar, o arquivo precisa das sete stores.
 
 ---
 
-## Personalizar
+## 🛠️ Desenvolvimento
 
-Cores em `style.css`:
+Não há build. Não há dependências. É só abrir o `index.html` em um servidor HTTP local.
 
-```css
-:root {
-  --accent: #00d4aa;
-  --danger: #ff6b6b;
-  --warning: #ffd93d;
-  --success: #6bcb77;
-  --bg-primary: #1a1a2e;
-  --bg-secondary: #16213e;
-  --bg-card: #1e1e3f;
-  --text-primary: #eaeaea;
-}
+```bash
+# Rodar localmente
+python3 -m http.server 3000
+# ou
+npx serve .
+
+# Abrir no navegador
+http://localhost:3000/index.html
 ```
 
-Categorias e estados de conservação estão no `<select>` correspondente do `index.html` e nos mapas `formatCategoriaProduto` e `formatEstadoProduto` em `js/utils/helpers.js`.
-
-Categorias atuais: móveis, decoração, livros, roupas, eletrônicos, brinquedos, ferramentas, outros.  
-Estados: novo, como novo, bom, regular, ruim.
+Após alterar JS/CSS, use **Hard Refresh** (`Ctrl+Shift+R`) por causa do cache do navegador.
 
 ---
 
-## Se algo falhar
+## 📄 Licença
 
-| Sintoma | O que verificar |
-|---------|-----------------|
-| Erro ao inicializar | O navegador precisa de IndexedDB. Janela anônima costuma bloquear. |
-| Dados sumiram | DevTools → Application → IndexedDB → `BriqueOSLite`. |
-| Backup não importa | O JSON precisa de `produtos`, `compras`, `vendas`, `catiras`, `rolos` e `financeiro`. |
-| Ficou lento | Exporte o backup, limpe o IndexedDB e importe de novo. |
-
----
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 
 Uso livre, pessoal ou comercial. Sem garantias.
+
+---
 
 Feito para ficar simples: sem framework, sem build, JavaScript moderno e código que dá para ler.

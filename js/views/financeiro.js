@@ -9,6 +9,76 @@ import { Modal } from '../ui/modal.js';
 import { Toast } from '../ui/toast.js';
 import { Confirm } from '../ui/confirm.js';
 
+// ========================================
+// Estado de ordenação da tabela Financeiro
+// ========================================
+let financeiroSortColuna = null;
+let financeiroSortDirecao = 'asc';
+
+function toggleFinanceiroSort(coluna) {
+  if (financeiroSortColuna === coluna) {
+    financeiroSortDirecao = financeiroSortDirecao === 'asc' ? 'desc' : 'asc';
+  } else {
+    financeiroSortColuna = coluna;
+    financeiroSortDirecao = 'asc';
+  }
+}
+
+function aplicarOrdenacaoFinanceiro(lista) {
+  if (!financeiroSortColuna) return lista;
+  return [...lista].sort((a, b) => {
+    let va, vb;
+    switch (financeiroSortColuna) {
+      case 'data':
+        va = new Date(a.data).getTime();
+        vb = new Date(b.data).getTime();
+        break;
+      case 'tipo':
+        va = String(a.tipo || '').toLowerCase();
+        vb = String(b.tipo || '').toLowerCase();
+        break;
+      case 'categoria':
+        va = String(a.categoria || '').toLowerCase();
+        vb = String(b.categoria || '').toLowerCase();
+        break;
+      case 'descricao':
+        va = String(a.descricao || '').toLowerCase();
+        vb = String(b.descricao || '').toLowerCase();
+        break;
+      case 'valor':
+        va = Number(a.valor) || 0;
+        vb = Number(b.valor) || 0;
+        break;
+      case 'origem':
+        va = String(a.origem || '-').toLowerCase();
+        vb = String(b.origem || '-').toLowerCase();
+        break;
+      default:
+        return 0;
+    }
+    if (typeof va === 'string') {
+      return financeiroSortDirecao === 'asc'
+        ? va.localeCompare(vb)
+        : vb.localeCompare(va);
+    }
+    return financeiroSortDirecao === 'asc' ? va - vb : vb - va;
+  });
+}
+
+function atualizarIndicadoresOrdenacaoFinanceiro() {
+  document.querySelectorAll('#tabela-financeiro th[data-sort]').forEach(th => {
+    const col = th.dataset.sort;
+    const indicator = th.querySelector('.sort-indicator');
+    if (col === financeiroSortColuna) {
+      th.classList.add('sort-active');
+      indicator.textContent = financeiroSortDirecao === 'asc' ? ' ▲' : ' ▼';
+    } else {
+      th.classList.remove('sort-active');
+      indicator.textContent = '';
+    }
+  });
+}
+
 export function renderFinanceiro() {
   const tipo = $('#filtro-tipo').value;
   const dataInicio = $('#filtro-data-inicio').value;
@@ -34,14 +104,17 @@ export function renderFinanceiro() {
   const tbody = $('#tabela-financeiro tbody');
   const empty = $('#empty-financeiro');
 
-  if (!filtrados.length) {
+  let ordenados = aplicarOrdenacaoFinanceiro(filtrados);
+
+  if (!ordenados.length) {
     tbody.innerHTML = '';
     empty.style.display = 'block';
+    atualizarIndicadoresOrdenacaoFinanceiro();
     return;
   }
   empty.style.display = 'none';
 
-  tbody.innerHTML = filtrados.map(f => {
+  tbody.innerHTML = ordenados.map(f => {
     const isEntrada = f.tipo === 'entrada';
     const valorClass = isEntrada ? 'text-success' : 'text-danger';
     const valorSign = isEntrada ? '+' : '-';
@@ -67,6 +140,21 @@ export function renderFinanceiro() {
       </tr>
     `;
   }).join('');
+
+  atualizarIndicadoresOrdenacaoFinanceiro();
+}
+
+/**
+ * Inicializa os listeners de ordenação nos cabeçalhos da tabela Financeiro
+ */
+export function initFinanceiroSort() {
+  document.querySelectorAll('#tabela-financeiro th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const coluna = th.dataset.sort;
+      toggleFinanceiroSort(coluna);
+      renderFinanceiro();
+    });
+  });
 }
 
 export function openFinanceiroModal(tipo) {

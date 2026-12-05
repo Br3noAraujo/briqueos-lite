@@ -12,9 +12,71 @@ import { renderEstoque } from './estoque.js';
 import { renderDashboard } from './dashboard.js';
 import { renderFinanceiro } from './financeiro.js';
 
+// ========================================
+// Estado de ordenação da tabela Catira
+// ========================================
+let catiraSortColuna = null;
+let catiraSortDirecao = 'asc';
+
+function toggleCatiraSort(coluna) {
+  if (catiraSortColuna === coluna) {
+    catiraSortDirecao = catiraSortDirecao === 'asc' ? 'desc' : 'asc';
+  } else {
+    catiraSortColuna = coluna;
+    catiraSortDirecao = 'asc';
+  }
+}
+
+function aplicarOrdenacaoCatira(lista) {
+  if (!catiraSortColuna) return lista;
+  return [...lista].sort((a, b) => {
+    let va, vb;
+    switch (catiraSortColuna) {
+      case 'data':
+        va = new Date(a.data).getTime();
+        vb = new Date(b.data).getTime();
+        break;
+      case 'entregue':
+        va = String(Produtos.getNome(a.entregueId) || '').toLowerCase();
+        vb = String(Produtos.getNome(b.entregueId) || '').toLowerCase();
+        break;
+      case 'recebido':
+        va = String(Produtos.getNome(a.recebidoId) || '').toLowerCase();
+        vb = String(Produtos.getNome(b.recebidoId) || '').toLowerCase();
+        break;
+      case 'dinheiro':
+        va = Number(a.dinheiro) || 0;
+        vb = Number(b.dinheiro) || 0;
+        break;
+      default:
+        return 0;
+    }
+    if (typeof va === 'string') {
+      return catiraSortDirecao === 'asc'
+        ? va.localeCompare(vb)
+        : vb.localeCompare(va);
+    }
+    return catiraSortDirecao === 'asc' ? va - vb : vb - va;
+  });
+}
+
+function atualizarIndicadoresOrdenacaoCatira() {
+  document.querySelectorAll('#tabela-catira th[data-sort]').forEach(th => {
+    const col = th.dataset.sort;
+    const indicator = th.querySelector('.sort-indicator');
+    if (col === catiraSortColuna) {
+      th.classList.add('sort-active');
+      indicator.textContent = catiraSortDirecao === 'asc' ? ' ▲' : ' ▼';
+    } else {
+      th.classList.remove('sort-active');
+      indicator.textContent = '';
+    }
+  });
+}
+
 export function renderCatira() {
   const termo = $('#busca-catira').value.toLowerCase();
-  const filtrados = State.catiras.filter(c => {
+  let filtrados = State.catiras.filter(c => {
     const entregue = Produtos.getNome(c.entregueId);
     const recebido = Produtos.getNome(c.recebidoId);
     return entregue.toLowerCase().includes(termo) ||
@@ -22,12 +84,15 @@ export function renderCatira() {
            c.data.includes(termo);
   });
 
+  filtrados = aplicarOrdenacaoCatira(filtrados);
+
   const tbody = $('#tabela-catira tbody');
   const empty = $('#empty-catira');
 
   if (!filtrados.length) {
     tbody.innerHTML = '';
     empty.style.display = 'block';
+    atualizarIndicadoresOrdenacaoCatira();
     return;
   }
   empty.style.display = 'none';
@@ -62,6 +127,21 @@ export function renderCatira() {
 
   tbody.querySelectorAll('.btn-delete').forEach(btn => {
     btn.addEventListener('click', () => confirmDeleteCatira(parseInt(btn.dataset.id)));
+  });
+
+  atualizarIndicadoresOrdenacaoCatira();
+}
+
+/**
+ * Inicializa os listeners de ordenação nos cabeçalhos da tabela Catira
+ */
+export function initCatiraSort() {
+  document.querySelectorAll('#tabela-catira th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const coluna = th.dataset.sort;
+      toggleCatiraSort(coluna);
+      renderCatira();
+    });
   });
 }
 

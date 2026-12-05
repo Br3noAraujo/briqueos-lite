@@ -12,14 +12,86 @@ import { renderEstoque } from './estoque.js';
 import { renderDashboard } from './dashboard.js';
 import { renderFinanceiro } from './financeiro.js';
 
+// ========================================
+// Estado de ordenação da tabela Compras
+// ========================================
+let comprasSortColuna = null;
+let comprasSortDirecao = 'asc';
+
+function toggleComprasSort(coluna) {
+  if (comprasSortColuna === coluna) {
+    comprasSortDirecao = comprasSortDirecao === 'asc' ? 'desc' : 'asc';
+  } else {
+    comprasSortColuna = coluna;
+    comprasSortDirecao = 'asc';
+  }
+}
+
+function aplicarOrdenacaoCompras(lista) {
+  if (!comprasSortColuna) return lista;
+  return [...lista].sort((a, b) => {
+    let va, vb;
+    switch (comprasSortColuna) {
+      case 'data':
+        va = new Date(a.data).getTime();
+        vb = new Date(b.data).getTime();
+        break;
+      case 'produto':
+        va = String(Produtos.getNome(a.produtoId) || '').toLowerCase();
+        vb = String(Produtos.getNome(b.produtoId) || '').toLowerCase();
+        break;
+      case 'quantidade':
+        va = Number(a.quantidade) || 0;
+        vb = Number(b.quantidade) || 0;
+        break;
+      case 'valorTotal':
+        va = Number(a.valorTotal) || 0;
+        vb = Number(b.valorTotal) || 0;
+        break;
+      case 'fornecedor':
+        va = String(a.fornecedor || '').toLowerCase();
+        vb = String(b.fornecedor || '').toLowerCase();
+        break;
+      case 'pagamento':
+        va = String(formatPagamento(a.pagamento) || '').toLowerCase();
+        vb = String(formatPagamento(b.pagamento) || '').toLowerCase();
+        break;
+      default:
+        return 0;
+    }
+    if (typeof va === 'string') {
+      return comprasSortDirecao === 'asc'
+        ? va.localeCompare(vb)
+        : vb.localeCompare(va);
+    }
+    return comprasSortDirecao === 'asc' ? va - vb : vb - va;
+  });
+}
+
+function atualizarIndicadoresOrdenacaoCompras() {
+  document.querySelectorAll('#tabela-compras th[data-sort]').forEach(th => {
+    const col = th.dataset.sort;
+    const indicator = th.querySelector('.sort-indicator');
+    if (col === comprasSortColuna) {
+      th.classList.add('sort-active');
+      indicator.textContent = comprasSortDirecao === 'asc' ? ' ▲' : ' ▼';
+    } else {
+      th.classList.remove('sort-active');
+      indicator.textContent = '';
+    }
+  });
+}
+
 export function renderCompras() {
   const termo = $('#busca-compras').value.toLowerCase();
-  const filtrados = State.compras.filter(c => {
+  let filtrados = State.compras.filter(c => {
     const prod = Produtos.getNome(c.produtoId);
     return prod.toLowerCase().includes(termo) ||
            (c.fornecedor && c.fornecedor.toLowerCase().includes(termo)) ||
            c.data.includes(termo);
   });
+
+  filtrados = aplicarOrdenacaoCompras(filtrados);
 
   const tbody = $('#tabela-compras tbody');
   const empty = $('#empty-compras');
@@ -27,6 +99,7 @@ export function renderCompras() {
   if (!filtrados.length) {
     tbody.innerHTML = '';
     empty.style.display = 'block';
+    atualizarIndicadoresOrdenacaoCompras();
     return;
   }
   empty.style.display = 'none';
@@ -54,6 +127,21 @@ export function renderCompras() {
   });
   tbody.querySelectorAll('.btn-edit').forEach(btn => {
     btn.addEventListener('click', () => openEditarCompraModal(parseInt(btn.dataset.id)));
+  });
+
+  atualizarIndicadoresOrdenacaoCompras();
+}
+
+/**
+ * Inicializa os listeners de ordenação nos cabeçalhos da tabela Compras
+ */
+export function initComprasSort() {
+  document.querySelectorAll('#tabela-compras th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const coluna = th.dataset.sort;
+      toggleComprasSort(coluna);
+      renderCompras();
+    });
   });
 }
 

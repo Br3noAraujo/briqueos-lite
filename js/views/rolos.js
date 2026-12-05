@@ -12,12 +12,84 @@ import { renderEstoque } from './estoque.js';
 import { renderDashboard } from './dashboard.js';
 import { renderFinanceiro } from './financeiro.js';
 
+// ========================================
+// Estado de ordenação da tabela Rolos
+// ========================================
+let rolosSortColuna = null;
+let rolosSortDirecao = 'asc';
+
+function toggleRolosSort(coluna) {
+  if (rolosSortColuna === coluna) {
+    rolosSortDirecao = rolosSortDirecao === 'asc' ? 'desc' : 'asc';
+  } else {
+    rolosSortColuna = coluna;
+    rolosSortDirecao = 'asc';
+  }
+}
+
+function aplicarOrdenacaoRolos(lista) {
+  if (!rolosSortColuna) return lista;
+  return [...lista].sort((a, b) => {
+    let va, vb;
+    switch (rolosSortColuna) {
+      case 'data':
+        va = new Date(a.data).getTime();
+        vb = new Date(b.data).getTime();
+        break;
+      case 'entregues':
+        va = String(a.entregues.map(i => Produtos.getNome(i.produtoId)).join(' ')).toLowerCase();
+        vb = String(b.entregues.map(i => Produtos.getNome(i.produtoId)).join(' ')).toLowerCase();
+        break;
+      case 'recebidos':
+        va = String(a.recebidos.map(i => i.nome || '').join(' ')).toLowerCase();
+        vb = String(b.recebidos.map(i => i.nome || '').join(' ')).toLowerCase();
+        break;
+      case 'totalEntregue':
+        va = a.entregues.reduce((s, i) => s + (Number(i.valor) || 0) * (Number(i.quantidade) || 0), 0);
+        vb = b.entregues.reduce((s, i) => s + (Number(i.valor) || 0) * (Number(i.quantidade) || 0), 0);
+        break;
+      case 'totalRecebido':
+        va = a.recebidos.reduce((s, i) => s + (Number(i.valor) || 0) * (Number(i.quantidade) || 0), 0);
+        vb = b.recebidos.reduce((s, i) => s + (Number(i.valor) || 0) * (Number(i.quantidade) || 0), 0);
+        break;
+      case 'dinheiro':
+        va = Number(a.dinheiro) || 0;
+        vb = Number(b.dinheiro) || 0;
+        break;
+      default:
+        return 0;
+    }
+    if (typeof va === 'string') {
+      return rolosSortDirecao === 'asc'
+        ? va.localeCompare(vb)
+        : vb.localeCompare(va);
+    }
+    return rolosSortDirecao === 'asc' ? va - vb : vb - va;
+  });
+}
+
+function atualizarIndicadoresOrdenacaoRolos() {
+  document.querySelectorAll('#tabela-rolos th[data-sort]').forEach(th => {
+    const col = th.dataset.sort;
+    const indicator = th.querySelector('.sort-indicator');
+    if (col === rolosSortColuna) {
+      th.classList.add('sort-active');
+      indicator.textContent = rolosSortDirecao === 'asc' ? ' ▲' : ' ▼';
+    } else {
+      th.classList.remove('sort-active');
+      indicator.textContent = '';
+    }
+  });
+}
+
 export function renderRolos() {
   const termo = $('#busca-rolos').value.toLowerCase();
-  const filtrados = State.rolos.filter(r => {
+  let filtrados = State.rolos.filter(r => {
     const obs = (r.obs || '').toLowerCase();
     return obs.includes(termo) || r.data.includes(termo);
   });
+
+  filtrados = aplicarOrdenacaoRolos(filtrados);
 
   const tbody = $('#tabela-rolos tbody');
   const empty = $('#empty-rolos');
@@ -25,40 +97,28 @@ export function renderRolos() {
   if (!filtrados.length) {
     tbody.innerHTML = '';
     empty.style.display = 'block';
+    atualizarIndicadoresOrdenacaoRolos();
     return;
   }
   empty.style.display = 'none';
 
   tbody.innerHTML = filtrados.map(r => {
-    const entreguesStr = r.entregues.map(i => {
-      const nome = Produtos.getNome(i.produtoId);
-      return `${i.quantidade}x ${nome}`;
-    }).join(', ');
-    const recebidosStr = r.recebidos.map(i => {
-      const nome = Produtos.getNome(i.produtoId);
-      return `${i.quantidade}x ${nome}`;
-    }).join(', ');
-    
-    // Normalizar dinheiro
-    let dinheiroRaw = r.dinheiro !== undefined && r.dinheiro !== null ? r.dinheiro : 0;
-    if (typeof dinheiroRaw === 'string') {
-      dinheiroRaw = dinheiroRaw.replace(',', '.');
-    }
-    const dinheiroValue = (Number(dinheiroRaw) || 0);
-    if (isNaN(dinheiroValue)) dinheiroValue = 0;
-    
-    const dinheiroClass = dinheiroValue > 0 ? 'text-success' : (dinheiroValue < 0 ? 'text-danger' : '');
-    const dinheiroSign = dinheiroValue > 0 ? '+' : '';
-    
+    const totalEntregue = r.entregues.reduce((s, i) => s + (Number(i.valor) || 0) * (Number(i.quantidade) || 0), 0);
+    const totalRecebido = r.recebidos.reduce((s, i) => s + (Number(i.valor) || 0) * (Number(i.quantidade) || 0), 0);
+    const dinheiro = Number(r.dinheiro) || 0;
+    const diferenca = totalRecebido - totalEntregue + dinheiro;
+    const entreguesStr = r.entregues.map(i => `${i.quantidade}x ${Produtos.getNome(i.produtoId)}`).join(', ');
+    const recebidosStr = r.recebidos.map(i => `${i.quantidade}x ${escapeHtml(i.nome)}`).join(', ');
     return `
       <tr>
         <td>${DateUtils.format(r.data)}</td>
         <td>${escapeHtml(entreguesStr)}</td>
         <td>${escapeHtml(recebidosStr)}</td>
-        <td class="text-right">${Money.format(r.totalEntregue)}</td>
-        <td class="text-right">${Money.format(r.totalRecebido)}</td>
-        <td class="text-right ${dinheiroClass}">${dinheiroSign}${Money.format(r.dinheiro)}</td>
+        <td class="text-right">${Money.format(totalEntregue)}</td>
+        <td class="text-right">${Money.format(totalRecebido)}</td>
+        <td class="text-right">${diferenca >= 0 ? '+' : ''}${Money.format(diferenca)}</td>
         <td>
+          <button class="btn btn-secondary btn-sm btn-edit" data-id="${r.id}" title="Editar">✎</button>
           <button class="btn btn-danger btn-sm btn-delete" data-id="${r.id}" title="Excluir">🗑</button>
         </td>
       </tr>
@@ -67,6 +127,42 @@ export function renderRolos() {
 
   tbody.querySelectorAll('.btn-delete').forEach(btn => {
     btn.addEventListener('click', () => confirmDeleteRolo(parseInt(btn.dataset.id)));
+  });
+  tbody.querySelectorAll('.btn-edit').forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Reabrir modal de edição do rolo
+      const rolo = State.rolos.find(r => r.id === parseInt(btn.dataset.id));
+      if (rolo) {
+        State.roloEntregues = rolo.entregues.map(i => ({ ...i }));
+        State.roloRecebidos = rolo.recebidos.map(i => ({ ...i }));
+        $('#rolo-id').value = rolo.id;
+        $('#rolo-data').value = rolo.data;
+        $('#rolo-dinheiro').value = Money.formatInput(rolo.dinheiro || 0);
+        $('#rolo-obs').value = rolo.obs || '';
+        $('#modal-rolo-title').textContent = 'Editar Rolo';
+        import('./views/rolos.js').then(m => {
+          m.renderRoloEntregues();
+          m.renderRoloRecebidos();
+          m.updateRoloTotals();
+        });
+        Modal.open('modal-rolo');
+      }
+    });
+  });
+
+  atualizarIndicadoresOrdenacaoRolos();
+}
+
+/**
+ * Inicializa os listeners de ordenação nos cabeçalhos da tabela Rolos
+ */
+export function initRolosSort() {
+  document.querySelectorAll('#tabela-rolos th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const coluna = th.dataset.sort;
+      toggleRolosSort(coluna);
+      renderRolos();
+    });
   });
 }
 
