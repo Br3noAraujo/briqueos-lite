@@ -133,3 +133,73 @@ export function initEstornoDelegation() {
     }
   });
 }
+
+// ========================================
+// Utilitários de Animação
+// ========================================
+
+/**
+ * Adiciona uma classe de animação a um elemento e remove após o término
+ */
+export function animateElement(el, animationClass, duration = 500) {
+  if (!el) return;
+  el.classList.add(animationClass);
+  setTimeout(() => el.classList.remove(animationClass), duration);
+}
+
+/**
+ * Aplica animação de entrada escalonada a uma lista de elementos
+ */
+export function animateList(elements, animationClass = 'animate-slide-up', baseDelay = 80) {
+  elements.forEach((el, idx) => {
+    el.style.opacity = '0';
+    el.style.animation = `${animationClass} 0.5s ease forwards`;
+    el.style.animationDelay = `${baseDelay * idx}ms`;
+  });
+}
+
+/**
+ * Adiciona efeito de contagem animada a um elemento numérico
+ */
+export function animateNumber(el, start, end, duration = 800, suffix = '') {
+  if (!el) return;
+  const startTime = performance.now();
+  const diff = end - start;
+
+  function update(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(start + diff * ease);
+    el.textContent = current + suffix;
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  }
+
+  requestAnimationFrame(update);
+}
+
+/**
+ * Adiciona classe de loading a um botão
+ */
+export function btnLoading(btn, loading = true) {
+  if (!btn) return;
+  if (loading) {
+    btn.classList.add('btn-loading');
+    btn.disabled = true;
+  } else {
+    btn.classList.remove('btn-loading');
+    btn.disabled = false;
+  }
+}
+
+/**
+ * Efeito shake em campo inválido
+ */
+export function shakeField(el) {
+  if (!el) return;
+  el.classList.add('animate-shake');
+  setTimeout(() => el.classList.remove('animate-shake'), 400);
+  el.focus();
+}
