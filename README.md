@@ -1,147 +1,304 @@
-# BriqueOS Lite
+# 🏪 BriqueOS Lite
 
-Sistema local para quem vive de brique: estoque, compras, vendas, catira, rolos e caixa — tudo no navegador, sem servidor e sem internet.
+### Seu brique organizado. Seu negócio sob controle.
 
-Os dados ficam no IndexedDB da máquina. Nada é enviado para fora. Abra o `index.html` e o banco é criado no primeiro uso.
+Um sistema leve e intuitivo para gerenciar compras, vendas, estoque, catiras, rolos e financeiro.
 
----
+Tudo em um só lugar. **100% offline, sem servidor e sem dependências externas.**
 
-## Como usar
-
-1. Coloque a pasta do projeto em qualquer lugar.
-2. Abra o `index.html` no Chrome, Firefox, Edge ou Safari.
-3. Cadastre os produtos e registre compras, vendas e trocas.
-
-O arquivo que o navegador executa é `js/app.js` (módulo ES). O `app.js` na raiz é a versão antiga, em um arquivo só, e não entra na tela atual.
-
-> Modo anônimo e alguns bloqueios de armazenamento podem impedir o IndexedDB. Se a tela avisar “Erro ao inicializar”, abra numa janela normal.
+<p align="center">
+  <a href="https://briqueos-lite.vercel.app/">🚀 ACESSAR BRIQUEOS LITE</a>
+</p>
 
 ---
 
-## O que ele faz
+## ✨ O que é o BriqueOS Lite?
 
-| Área | O que acontece |
-|------|----------------|
-| **Dashboard** | Produtos, valor do estoque, vendas, compras, saldo e movimentações do dia. As dez últimas lançamentos ficam logo abaixo. |
-| **Estoque** | Nome, código, categoria, estado, quantidade, custo, preço e observações. Busca por nome, código ou categoria. |
-| **Compras** | Entra quantidade no estoque e lança a saída no caixa, no mesmo passo. |
-| **Vendas** | Vários itens, preço e desconto por item, desconto da venda. Baixa o estoque e lança a entrada. Recusa se faltar peça. |
-| **Catira** | Troca 1×1. Sai um item, entra outro. A diferença em dinheiro vira lançamento (positivo = recebeu, negativo = pagou). |
-| **Rolos** | Troca N×M. Listas de entregues e recebidos, cada um com quantidade e valor. A diferença em dinheiro segue a mesma regra da catira. |
-| **Financeiro** | Entradas e saídas manuais, filtro por tipo e período, totais e saldo. Estorno de lançamento automático cria o movimento oposto e preserva o histórico. |
-| **Backup** | Exporta um JSON com todas as stores. Importar substitui os dados atuais, depois de confirmação e de uma checagem básica do arquivo. |
+O BriqueOS Lite é um sistema de gerenciamento desenvolvido para quem trabalha com compra, venda, troca e revenda de produtos.
 
-Atalhos: `Esc` fecha o modal aberto. `Ctrl+N` abre um novo registro da aba ativa.
+Criado para simplificar a rotina de pequenos comerciantes, permite controlar toda a operação do negócio sem depender de planilhas, sistemas pagos ou conexão com a internet.
+
+**Simples de usar. Leve para executar. Seu, de verdade.**
+
+## 🚀 Funcionalidades
+
+|     | Módulo         | Descrição                                                 |
+| :-: | -------------- | --------------------------------------------------------- |
+|  📊 | **Dashboard**  | Visão geral do negócio, estoque, vendas, compras e saldo. |
+|  📦 | **Estoque**    | Cadastre, organize, pesquise e controle seus produtos.    |
+|  🛒 | **Compras**    | Registre aquisições e atualize automaticamente o estoque. |
+|  💰 | **Vendas**     | Venda produtos, aplique descontos e controle as saídas.   |
+|  🔄 | **Catiras**    | Gerencie trocas diretas de produtos (1×1).                |
+|  🤝 | **Rolos**      | Organize negociações com múltiplos produtos (N×M).        |
+|  💵 | **Financeiro** | Acompanhe entradas, saídas, movimentações e saldo.        |
+|  🔐 | **Backup**     | Exporte e restaure seus dados através de arquivos JSON.   |
+
+## 🎯 Feito para a realidade do brique
+
+Não é apenas um controle de estoque.
+
+O BriqueOS Lite foi pensado para operações comerciais que envolvem dinheiro, produtos e negociações.
+
+- 📥 Comprou? O estoque é atualizado.
+- 📤 Vendeu? O estoque é baixado.
+- 🔄 Fez uma catira? Os produtos são movimentados.
+- 🤝 Fez um rolo? Todos os itens são contabilizados.
+- 💰 Recebeu ou pagou uma diferença? O financeiro registra.
+- 📊 Quer conferir o negócio? Consulte o dashboard.
+
+Tudo integrado, evitando lançamentos duplicados e divergências entre estoque e financeiro.
 
 ---
 
-## Regras
+## 🔒 Privacidade em primeiro lugar
 
-- Valores em **centavos** (inteiros), para não depender de ponto flutuante.
-- Estoque **nunca fica negativo**. Venda, catira e rolo param se faltar item.
-- Estoque e financeiro andam juntos: uma operação atualiza os dois.
-- Movimentação automática não some. O estorno fica registrado.
-- Código de produto, quando preenchido, é único.
-- Campos obrigatórios são validados antes de gravar.
+**Seus dados ficam no seu dispositivo.**
+
+O BriqueOS Lite utiliza IndexedDB, o armazenamento nativo dos navegadores modernos.
+
+<details>
+<summary>🛡️ Como funciona?</summary>
+
+- 🚫 Sem servidores externos.
+- 🚫 Sem necessidade de cadastro.
+- 🚫 Sem banco de dados remoto.
+- 🚫 Sem dependência de conexão com a internet.
+- ✅ Armazenamento local no navegador.
+- ✅ Exportação e restauração dos dados.
+- ✅ Controle sobre seus próprios registros.
+
+**Importante:** os dados ficam vinculados ao navegador, perfil e origem utilizados. Limpar os dados do navegador ou trocar de dispositivo pode causar perda de acesso aos registros. Faça backups regularmente.
+
+</details>
 
 ---
 
-## Arquitetura
+## ⚡ Como começar?
 
-HTML, CSS e JavaScript puro. Sem framework, sem build e sem dependência.
+### 🌐 Opção 1 — Acessar online
 
+Não precisa instalar nada!
+
+👉 [**Abrir BriqueOS Lite**](https://briqueos-lite.vercel.app/)
+
+### 💻 Opção 2 — Executar localmente
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/Br3noAraujo/briqueos-lite.git
 ```
-index.html          telas e modais
-style.css           tema escuro (variáveis no :root)
-js/
-  app.js            inicialização
-  db.js             IndexedDB (BriqueOSLite, versão 1)
-  state.js          caches em memória e estado da UI
-  models/           produtos, compras, vendas, catiras, rolos, financeiro
-  ui/               navegação, toast, modal, confirmação e um render por aba
-  utils/            dinheiro, datas e formatação
+
+Entre na pasta:
+
+```bash
+cd briqueos-lite
 ```
 
-O fluxo é direto: `db.init()` abre o banco, os models carregam as stores para o `State`, e a UI desenha a aba atual a partir desses caches.
+Abra o arquivo `index.html` em um navegador moderno.
 
-| Store | Conteúdo |
-|-------|----------|
-| `produtos` | Catálogo e quantidade atual |
-| `compras` | Entradas de estoque |
-| `vendas` | Saídas, com a lista de itens |
-| `catiras` | Trocas 1×1 |
-| `rolos` | Trocas N×M |
-| `financeiro` | Automáticos, manuais e estornos |
+Pronto! O banco de dados será inicializado automaticamente no primeiro acesso.
+
+> 💡 Caso ocorram problemas ao abrir diretamente o arquivo, utilize um servidor HTTP local. Evite utilizar o modo anônimo, pois ele pode impedir o funcionamento do armazenamento.
 
 ---
 
-## Backup
+## 🧠 Regras inteligentes
 
-O JSON traz as seis stores e um `_meta` com data e versão. Valores continuam em centavos.
+O sistema possui mecanismos para manter a consistência das operações:
+
+| Regra                 | Proteção                                                |
+| --------------------- | ------------------------------------------------------- |
+| 💲 Valores monetários | Armazenados em centavos para evitar imprecisão decimal. |
+| 📦 Estoque            | Não permite quantidades negativas.                      |
+| 🚫 Vendas             | Bloqueadas quando não há estoque suficiente.            |
+| 🔄 Catiras e rolos    | Validam os produtos envolvidos.                         |
+| 🔗 Integração         | Operações comerciais atualizam o financeiro.            |
+| 📝 Histórico          | Estornos preservam o registro da movimentação original. |
+| 🏷️ Identificação     | Códigos de produtos não podem ser duplicados.           |
+
+---
+
+## 💾 Backup e restauração
+
+Seus dados são importantes. Por isso, o sistema permite exportar e importar todas as informações.
+
+**O backup inclui:**
+
+- 📦 Produtos
+- 🛒 Compras
+- 💰 Vendas
+- 🔄 Catiras
+- 🤝 Rolos
+- 💵 Financeiro
+
+O arquivo é gerado em formato JSON.
+
+<details>
+<summary>📄 Ver estrutura de um backup</summary>
 
 ```json
 {
-  "produtos": [
-    {
-      "id": 1,
-      "nome": "Mesa antiga",
-      "codigo": "M001",
-      "categoria": "moveis",
-      "estado": "bom",
-      "quantidade": 2,
-      "custo": 15000,
-      "venda": 35000,
-      "obs": ""
-    }
-  ],
+  "produtos": [],
   "compras": [],
   "vendas": [],
   "catiras": [],
   "rolos": [],
   "financeiro": [],
-  "_meta": { "exportedAt": "2025-01-21T10:30:00.000Z", "version": 1 }
+  "_meta": {
+    "exportedAt": "2025-01-21T10:30:00.000Z",
+    "version": 1
+  }
 }
 ```
 
-`15000` é R$ 150,00. Para importar, o arquivo precisa das seis stores.
+</details>
+
+⚠️ **Atenção:** importar um backup substitui os dados atuais após confirmação. Preserve uma cópia antes de restaurar.
 
 ---
 
-## Personalizar
+## 🛠️ Tecnologias utilizadas
 
-Cores em `style.css`:
+O projeto utiliza tecnologias nativas da Web, priorizando simplicidade, desempenho e facilidade de manutenção.
 
-```css
-:root {
-  --accent: #00d4aa;
-  --danger: #ff6b6b;
-  --warning: #ffd93d;
-  --success: #6bcb77;
-  --bg-primary: #1a1a2e;
-  --bg-secondary: #16213e;
-  --bg-card: #1e1e3f;
-  --text-primary: #eaeaea;
-}
+| Tecnologia    | Utilização               |
+| ------------- | ------------------------ |
+| 🌐 HTML5      | Estrutura                |
+| 🎨 CSS3       | Interface e estilização  |
+| ⚙️ JavaScript | Lógica e funcionalidades |
+| 🗄️ IndexedDB | Banco de dados local     |
+| 📄 JSON       | Backup e restauração     |
+
+**Filosofia técnica:**
+
+- Sem frameworks.
+- Sem processo obrigatório de build.
+- Sem backend.
+- Sem dependências externas obrigatórias.
+- Código modular com JavaScript ES Modules.
+
+---
+
+## 📁 Estrutura do projeto
+
+```text
+briqueos-lite/
+│
+├── 📂 assets/
+│
+├── 📂 js/
+│   ├── app.js
+│   ├── db.js
+│   ├── state.js
+│   │
+│   ├── 📂 models/
+│   │   ├── produtos
+│   │   ├── compras
+│   │   ├── vendas
+│   │   ├── catiras
+│   │   ├── rolos
+│   │   └── financeiro
+│   │
+│   ├── 📂 ui/
+│   │
+│   └── 📂 utils/
+│
+├── 📄 index.html
+├── 🎨 style.css
+├── 📄 package.json
+├── 📘 README.md
+└── 📜 LICENSE
 ```
 
-Categorias e estados de conservação estão no `<select>` correspondente do `index.html` e nos mapas `formatCategoriaProduto` e `formatEstadoProduto` em `js/utils/helpers.js`.
-
-Categorias atuais: móveis, decoração, livros, roupas, eletrônicos, brinquedos, ferramentas, outros.  
-Estados: novo, como novo, bom, regular, ruim.
+> ℹ️ O `app.js` da pasta `js/` é o ponto de inicialização da aplicação atual. O `app.js` da raiz é uma implementação monolítica anterior.
 
 ---
 
-## Se algo falhar
+## ⌨️ Atalhos de teclado
 
-| Sintoma | O que verificar |
-|---------|-----------------|
-| Erro ao inicializar | O navegador precisa de IndexedDB. Janela anônima costuma bloquear. |
-| Dados sumiram | DevTools → Application → IndexedDB → `BriqueOSLite`. |
-| Backup não importa | O JSON precisa de `produtos`, `compras`, `vendas`, `catiras`, `rolos` e `financeiro`. |
-| Ficou lento | Exporte o backup, limpe o IndexedDB e importe de novo. |
+| Atalho     | Ação                       |
+| ---------- | -------------------------- |
+| `ESC`      | Fechar modal aberto        |
+| `CTRL + N` | Novo registro na aba ativa |
 
 ---
 
-Uso livre, pessoal ou comercial. Sem garantias.
+## ❓ Problemas frequentes
 
-Feito para ficar simples: sem framework, sem build, JavaScript moderno e código que dá para ler.
+<details>
+<summary>⚠️ Erro ao inicializar</summary>
+
+Verifique se o navegador permite IndexedDB. Evite janelas anônimas e configurações que bloqueiem o armazenamento local.
+
+</details>
+
+<details>
+<summary>📭 Meus dados desapareceram</summary>
+
+Confira se está utilizando o mesmo navegador, perfil e endereço de acesso. Se necessário, restaure um backup.
+
+</details>
+
+<details>
+<summary>📂 Não consigo importar meu backup</summary>
+
+Verifique se o arquivo JSON contém as seis estruturas obrigatórias: produtos, compras, vendas, catiras, rolos e financeiro.
+
+</details>
+
+<details>
+<summary>🐢 O sistema está lento</summary>
+
+Faça um backup antes de qualquer procedimento de limpeza do armazenamento local.
+
+</details>
+
+---
+
+## 🤝 Contribua com o projeto
+
+Encontrou um problema ou tem alguma ideia para melhorar o BriqueOS Lite?
+
+Sua contribuição é bem-vinda!
+
+- 🐛 [Reportar um problema](https://github.com/Br3noAraujo/briqueos-lite/issues)
+- 💡 [Sugerir uma funcionalidade](https://github.com/Br3noAraujo/briqueos-lite/issues)
+- ⭐ [Dar uma estrela no GitHub](https://github.com/Br3noAraujo/briqueos-lite)
+- 🔧 Enviar um Pull Request
+
+---
+
+## 📜 Licença
+
+O BriqueOS Lite é um software de código aberto distribuído sob a **Licença MIT**.
+
+Você pode utilizar, copiar, modificar, distribuir, sublicenciar e comercializar o software, desde que mantenha o aviso de copyright e o texto da licença nas cópias ou partes substanciais do software.
+
+Consulte o arquivo [`LICENSE`](LICENSE) para conhecer os termos completos.
+
+---
+
+## 👨‍💻 Desenvolvedor
+
+**Br3noAraujo**
+
+🔗 [GitHub](https://github.com/Br3noAraujo)
+
+📦 [Repositório do projeto](https://github.com/Br3noAraujo/briqueos-lite)
+
+🚀 [Acessar aplicação](https://briqueos-lite.vercel.app/)
+
+---
+
+<p align="center">
+
+# 🏪 BriqueOS Lite
+
+**Menos burocracia. Mais negócios.**
+
+Feito para quem compra, vende, troca e vive de brique. 🤝
+
+</p>
+
+<sub>Licenciado sob MIT. Software fornecido sem garantias.</sub>
