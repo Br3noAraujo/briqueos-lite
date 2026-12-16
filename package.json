@@ -1,0 +1,14 @@
+{
+  "name": "briqueos-lite",
+  "version": "1.2.0",
+  "description": "Sistema local para quem vive de brique: estoque, compras, vendas, catira, rolos e caixa — tudo no navegador, sem servidor e sem internet.",
+  "main": "audit-category-hierarchy.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.66.0"
+  }
+}
