@@ -2817,6 +2817,11 @@ fieldset legend {
     min-width: auto;
     max-width: none;
   }
+
+  /* Ocultar grip (arrastador) no mobile - drag não é touch-friendly */
+  .cat-grip {
+    display: none !important;
+  }
 }
 
 @media (max-width: 480px) {
