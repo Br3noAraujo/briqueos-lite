@@ -6,10 +6,6 @@ Um sistema leve e intuitivo para gerenciar compras, vendas, estoque, catiras, ro
 
 Tudo em um só lugar. **100% offline, sem servidor e sem dependências externas.**
 
-<p align="center">
-  <a href="https://briqueos-lite.vercel.app/">🚀 ACESSAR BRIQUEOS LITE</a>
-</p>
-
 ---
 
 ## ✨ O que é o BriqueOS Lite?
@@ -75,13 +71,9 @@ O BriqueOS Lite utiliza IndexedDB, o armazenamento nativo dos navegadores modern
 
 ## ⚡ Como começar?
 
-### 🌐 Opção 1 — Acessar online
+### 💻 Executar localmente
 
-Não precisa instalar nada!
-
-👉 [**Abrir BriqueOS Lite**](https://briqueos-lite.vercel.app/)
-
-### 💻 Opção 2 — Executar localmente
+Clone o repositório:
 
 Clone o repositório:
 
@@ -286,8 +278,6 @@ Consulte o arquivo [`LICENSE`](LICENSE) para conhecer os termos completos.
 🔗 [GitHub](https://github.com/Br3noAraujo)
 
 📦 [Repositório do projeto](https://github.com/Br3noAraujo/briqueos-lite)
-
-🚀 [Acessar aplicação](https://briqueos-lite.vercel.app/)
 
 ---
 
