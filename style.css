@@ -4688,6 +4688,96 @@ tbody tr:hover {
   }
 }
 
+/* ---------- Categorias CRUD Mobile ---------- */
+@media (max-width: 768px) {
+  .cat-row {
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    padding: 0.375rem 0.5rem;
+  }
+  
+  .cat-row > div[style*="width:"] {
+    width: 16px !important;
+  }
+  
+  .cat-grip {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .cat-grip svg {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .cat-btn-toggle {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    font-size: 0.55rem;
+  }
+  
+  .cat-btn {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    font-size: 0.7rem;
+  }
+  
+  .cat-btn-group {
+    display: flex;
+    gap: 0.125rem;
+    margin-left: auto;
+  }
+  
+  .cat-count {
+    font-size: 0.6rem !important;
+    padding: 0.05rem 0.3rem !important;
+    order: 1;
+    flex: 0 0 auto;
+  }
+  
+  .cat-row > span[style*="flex:1"] {
+    flex: 1 1 calc(100% - 60px) !important;
+    min-width: 0;
+    font-size: 0.85rem;
+  }
+  
+  /* Container dos botões de ação à direita */
+  .cat-row > div[style*="display:flex"] {
+    order: 2;
+    gap: 0.125rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 4px;
+    margin-left: auto;
+  }
+  
+  /* Ocultar scrollbar dos botões */
+  .cat-row > div[style*="display:flex"]::-webkit-scrollbar {
+    height: 4px;
+  }
+  .cat-row > div[style*="display:flex"]::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cat-btn {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    min-height: 22px;
+    font-size: 0.65rem;
+  }
+  .cat-btn-group {
+    gap: 0.0625rem;
+  }
+}
+
 /* Landscape mobile - ajustes */
 @media (max-width: 896px) and (orientation: landscape) {
   .main {
