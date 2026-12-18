@@ -4598,6 +4598,7 @@ tbody tr:hover {
     cursor: pointer;
     z-index: 100;
     transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    touch-action: manipulation; /* Melhora resposta ao toque no mobile */
   }
   
   .fab:hover {
