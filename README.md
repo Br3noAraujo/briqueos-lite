@@ -29,6 +29,14 @@ Criado para simplificar a rotina de pequenos comerciantes, permite controlar tod
 |  💵 | **Financeiro** | Acompanhe entradas, saídas, movimentações e saldo.        |
 |  🔐 | **Backup**     | Exporte e restaure seus dados através de arquivos JSON.   |
 
+## 🖼️ Capturas de Tela
+
+### 💻 Desktop
+![BriqueOS Lite Desktop](assets/screenshot-desktop.png)
+
+### 📱 Mobile
+![BriqueOS Lite Mobile](assets/screenshot-mobile.png)
+
 ## 🎯 Feito para a realidade do brique
 
 Não é apenas um controle de estoque.
