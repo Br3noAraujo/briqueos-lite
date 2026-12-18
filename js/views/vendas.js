@@ -11,6 +11,7 @@ import { Confirm } from '../ui/confirm.js';
 import { renderEstoque } from './estoque.js';
 import { renderDashboard } from './dashboard.js';
 import { renderFinanceiro } from './financeiro.js';
+import { initVendasListeners } from '../ui/render-vendas.js';
 
 // ========================================
 // Estado de ordenação da tabela Vendas
@@ -190,6 +191,9 @@ export async function openVendaModal(id = null) {
   // Controla display do campo de novo produto
   $('#venda-novo-produto').style.display = 'none';
   $('#venda-novo-nome').value = '';
+
+  // Inicializa listeners do modal de venda (toggle novo produto, etc.)
+  initVendasListeners();
 
   // Formato automático do valor total (adicionado apenas uma vez para evitar vazamento de listener)
   const valorTotalInput = $('#venda-valor-total');

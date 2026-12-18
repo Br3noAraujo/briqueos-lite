@@ -11,6 +11,7 @@ import { Confirm } from '../ui/confirm.js';
 import { renderEstoque } from './estoque.js';
 import { renderDashboard } from './dashboard.js';
 import { renderFinanceiro } from './financeiro.js';
+import { initComprasListeners } from '../ui/render-compras.js';
 
 // ========================================
 // Estado de ordenação da tabela Compras
@@ -196,6 +197,9 @@ export async function openCompraModal() {
   $('#compra-novo-nome').value = '';
   // A categoria só é obrigatória quando um produto novo é selecionado.
   $('#compra-nova-categoria').required = false;
+
+  // Inicializa listeners do modal de compra (toggle novo produto, etc.)
+  initComprasListeners();
 
   Modal.open('modal-compra');
 }
